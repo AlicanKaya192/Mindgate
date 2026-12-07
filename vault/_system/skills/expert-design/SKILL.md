@@ -55,6 +55,7 @@ Sample data resembles the project's real data: realistic names, numbers, long te
 - All states: empty, loading, error, success, overflow.
 - Icons belong to a single set; emoji and Unicode characters are not used in place of icons.
 - Motion: `references/motion-interaction.md`. First ask whether the frequently used thing needs motion at all.
+- A live 3D product scene (three.js, scroll-driven camera, exploded view): `references/3d-product-site.md`.
 - Do not break familiar patterns (navigation, form, table); identity lives in the visual language, not in where things are found (Jakob's law).
 
 ### 8. Measure and critique
@@ -138,6 +139,7 @@ Follow the platform's habits: Apple HIG, Microsoft Fluent, Material 3. Next to e
 - unslop, Damir Sokolovsky (CC BY 4.0, https://github.com/heydamir/unslop; read on 15 November 2026 from a downloaded copy, match with the official repository not verified). Adapted: writing a fix next to each trace and the **D** lines in `references/ai-traces.md`, the "how much to change" decision, the character and signature lines in the direction, the last five interface-text rules, and the chart and stat card section in `references/visual-craft.md`. The text was rewritten; its code, numeric values, absolute bans, image generation and video sections were not taken.
 - The idea of a measuring audit and a preservation counter: the output records of the Hallmark skill in a project (the skill itself was not read, no code taken; the scripts are our own).
 - juliobsz/skills `/awwwards` (MIT; read on github.com on 18 November 2026, not installed, no code taken). Adapted: three ideas from separate territories with an anchor, the "would a generic model land here" question, the still-and-idle critique item, the fresh critic.
+- @uijonah / Parallel Studios, the PDF guide "Build 3D websites that run live" (no licence stated; read on 7 December 2026, only the method taken): `references/3d-product-site.md`.
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
 ## Lessons

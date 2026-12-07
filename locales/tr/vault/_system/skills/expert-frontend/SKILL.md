@@ -46,6 +46,9 @@ Fikirler kendi cümlelerimizle yazıldı.
 - **Arayüz testi** `test-yazma` becerisinin "Web arayüzü testi" bölümüne göre yapılır: önce sayfa yüklenir ve ağ sakinleşir, sonra DOM ya da ekran görüntüsü incelenir, seçici görülen duruma göre seçilir, eylem en son yapılır.
 - Hata ayıklamada `hata-ayiklama`, "çalışıyor" demeden önce `dogrulama` kullanılır.
 
+## Diğer yöntemler (7 Aralık 2026)
+- **Canlı 3B sahneli sayfa** (three.js, sabit tuval, kaydırmayla kamera): `uzman-tasarim` → `references/3b-urun-sitesi.md`. Kodlamada en sık iki tuzak: sarmalayıcıda `overflow-x: hidden` yapışkan bölümleri bozar (`clip` kullan); metin belirmesini IntersectionObserver'la değil kaydırma konumuyla sür.
+
 ## Dersler
 <!-- Merkezî ajan doğrulanmış dersleri ekler: genel, yeniden kullanılabilir; proje adı ve tarih olmadan. -->
 - Yeniden tasarımda "daha işlevsel" isteği, mevcut içeriği kaldırmak değil daha fazla bilgiyi okunur sunmak demek; eski sürümle karşılaştırmadan teslim etme.

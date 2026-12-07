@@ -46,6 +46,9 @@ Ideas are in our own words.
 - **Interface testing** follows the "Web interface testing" section of the `test-writing` skill: first the page loads and the network settles, then the DOM or a screenshot is inspected, the selector is chosen from the state seen, and the action comes last.
 - Use `debugging` for debugging, and `verification` before saying "it works".
 
+## Further methods (7 December 2026)
+- **A page with a live 3D scene** (three.js, fixed canvas, scroll-driven camera): `expert-design` → `references/3d-product-site.md`. The two most common coding traps: `overflow-x: hidden` on the wrapper breaks sticky sections (use `clip`); drive text reveals from the scroll position, not with IntersectionObserver.
+
 ## Lessons
 <!-- The central agent adds verified lessons here: general and reusable, without project names or dates. -->
 - When a redesign is asked to be "more functional", that means presenting more information readably, not removing existing content; do not deliver without comparing with the old version.

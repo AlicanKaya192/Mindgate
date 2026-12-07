@@ -55,6 +55,7 @@ Token'ları koddan önce kur: renk rolleri, boşluk ölçeği, yazı ölçeği, 
 - Bütün durumlar: boş, yükleniyor, hata, başarılı, taşma.
 - Simgeler tek bir sete ait; emoji ve unicode karakter simge yerine kullanılmaz.
 - Hareket: `references/hareket-etkilesim.md`. Önce sık kullanılan şeyde hareket gerekmiyor mu diye sor.
+- Canlı 3B ürün sahnesi (three.js, kaydırmayla kamera, patlatılmış görünüm): `references/3b-urun-sitesi.md`.
 - Alışılmış kalıbı (gezinme, form, tablo) bozma; kimlik görsel dilde yaşar, nerede ne bulunacağında değil (Jakob yasası).
 
 ### 8. Ölç ve eleştir
@@ -138,6 +139,7 @@ Platformun alışkanlığına uy: Apple HIG, Microsoft Fluent, Material 3. Her t
 - unslop, Damir Sokolovsky (CC BY 4.0, https://github.com/heydamir/unslop; 15 Kasım 2026'da indirilen kopyadan okundu, resmî depoyla eşleşmesi doğrulanmadı). Uyarlananlar: işaretin yanına düzeltme yazmak ve `references/yapay-zeka-izi.md`'deki **D** satırları, "ne kadar değişecek" kararı, yöndeki karakter ve imza satırları, arayüz metni kurallarının son beşi, `references/gorsel-zanaat.md`'deki grafik ve sayı kartı bölümü. Metin yeniden yazıldı; kodu, sayısal değerleri, mutlak yasakları, görsel üretimi ve video bölümleri alınmadı.
 - Ölçen denetim ve koruma sayacı fikri: Hallmark becerisinin bir projedeki çıktı kayıtları (kendisi okunmadı, kod alınmadı; betikler bizim yazımız).
 - juliobsz/skills `/awwwards` (MIT; 18 Kasım 2026'da github.com'dan okundu, kurulmadı, kod alınmadı). Uyarlananlar: üç ayrı alandan fikir ve dayanağı, "sıradan model buraya mı varırdı" sorusu, hareketsiz ve boşta eleştiri maddesi, taze eleştirmen.
+- @uijonah / Parallel Studios, "Build 3D websites that run live" PDF rehberi (lisans belirtilmemiş; 7 Aralık 2026'da okundu, yalnızca yöntem alındı): `references/3b-urun-sitesi.md`.
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
 ## Dersler
