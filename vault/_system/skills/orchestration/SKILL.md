@@ -24,13 +24,15 @@ Method skill (not an agent). Linked rules: #9, #10, #22, #23, #24, #28, #32, #37
 ## 2. Council members in Mode 3
 | Job | At the start | Production | Review |
 |---|---|---|---|
-| Software, skill, desktop | news (topic), advisor, hater (a second hater if needed) | planner → developer (several, as the job needs) | reviewer, language-editor (interface text), hater |
-| Game | news, advisor, hater, writer | planner → developer, writer | reviewer, language-editor, hater |
+| Software, skill, desktop | news (topic), advisor, hater (a second hater if needed) | planner → developer (several, as the job needs) | quality-control (first, in user-facing work), reviewer, language-editor (interface text), hater |
+| Game | news, advisor, hater, writer | planner → developer, writer | quality-control, reviewer, language-editor, hater |
 | Story, document, post | advisor, hater (+news if the topic needs it) | writer | language-editor, hater, advisor |
 | Visual design | advisor, hater | writer (brief), the center with `expert-design` | reviewer (accessibility) |
 | News request | — | news | language-editor (optional) |
 
 At the end of every job: advisor + hater closing, auditor before the commit, maintainer last.
+
+**Quality-control:** before something user-facing is delivered or released. It runs before the reviewer (first "was the right thing built", then "was it built well"). The center chooses 2–3 categories per run (likelihood × impact) and gives it the screenshots and the `page_audit.py` output; the center does the interactive browser tests and the package install in a clean environment (with permission each time). The center passes the "Hand over to" rows to the agents named there.
 
 ## 3. Council folder
 `_system/output/council/YYYY-MM-DD-<short-name>/` (outside git). The council agents are read-only (the writer and the developer write only to their own output files); **the center writes** the council files:

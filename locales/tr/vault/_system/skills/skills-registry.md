@@ -35,6 +35,8 @@ Kendiliğinden yüklenir (iş o alana dokununca). Uzmanlaşma her paketin **Ders
 | `uzman-youtube` | YouTube senaryosu ve kanca, başlık ve küçük resim, kurgu karar listesi, Shorts, bölümler, arama metni, yorumlar, haftalık plan, kanal denetimi (Türkçe ve İngilizce); `scripts/` içinde çevrimdışı dört araç | 0 | — |
 | `uzman-oyun` | Oyun geliştirme: motor yönlendirmesi (Godot, Unity, Unreal, Phaser, PixiJS, three.js, Bevy, pygame, LÖVE, Defold, Ebitengine, Roblox), oyun hissi, kamera, seviye, yapay zekâ, kayıt, ses, performans, türler, game jam ve yayın iş akışları, doğrulama merdiveni | 0 | — |
 | `uzman-marka-icerigi` | Marka içeriği ve reklam hazırlığı: girdi envanteri, iddia defteri, gönderi ve karusel metni, ürün çekim briefi, UGC senaryosu, reklam testi planı, ROAS ve CPA okuma; `scripts/ad_metrics.py` çevrimdışı hesap aracı | 0 | — |
+| `uzman-kalite` | Kalite kontrol (QA): keşif testi turları, uç durumlar, yargı ölçütleri; web, CLI ve paket kontrol listeleri; içerik eksiği; Nielsen ilkeleri ve WCAG 2.2 elle kontrolleri | 0 | — |
+| `uzman-hukuk` | Hukuki risk denetimi (hukuki görüş değildir): lisans ve SPDX, bağımlılık lisansları, telif ve varlıklar, Creative Commons, GDPR ve KVKK, çerez onayı, AB Yapay Zekâ Yasası m.50 | 0 | — |
 
 ### Yöntem becerileri
 Ajan tanımındaki `skills:` alanıyla o ajana başlarken önceden yüklenir. Ana sohbet de aynı işi yaparken yükleyebilir.

@@ -61,7 +61,7 @@ The installer follows the same idea. It asks before every step, explains what ha
 
 The vault comes with a fixed folder structure (inbox, projects, ideas, problems, knowledge, research, rules, archive and more), 16 note templates, an index, an append-only log, a pending list for everything that waits for your answer, and handoff cards that tell the next session where the work stopped. The schema is in [`vault/CLAUDE.md`](vault/CLAUDE.md).
 
-Claude Code gets 13 agents, 43 skills and a global instruction file that points it to the vault. The rules file has 46 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
+Claude Code gets 14 agents, 45 skills and a global instruction file that points it to the vault. The rules file has 46 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
 
 The vault has 24 Python scripts (standard library only) with 25 test files. They write the pending list and the log under a lock, search the notes, check the vault's health, scan for secrets and hidden instructions, and keep session records. The hooks are:
 
@@ -209,6 +209,7 @@ Agent definitions are in [`vault/_system/agents/`](vault/_system/agents/). "Read
 | `red-team` | opus | when a hook or guard changes, and once a month; tests the defences with harmless input | yes |
 | `news` | sonnet | news and the current state of a topic, each item with a date and two sources | yes |
 | `language-editor` | sonnet | spelling, punctuation and AI traces in Turkish and English text | yes |
+| `quality-control` | opus | before something user-facing is delivered or released: fitness for purpose, bugs, missing content, legal risk; an evidence-based report, no fixes | yes |
 | `writer` | sonnet | Mode 3 text work: narrative, interface text, documents; writes only to the given file | no |
 | `developer` | opus | Mode 3: code and tests of one work package in its own worktree | no |
 | `maintainer` | sonnet | routine vault work: log, index, pending list, session records | no |
@@ -274,6 +275,8 @@ Expertise packs, loaded when the work touches the field:
 | `expert-youtube` | YouTube scripts, hooks, titles and thumbnails, chapters, edit lists (Turkish and English) |
 | `expert-brand-content` | brand posts and carousels, product shoot briefs, UGC scripts, ad tests, ROAS and CPA from an ad report |
 | `expert-game` | game development: engine routing, game feel, camera, level design, AI, saves, audio, performance, genres, game jams, Steam and itch.io releases |
+| `expert-quality` | quality control before delivery or release: exploratory testing, web and CLI/package checklists, missing content, usability |
+| `expert-legal` | legal risk audit (not legal advice): licenses and SPDX, copyright and assets, Creative Commons, GDPR and KVKK, cookie consent, EU AI Act Article 50 |
 
 ## Rules
 

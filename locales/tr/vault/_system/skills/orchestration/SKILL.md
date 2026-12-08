@@ -24,13 +24,15 @@ Yöntem becerisi (ajan değil). Bağlı kurallar: #9, #10, #22, #23, #24, #28, #
 ## 2. Mod 3'te kurul üyeleri
 | İş | Başta | Üretim | İnceleme |
 |---|---|---|---|
-| Yazılım, beceri, masaüstü | `haber` (konu), `yorumcu`, `hater` (gerekirse ikinci bir `hater`) | `planlayici` → `yazilimci` (işe göre birden çok) | `inceleyici`, `dil-kurumu` (arayüz metni), `hater` |
-| Oyun | `haber`, `yorumcu`, `hater`, `yazar` | `planlayici` → `yazilimci`, `yazar` | `inceleyici`, `dil-kurumu`, `hater` |
+| Yazılım, beceri, masaüstü | `haber` (konu), `yorumcu`, `hater` (gerekirse ikinci bir `hater`) | `planlayici` → `yazilimci` (işe göre birden çok) | `kalite-kontrol` (önce, kullanıcıya dönük işte), `inceleyici`, `dil-kurumu` (arayüz metni), `hater` |
+| Oyun | `haber`, `yorumcu`, `hater`, `yazar` | `planlayici` → `yazilimci`, `yazar` | `kalite-kontrol`, `inceleyici`, `dil-kurumu`, `hater` |
 | Hikâye, belge, gönderi | `yorumcu`, `hater` (+`haber` konu gerekiyorsa) | `yazar` | `dil-kurumu`, `hater`, `yorumcu` |
 | Görsel tasarım | `yorumcu`, `hater` | `yazar` (brief), merkez `uzman-tasarim` ile | `inceleyici` (erişilebilirlik) |
 | Haber isteği | — | `haber` | `dil-kurumu` (isteğe bağlı) |
 
 Her işin sonunda: `yorumcu` + `hater` kapanış, commit öncesi `denetci`, sonda `bakimci`.
+
+**`kalite-kontrol`:** Kullanıcıya dönük bir şey teslim ya da yayın edilmeden önce. `inceleyici`den önce çalışır (önce "doğru şey mi yapıldı", sonra "iyi mi yapıldı"). Merkez koşu başına 2–3 kategori seçer (olasılık × etki), ekran görüntüsü ve `page_audit.py` çıktısını verir; etkileşimli tarayıcı testlerini ve temiz ortamda paket kurulumunu (her seferinde izinle) merkez yapar. "Devredilecek" satırlarını ilgili ajana dağıtır.
 
 ## 3. Kurul klasörü
 `_sistem/cikti/kurul/YYYY-MM-DD-<kısa-ad>/` (git dışı). Kurul ajanları salt okur (`yazar` ve `yazilimci` yalnızca kendi çıktı dosyalarına yazar); kurul dosyalarını **merkez yazar**:

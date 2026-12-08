@@ -18,18 +18,18 @@ Each skill and agent keeps its own list in an "Idea sources" section (`Fikir kay
 | Source | License | Used in |
 |---|---|---|
 | anthropics/skills: `skill-creator` and its grader, comparator and analyzer agents | Apache-2.0 | `evaluator` agent, `evaluation-method`, `skill-writing` |
-| anthropics/skills: `webapp-testing` | Apache-2.0 | `test-writing`, `expert-frontend` |
+| anthropics/skills: `webapp-testing` | Apache-2.0 | `test-writing`, `expert-frontend`, `expert-quality` |
 | anthropics/skills: `doc-coauthoring` | Apache-2.0 (repository) | `expert-writing` |
 | anthropics/skills: `frontend-design` | not recorded | `expert-design` |
 | anthropics/knowledge-work-plugins: `design/skills/ux-copy` | Apache-2.0 (repository) | `expert-writing` |
 | anthropics/claude-code plugins: `code-review`, `pr-review-toolkit`, `feature-dev` | not recorded | `review-method`, `scouting-method`, `expert-backend` |
 | anthropics/claude-code-security-review | not recorded | `review-method`, `expert-security` |
-| obra/superpowers (Jesse Vincent): `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-skills`, `writing-plans`, `dispatching-parallel-agents`, `receiving-code-review`, `requesting-code-review`, `brainstorming` | MIT | `debugging`, `test-writing`, `verification`, `skill-writing`, `task-writing`, `review-method`, `obsidian-writing`, `expert-architecture`, `expert-backend` |
+| obra/superpowers (Jesse Vincent): `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-skills`, `writing-plans`, `dispatching-parallel-agents`, `receiving-code-review`, `requesting-code-review`, `brainstorming` | MIT | `debugging`, `test-writing`, `verification`, `skill-writing`, `task-writing`, `review-method`, `obsidian-writing`, `expert-architecture`, `expert-backend`, `expert-quality` |
 | muratcankoylan/Agent-Skills-for-Context-Engineering: `context-compression`, `context-degradation`, `filesystem-context`, `advanced-evaluation`, `evaluation`, `long-horizon-prompting` | MIT | `context-management`, `evaluation-method`, `review-method`, `task-writing` |
 | ruvnet/claude-flow (ruflo) 3.58.1: `verification-quality`, `sparc/specification.md`, `sparc/refinement.md`, `core/planner.md`, `nested-queen.md`, `testing/production-validator.md` | MIT | `review-method`, `task-writing`, `expert-backend`, `verification` |
 | mattpocock/skills: `grilling`, `research`, `grill-me`, `grill-with-docs`, `codebase-design`, `domain-modeling`, `to-tickets`, `prototype`, `tdd`, `diagnosing-bugs` | MIT (for `grilling`) | `counter-view-method`, `scouting-method`, `expert-architecture`, `expert-backend`, `interview`, `test-writing`, `debugging` |
 | The "grill-me" pattern | not recorded | `interview` |
-| VoltAgent/awesome-claude-code-subagents: `surgeon-reviewer`, `ponder-auditor`, `multi-agent-coordinator`, `research-analyst`, `search-specialist`, `docker-expert`, `kubernetes-specialist` | MIT | `advisor-method`, `orchestration`, `scouting-method`, `expert-docker` |
+| VoltAgent/awesome-claude-code-subagents: `surgeon-reviewer`, `ponder-auditor`, `multi-agent-coordinator`, `research-analyst`, `search-specialist`, `docker-expert`, `kubernetes-specialist`, `ui-ux-tester` | MIT | `advisor-method`, `orchestration`, `scouting-method`, `expert-docker`, `expert-quality` |
 | vishalsachdev/claude-skills: `premortem` | MIT (repository) | `counter-view-method` |
 | AmrAnwar/objection | MIT | `counter-view-method` |
 | boshu2/agentops: `council` | not recorded | `counter-view-method`, `orchestration` |
@@ -62,6 +62,9 @@ Each skill and agent keeps its own list in an "Idea sources" section (`Fikir kay
 | bilawalsidhu/gods-eye-view | code MIT; data and 3D models licensed separately | `expert-geodata` |
 | Jake Schincariol, `youtube-agent-skill` 1.0.0 (read from a downloaded copy; match with the official repository not verified). Its method texts are adapted closely, so its license notice is reproduced below | MIT | `expert-youtube` |
 | gamedev-skills/awesome-gamedev-agent-skills (read from github.com on 18 November 2026; not installed). Ideas and thresholds adapted in our own words; no text or code copied. Version information is the owner's declaration and was not independently verified | Apache-2.0 | `expert-game` |
+| mahdavipanah/exploratory-testing-skill (read from the web on 8 December 2026). Charter, tour, heuristic list and judgment criterion structure; bug / decision / question buckets | MIT | `expert-quality` (`references/exploratory-testing.md`) |
+| cakehurstryan/QE-Skills (read from the web on 8 December 2026). Choosing charters by risk score; "n/a" for a tool that did not run | MIT | `expert-quality` |
+| petrkindlmann/qa-skills (read from the web on 8 December 2026). Its own measurement that skills brought uniformity rather than more bugs found (not verified) | MIT | `expert-quality` |
 | A public `/stil` skill text (address given with the text: `smokich.gosem.dev/stil`; the site was not opened, owner and license not verified) | not verified | `style` |
 
 Several skill files note that a source was read from a downloaded copy and that its match with the official repository was not verified.
@@ -78,13 +81,15 @@ Several skill files note that a source was read from a downloaded copy and that 
 | Companies: Vercel, Linear, Stripe, Evil Martians, Microsoft Fluent | `expert-design` |
 | WCAG 2.2 (https://www.w3.org/TR/WCAG22/) | `expert-design` |
 | OWASP GenAI LLM Top 10 (https://genai.owasp.org/llm-top-10/) | `expert-security` |
+| Checklists: MDN (form validation, testing), W3C WAI "Easy Checks", OWASP WSTG (CC BY-SA 4.0), cli-guidelines, pypa packaging documentation, standard-readme, keep-a-changelog (MIT), web.dev Core Web Vitals, Nielsen Norman Group (10 usability heuristics, severity ratings), WCAG 2.2 Understanding pages | `expert-quality` |
+| Official sites, read on 8 December 2026 and summarized in our own words: opensource.org (MIT, Apache-2.0, GPL-3.0, AGPL-3.0, OFL-1.1), spdx.org, choosealicense.com, packaging.python.org, creativecommons.org, gdpr.eu, mevzuat.gov.tr (KVKK, Law No. 6698), digital-strategy.ec.europa.eu (EU AI Act Article 50 FAQ and guidelines), edpb.europa.eu, MDN | `expert-legal` |
 | Turkish Language Association (TDK) spelling rule pages; the addresses are in `references/tdk.md` | `expert-language` |
 | A social media image, "20 things to tell Claude" (source unknown) | `expert-security` |
 | Beyazıt Osman, "Markalar için 5 Claude sistemi" ("Five Claude systems for brands"), an application guide (PDF dated 6 November 2026; no license notice found). Some checks overlap with it; its prompt texts, figures, tables and folder layout were not taken | `expert-brand-content` |
 
 ## Our own design
 
-The skill files mark these as our own design, with no outside source: the two-ended structure of `advisor-method` (judging at the start and at the end), the off-by-default bridge of `external-agent`, the council of `orchestration` run through the central agent with a blind first round and at most two rounds, and the claim ledger, the data-flow order and the input contract of the calculation tool in `expert-brand-content`.
+The skill files mark these as our own design, with no outside source: the two-ended structure of `advisor-method` (judging at the start and at the end), the off-by-default bridge of `external-agent`, the council of `orchestration` run through the central agent with a blind first round and at most two rounds, the claim ledger, the data-flow order and the input contract of the calculation tool in `expert-brand-content`, and the impersonation and claims check in `expert-legal`.
 
 ## License notices
 

@@ -35,6 +35,8 @@ Loaded by themselves (when the work touches that field). Specialization builds u
 | `expert-youtube` | YouTube scripts and hooks, title and thumbnail, edit decision list, Shorts, chapters, search text, comments, weekly plan, channel audit (Turkish and English); four offline tools in `scripts/` | 0 | — |
 | `expert-game` | Game development: engine routing (Godot, Unity, Unreal, Phaser, PixiJS, three.js, Bevy, pygame, LÖVE, Defold, Ebitengine, Roblox), game feel, camera, level design, AI, saves, audio, performance, genres, game jam and release workflows, a verification ladder | 0 | — |
 | `expert-brand-content` | Brand content and ad preparation: input inventory, claim ledger, post and carousel copy, product shoot brief, UGC script, ad test plan, reading ROAS and CPA; offline calculation tool `scripts/ad_metrics.py` | 0 | — |
+| `expert-quality` | Quality control (QA): exploratory testing tours, edge cases, judgment criteria; web, CLI and package checklists; missing content; Nielsen's principles and WCAG 2.2 manual checks | 0 | — |
+| `expert-legal` | Legal risk audit (not legal advice): licenses and SPDX, dependency licenses, copyright and assets, Creative Commons, GDPR and KVKK, cookie consent, EU AI Act Art. 50 | 0 | — |
 
 ### Method skills
 Preloaded for an agent at its start through the `skills:` field of the agent definition. The main chat can load the same skill when doing the same job.

@@ -61,7 +61,7 @@ Kurulum programı (installer; bundan sonra "kurucu") da aynı fikirle yazıldı.
 
 Vault sabit bir klasör yapısıyla gelir (gelen kutusu, projeler, fikirler, sorunlar, bilgi, araştırmalar, kurallar, arşiv ve diğerleri). Yanında 16 not şablonu, bir dizin (index), yalnızca sona eklenen bir günlük (log), cevabınızı bekleyen her şeyin toplandığı bir bekleyenler listesi ve sonraki oturuma işin nerede kaldığını söyleyen devir kartları vardır. Şema [`locales/tr/vault/CLAUDE.md`](locales/tr/vault/CLAUDE.md) dosyasındadır.
 
-Claude Code'a 13 ajan, 43 beceri ve onu vault'a yönlendiren global bir talimat dosyası kurulur. Kural dosyasında numaralı 46 kural vardır; bunların ikisi isteğe bağlıdır; kurucu bunları size önerir. Antigravity, Gemini CLI ve Codex CLI'ya da kapılar, talimatlar, beceriler ve ajanlar kurulabilir (deneysel, bkz. Başka asistanlar).
+Claude Code'a 14 ajan, 45 beceri ve onu vault'a yönlendiren global bir talimat dosyası kurulur. Kural dosyasında numaralı 46 kural vardır; bunların ikisi isteğe bağlıdır; kurucu bunları size önerir. Antigravity, Gemini CLI ve Codex CLI'ya da kapılar, talimatlar, beceriler ve ajanlar kurulabilir (deneysel, bkz. Başka asistanlar).
 
 Vault'ta 24 Python betiği (yalnızca standart kütüphane) ve 25 test dosyası bulunur. Betikler bekleyenler listesine ve log'a kilitli yazar, notlarda arama yapar, vault'un sağlığını denetler, sır ve gizli talimat taraması yapar, oturum kayıtlarını tutar. Hook'lar şunlardır:
 
@@ -211,6 +211,7 @@ Ajan tanımları Türkçe kurulumda `_sistem/ajanlar/` klasöründedir (depoda [
 | `kirmizi-takim` | opus | bir hook ya da kapı değişince ve ayda bir; savunmaları zararsız girdiyle sınar | evet |
 | `haber` | sonnet | bir konudaki haberler ve son durum; her madde tarihli ve iki kaynaklı | evet |
 | `dil-kurumu` | sonnet | Türkçe ve İngilizce metinde yazım, noktalama ve yapay zekâ izi | evet |
+| `kalite-kontrol` | opus | kullanıcıya dönük bir şey teslim ya da yayın edilmeden önce: amaca uygunluk, bug, eksik içerik, hukuki risk; kanıtlı rapor, düzeltme yok | evet |
 | `yazar` | sonnet | Mod 3 metin işleri: anlatı, arayüz metni, belge; yalnızca verilen dosyaya yazar | hayır |
 | `yazilimci` | opus | Mod 3: bir iş paketinin kodu ve testleri, kendi çalışma ağacında (worktree) | hayır |
 | `bakimci` | sonnet | rutin vault işleri: log, dizin, bekleyenler, oturum kayıtları | hayır |
@@ -276,6 +277,8 @@ Ajanlara önceden yüklenen ya da ana sohbetin yüklediği yöntem becerileri:
 | `uzman-youtube` | YouTube senaryosu, kanca, başlık ve küçük resim, bölümler, kurgu listesi (Türkçe ve İngilizce) |
 | `uzman-marka-icerigi` | marka gönderisi ve karuseli, ürün çekim briefi, UGC senaryosu, reklam testi, reklam raporundan ROAS ve CPA |
 | `uzman-oyun` | oyun geliştirme: motor yönlendirmesi, oyun hissi, kamera, seviye tasarımı, yapay zekâ, kayıt, ses, performans, türler, game jam, Steam ve itch.io yayını |
+| `uzman-kalite` | teslim ya da yayından önce kalite kontrol: keşif testi, web ve CLI/paket kontrol listeleri, eksik içerik, kullanılabilirlik |
+| `uzman-hukuk` | hukuki risk denetimi (hukuki görüş değildir): lisans ve SPDX, telif ve varlıklar, Creative Commons, GDPR ve KVKK, çerez onayı, AB Yapay Zekâ Yasası Madde 50 |
 
 ## Kurallar
 
