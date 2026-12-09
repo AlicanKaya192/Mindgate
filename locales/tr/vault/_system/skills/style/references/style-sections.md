@@ -20,6 +20,7 @@
 
 ## 4. Kompozisyon alışkanlıkları
 - Izgara ritmi, kenar boşlukları, ölçek karşıtlığı (en büyük ile en küçük öğe oranı), boş alan kullanımı, kırpma alışkanlığı.
+- **Her biçim için yerleşim** (yatay, dikey, kare) ayrı yazılır: ana öğelerin kadrajdaki payı, en-boy oranı ve dikey denge. Yalnızca referansın biçimine göre yazılan istem öteki biçimde içeriği bir köşeye yığar (ilk testte dikey videoda alt %40 boş kaldı).
 - Referansın kendi yerleşimi değil, **alışkanlıkları** yazılır: "tek dev sayı ve yanında küçük etiket" alışkanlıktır; "sol üstte kırmızı daire" yerleşimdir.
 
 ## 5. İmza unsurları

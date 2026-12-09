@@ -20,6 +20,7 @@ Step 3 of the `style` skill. Every section is drawn from the reference image, bu
 
 ## 4. Composition habits
 - Grid rhythm, margins, scale contrast (the ratio of the biggest to the smallest element), use of empty space, cropping habit.
+- Write a **layout for every format** (landscape, portrait, square) separately: the share of the frame the main elements take, their aspect ratio and the vertical balance. A prompt written only for the reference's format piles the content into one corner in another format (in the first test the bottom 40% of a portrait video stayed empty).
 - Write the **habits**, not the reference's own layout: "one giant number with a small label beside it" is a habit; "a red circle at the top left" is a layout.
 
 ## 5. Signature elements
