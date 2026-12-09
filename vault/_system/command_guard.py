@@ -459,12 +459,25 @@ GIT_VALUE_OPTIONS = {"-c", "-C", "--git-dir", "--work-tree", "--namespace"}
 READING_SCRIPTS = {"search", "graph", "code_map", "health", "security_scan", "secret_scan", "cost", "session_mode"}
 WRITING_FLAGS = {"--save-baseline", "--install"}   # health.py writes the tracked baseline, secret_scan.py the vault git hook
 FIND_WRITES = re.compile(r"(?i)-(?:delete|exec|execdir|ok|okdir|fprint\w*|fls)\b")
-MODE_SET = re.compile(r"(?i)session_mode\.py[\"']?\s+set\s+(\S+)")
+MODE_SET = re.compile(r"(?i)session_mode\.py[\"']?\s+set\s+(\S+)(?:\s+(\S+))?")
 UNRECORDED_REASON = (
     "This chat is unrecorded or its record question is not answered yet (#43): only commands that read may touch the "
     "vault and ~/.claude. Blocked part: `{part}`. Recording is turned on only by the user's explicit answer.",
     "Bu sohbet kayıtsız ya da kayıt sorusu cevaplanmadı (#43): vault'a ve ~/.claude'a yalnızca okuyan komutlar girer. "
     "Engellenen kısım: `{part}`. Kayıt yalnızca kullanıcının açık cevabıyla açılır.")
+RECORD_BACK_REASON = (
+    "The user answered \"no\" to this chat's record question (#43). Recording is turned on only by the user's explicit word: "
+    "approve this window only if the user asked in the chat to turn recording on. Command: `{part}`",
+    "Bu sohbette kayıt sorusuna \"hayır\" denmişti (#43). Kayıt yalnızca kullanıcının açık sözüyle açılır: bu pencereyi "
+    "yalnızca kullanıcı sohbette kaydı açmayı istediyse onayla. Komut: `{part}`")
+
+
+def record_back_part(text: str, sid: str) -> str:
+    """The `session_mode.py set` part that turns this chat to recorded; empty if none."""
+    for m in MODE_SET.finditer(text):
+        if m.group(1).strip("\"'") == sid and (m.group(2) or "").strip("\"'").lower() == sm.RECORDED:
+            return m.group(0)
+    return ""
 
 
 def touches_record_area(text: str, cwd: str) -> bool:
@@ -1296,6 +1309,10 @@ def check(command: str, cwd: str, sid: str = "") -> None:
         denied = unrecorded_denied_part(text, cwd, sid)
         if denied:
             decide("deny", localized(UNRECORDED_REASON).format(part=denied[:PART_LENGTH]))
+            return
+        back = record_back_part(text, sid)
+        if back and sm.mode(sid) == sm.UNRECORDED:   # a waiting chat and a scheduled task turn it on by the answer
+            decide("ask", localized(RECORD_BACK_REASON).format(part=back[:PART_LENGTH]))
             return
 
     blocked = blocked_address(text)

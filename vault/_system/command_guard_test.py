@@ -234,7 +234,11 @@ RECORD_MODE_CASES = [
     ("private", f"py -3.14 -I {SYS}/graph.py path a b", VAULT_CWD, ""),
     ("private", "git status --short && git log --oneline -3", VAULT_CWD, ""),
     ("private", f"ls {INBOX} > /dev/null 2>&1", VAULT_CWD, ""),
-    ("private", f"py -3.14 -I {VAULT_ABS}/{SYS}/session_mode.py set private recorded", PROJECT_CWD, ""),  # the way back
+    # a chat that answered "no" cannot turn recording on by itself; the way back is the user's permission window
+    ("private", f"py -3.14 -I {VAULT_ABS}/{SYS}/session_mode.py set private recorded", PROJECT_CWD, "ask"),
+    ("private", f'py -3.14 -I "{VAULT_ABS}/{SYS}/session_mode.py" set "private" RECORDED --reason x', PROJECT_CWD, "ask"),
+    ("private", f"cd {SYS} && py -3.14 -I session_mode.py set private recorded", VAULT_CWD, "ask"),
+    ("unanswered", f"py -3.14 -I {VAULT_ABS}/{SYS}/session_mode.py set unanswered recorded", PROJECT_CWD, ""),  # answer, scheduled task
     ("private", "git add -A && git commit -m 'project work'", PROJECT_CWD, ""),     # the project's own repository is allowed
     ("private", "echo x > output.txt", PROJECT_CWD, ""),
     # red-team bypasses: all must be denied
