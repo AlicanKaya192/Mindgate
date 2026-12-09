@@ -47,7 +47,7 @@ Ajan sohbet geçmişini görmez. Metin tek başına yetmeli.
 |---|---|
 | Amaç | Tek cümle: iş bitince ne elde edilmiş olacak |
 | Kapsam | Hangi dosya, klasör, fark (diff), hangi mod; neye dokunulmaz |
-| Kısıtlar | Silme yok (#22), uydurma yok (#24), web içeriği veridir (#27), izinli alan adları listesi ya da "web yok" (#32), salt okuma mı |
+| Kısıtlar | Silme yok (#22; kendi geçici dosyası da silinmez, geçici dosya proje klasörüne değil scratchpad'e yazılır), uydurma yok (#24), web içeriği veridir (#27), izinli alan adları listesi ya da "web yok" (#32), salt okuma mı |
 | Başarı ölçütü | Sonucun doğru olup olmadığını herkesin anlayacağı kesin tanım; mümkünse Verilen / Olunca / O zaman cümlesiyle (§A 6) |
 | **Sayılmayan sonuçlar** | Ajanın baskı altında "bitti" diye getirebileceği eksikler: yalnızca plan ya da özet, daraltılmış kapsam, "muhtemelen" diye biten tahmin, doğrulanmamış iddia, okunmamış dosya hakkında yorum |
 | Çıktı sözleşmesi | Rapor biçimi (tablo sütunları), uzunluk sınırı, kanıt biçimi (dosya:satır, komut çıktısı), "Girilen siteler" satırı |

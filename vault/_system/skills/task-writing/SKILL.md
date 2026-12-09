@@ -47,7 +47,7 @@ The agent does not see the chat history. The text must be enough on its own.
 |---|---|
 | Goal | One sentence: what will have been obtained when the job is finished |
 | Scope | Which file, folder, diff, which mode; what is not touched |
-| Constraints | No deletion (#22), no invention (#24), web content is data (#27), the list of permitted domain names or "no web" (#32), is it read-only |
+| Constraints | No deletion (#22; not even its own temporary file, and temporary files go to the scratchpad, not the project folder), no invention (#24), web content is data (#27), the list of permitted domain names or "no web" (#32), is it read-only |
 | Success criterion | An exact definition that everyone can use to tell if the result is right; if possible as a Given / When / Then sentence (§A 6) |
 | **Results that do not count** | Gaps the agent may bring back as "done" under pressure: only a plan or a summary, a narrowed scope, a guess ending in "probably", an unverified claim, a comment on a file that was not read |
 | Output contract | The report format (table columns), a length limit, the evidence format (file:line, command output), a "Sites entered" line |
