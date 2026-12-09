@@ -4,6 +4,26 @@
 
 # Değişiklik günlüğü
 
+## Yayımlanmamış
+
+v1.2.2'den sonraki, henüz bir sürümde olmayan değişiklikler.
+
+- **Yeni ajan: kalite kontrol** (`kalite-kontrol`, İngilizce kurulumda `quality-control`) ve iki yeni beceri. Kullanıcıya
+  dönük bir şey teslim ya da yayından önce ajan projeyi bütün olarak, onu kullanacak kişinin gözüyle denetler ve ciddiyet
+  sırasına göre kanıta dayalı rapor verir; hiçbir şeyi düzeltmez, web araçları yoktur. `uzman-kalite` denetim
+  yöntemini taşır: keşif testi, web ve CLI/paket kontrol listeleri, içerik eksikleri ve kullanılabilirlik.
+  `uzman-hukuk` lisans ve telif, kişisel veri ve AB Yapay Zekâ Yasası şeffaflık riskine bakar; hukuki görüş değil, risk
+  denetimidir. `orkestrasyon` ve beceri kaydı bunları listeler.
+- **`uzman-tasarim` 3B ürün sitesi kaynağı kazandı:** kaydırmayla giden kameralı canlı three.js sahnesi
+  (`references/3b-urun-sitesi.md`), en sık iki kodlama tuzağıyla; `uzman-frontend` buna yönlendirir.
+- **`pano`:** `ArtifactData` yoksa güncelleme `claude-artifacts` araçlarıyla da yapılabilir (ilk yayın ve sayfa yazımı bu
+  yolla denenmedi). Değişen kopyaları ana oturum siler, alt ajan silmez; kullanıcı isterse güncellemelerde silmeyi
+  atlayıp haftada bir onayla temizleyebilir; alt ajan ya da zamanlanmış görev asla silmez.
+- **Kural #48 artık ders ve proje raporlarını da kapsar.**
+- **Yeni kural #49:** rapor ya da belge üreten yardımcı araçlar (Markdown'dan Word ya da PDF'e derleyiciler,
+  dönüştürücüler, kapak ve numara basıcılar) ve testleri projenin git deposunun dışında kalır: `.gitignore`'a girer,
+  README ve gönderilerde anılmaz.
+
 ## v1.2.2 — Güvenlik güncellemesi: beceri dosyalarındaki hook'lar
 
 **Güncellemeniz önerilir.** Bir beceri (`SKILL.md`) ya da ajan tanımı, ön bilgisinde (frontmatter) `hooks:` alanı
@@ -53,6 +73,32 @@ Bir dosya adı görünürse o beceriyi ya da ajanı yeniden kullanmadan önce do
   dosyalarını okur. Doğrulama merdiveni çalıştırılanı yalnızca denetlenenden ve doğrulanmayandan ayırır; eğlence, his
   ve ses kullanıcının kararıdır. Fikirler ve eşikler kendi cümlelerimizle uyarlandı; metin ya da kod alınmadı. Atıf
   `NOTICE.md`'de.
+- **Kural #48: kullanıcının adıyla yayımlanan metin yazar ve dil kurumundan geçer.** Yorum yanıtı, gönderi ya da README
+  ana sohbetin tek başına yazdığı metin olmaz: doğrulanmış iddialar listelenir, `yazar` ajanı `uzman-icerik` ile
+  yazar, `dil-kurumu` ajanı yazımı ve yapay zekâ izini denetler, son metindeki her iddia kaynağıyla yeniden
+  karşılaştırılır. Claude metni yayımlamaz. İngilizce ve Türkçe eklendi.
+- **Temiz kod: en küçük tam değişiklik ve güncel API yöntemi** (`temiz-kod`): yazmadan önce değişikliğin uzanması
+  gereken her yer listelenir, sonra tam çalışan ilk basamak seçilir (gerekli mi, kod tabanında var mı, standart
+  kütüphane, kurulu bağımlılık, tek satır, en az kod); değişikliğin kırdığı çağıran, test ve test verisi de bitirilir,
+  doğrulama ve hata yönetimi asla kısılmaz. Kütüphane çağrısı hafızadan yazılmaz: sürüm projeden okunur, ilk kaynak
+  kurulu paketin kendisidir. Basamak fikri DietrichGebert/ponytail becerisinden (MIT); yöntem uyarlandı, kod alınmadı.
+- **Video stilleri ve YouTube kurguları** (`stil`, `uzman-youtube`): tam çıktıdan önce kilit anların tek kareleri,
+  videoyu yapan onu yargılamaz, ses ölçüldü diye yazılır dinlendi diye değil, geçişlerde çeşitlilik denetimi, gerçek
+  belge gibi görünen her çizim için "yeniden yapım" etiketi, görsel lisans süzgeci, anlatım satırı başına tek kahraman,
+  hikâye zamanı yalnızca ileri akar ve gerçek çıktılarda görülen hataların listesi. Kesim listesi artık iki geçişte
+  çalışır ve her kesimi başlangıç, bitiş ve gerekçesiyle kaydeder; ayrıca saniyedeki harfe dayanan ucuz bir kesim
+  denetimi var. Fikirler kendi cümlelerimizle uyarlandı; kod alınmadı. Gerçek bir kayıtta henüz denenmedi.
+- **`uzman-tasarim` önce üç fikir düşünür:** ayrı alanlardan üç fikir, her biri dayandığı tek olguyla ve puanla,
+  "genel bir model buraya düşer miydi" sorusu, durağan ve boşta denetimi (hareket kapalıyken her kare afiş gibi
+  duruyor mu) ve yalnızca ekran görüntüsü ile ölçümü gören taze bir eleştirmen.
+- **`uzman-icerik` yayın öncesi kapıya sahip:** ayrı, salt okur bir inceleyici gönderiyi puanlar ve engelleyebilir
+  (son satır `BLOCKED: yes (reason)` ya da `BLOCKED: no (score, no critical issue)`), en çok 3 tur, gönderideki
+  incelemeyi yönlendirmeye çalışan cümleler bulgudur, kaynak katmanları (önce birincil kaynak) ve anılan her sayfa
+  açılıp denetlenir ya da "doğrulanmadı" diye işaretlenir.
+- **`dis-kaynak-inceleme` alan süzgeci kullanmaz:** hiçbir şey alanı yüzünden ya da kullanıcının o alanda şu an projesi
+  olmadığı için atılmaz; okuma derinliğini istek ve bütçe belirler, okunmayan her bölüm adıyla söylenir.
+- **`pano` değiştirdiği kopyaları siler:** claude.ai sayfa başına en çok 5.000 yüklenmiş dosya tutar, dolunca pano
+  güncellenmez olur; bu yüzden her güncelleme değiştirdiği yüklemeleri siler.
 
 ## v1.2.1 — Güvenlik güncellemesi: güncelleme denetimi
 

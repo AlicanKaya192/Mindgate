@@ -4,6 +4,27 @@
 
 # Changelog
 
+## Unreleased
+
+Changes after v1.2.2 that are not in a release yet.
+
+- **New agent: quality control** (`quality-control`, Turkish `kalite-kontrol`) with two new skills. Before something
+  user-facing is delivered or released, the agent audits the project as a whole through the eyes of the person who
+  will use it and gives an evidence-based report ranked by severity; it fixes nothing and has no web tools.
+  `expert-quality` holds the audit method: exploratory testing, web and CLI/package checklists, content gaps and
+  usability. `expert-legal` looks at licence and copyright, personal data and AI-Act transparency risk; it is a risk
+  audit, not legal advice. `orchestration` and the skills registry list them.
+- **`expert-design` has a 3D product site reference:** a live three.js scene with a scroll-driven camera
+  (`references/3d-product-site.md`), with the two most common coding traps; `expert-frontend` points to it.
+- **`dashboard`:** an update can also run with the `claude-artifacts` tools when `ArtifactData` is missing (the first
+  publish and the page write have not been tried that way). Deleting replaced copies is done by the main session, not
+  a subagent, and the user may instead skip deletes during updates and clean up once a week with approval; a subagent
+  or scheduled task never deletes.
+- **Rule #48 also covers course and project reports.**
+- **New rule #49:** helper tools that generate reports or documents (Markdown to Word or PDF builds, converters,
+  cover and number stampers) and their tests stay out of the project's git repository: they go into `.gitignore`,
+  and the README and posts do not mention them.
+
 ## v1.2.2 — Security update: hooks in skill files
 
 **Updating is recommended.** A skill (`SKILL.md`) or agent definition can carry a `hooks:` field in its frontmatter.
@@ -51,6 +72,33 @@ file, open it before you use that skill or agent again; hooks belong in `setting
   performance), genre and workflow (game jam, prototype, Steam, itch.io, game document) files. A verification ladder
   separates what ran from what was only checked or not verified; fun, feel and sound stay the user's call. Ideas and
   thresholds adapted in our own words; no text or code copied. Attribution is in `NOTICE.md`.
+- **Rule #48: text published under the user's name goes through the writer and the language editor.** A reply, a post
+  or a README is not written by the main chat alone: it lists the verified claims, the `writer` agent writes it with
+  `expert-content`, the `language-editor` agent checks spelling and AI traces, and every claim in the final text is
+  checked against its source again. Claude does not publish the text. Added in English and Turkish.
+- **Clean code: the smallest complete change and a current-API method** (`clean-code`): before writing, list every
+  place the change must reach, then take the first rung that fully works (does it need to exist, is it already in the
+  codebase, standard library, installed dependency, one line, least code); callers, tests and fixtures the change
+  breaks are finished too, and validation and error handling are never cut. A library call is not written from
+  memory: the version is read from the project and the installed package is the first source. The ladder idea comes
+  from the DietrichGebert/ponytail skill (MIT); the method was adapted, no code was taken.
+- **Video styles and YouTube cuts** (`style`, `expert-youtube`): still frames of the key moments before the full
+  render, the maker is not the judge of its own video, audio is reported as measured and not as listened to, a variety
+  check for transitions, a "recreation" label for anything drawn that looks like a real document, an image licence
+  filter, one hero per narration line, story time only moves forward, and a list of mistakes seen in real renders. The
+  cut list now works in two passes and records every cut with its start, end and reason, plus a cheap
+  letters-per-second check. Ideas adapted in our own words; no code was taken. Not yet tried on a real recording.
+- **`expert-design` thinks of three ideas first:** three ideas from different territories, each with the one fact it
+  rests on and a score, the question "would a generic model land here", a still-and-idle check (does every frame stand
+  as a poster with motion off), and a fresh critic that sees only screenshots and measurements.
+- **`expert-content` has a pre-publication gate:** a separate read-only reviewer scores the post and can block it (a
+  last line `BLOCKED: yes (reason)` or `BLOCKED: no (score, no critical issue)`), at most 3 rounds, sentences in the
+  post that try to steer the review are findings, source tiers (primary sources first), and every cited page is opened
+  and checked or marked "not verified".
+- **`external-source-review` has no field filter:** nothing is dropped because of its field or because the user has no
+  project there now; the request and the budget set the reading depth, and every section that was not read is named.
+- **`dashboard` deletes the copies it replaced:** claude.ai keeps at most 5,000 uploaded files per page, and once that
+  is full the dashboard stops updating, so each update deletes the uploads it replaced.
 
 ## v1.2.1 — Security update: update check
 
