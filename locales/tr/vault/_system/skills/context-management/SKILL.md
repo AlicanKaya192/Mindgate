@@ -30,6 +30,7 @@ Oturum durumunu (vault'a, ilerleme dosyasına ya da devir notuna) yazarken şu b
   - açık hatalar, hata mesajı aynen
 - **Bekleyenler:** kullanıcıdan beklenen onay ve sorular. `gelen/bekleyenler.md` ile aynı numaralar kullanılır.
 - **Sıradaki adımlar.**
+- **Yüklenecek beceriler:** sıradaki işe başlarken yeni oturumun yüklemesi gereken beceriler, adıyla (ör. `debugging`, `expert-ml`).
 
 Bölüm, kontrol listesi gibi çalışır: boş kalan bölüm neyin unutulduğunu gösterir. Özet her seferinde baştan üretilmez. Yalnızca yeni kısım özetlenir ve var olan bölümlere eklenir; baştan üretmek her turda ayrıntı kaybettirir.
 

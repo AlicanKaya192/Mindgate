@@ -32,6 +32,7 @@ Expertise pack (not an agent): every agent that loads it (central, reviewer, imp
 Ideas are in our own words.
 - **Clarify by asking questions:** In an unclear design, ask the questions in order before writing code. Each answer closes a decision branch. Answers are written to the ADR or the project glossary. Do not reopen a decision the user gave.
 - **Deep module, small interface:** Let a module do a lot of work and show the outside a small, simple interface. Avoid shallow wrappers that only pass the call on.
+- **Deletion test:** Imagine deleting a module. If the complexity disappears with it, the module only passes calls on (shallow) and can move into its callers. If the complexity spreads to the callers, the module does real work and stays. An interface or adapter with a single implementation is a hypothetical seam: add it only when a second implementation really arrives.
 - **Domain model and glossary:** Terms in the project have a single meaning (e.g. the difference between "user" and "account"). If needed, write a short glossary on the project page.
 - **Big task:** plan → work items cut into vertical slices (each works and is verified on its own) → dependency order. If working in parallel, a file-ownership map.
 - **Prototype:** Answer a design question with a small throwaway prototype. The prototype is marked "throwaway" from the start and is not carried into the product.

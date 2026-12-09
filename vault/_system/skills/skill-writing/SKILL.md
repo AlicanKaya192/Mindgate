@@ -27,6 +27,7 @@ Method skill (not an agent). The steps for adding are on the [[skills-registry]]
 - **Keep it short:** A skill preloaded for an agent enters the context at every run. A preloaded method skill should not pass about 60 lines, the others 150 lines.
   - Put long reference material under `references/` and say where to read it.
   - Do not repeat what is written in another skill, give its name.
+- **No-op test:** For each sentence ask: without this sentence, would the model behave differently? If not ("be careful", "write good code", things that are already the default), delete it; it takes space and hides the real rule.
 - The "no surprises" principle: The content of the skill must not do anything that is not expected from its name and description.
 - **Shareable (#44):** A skill has no user name, projects, rejections, quotes or records; it says "the user". Personal information stays in the vault; the skill only says where to read it. If an example is needed, write a general one.
 

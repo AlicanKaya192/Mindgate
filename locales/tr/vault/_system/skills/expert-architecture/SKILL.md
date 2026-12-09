@@ -31,6 +31,7 @@ Uzmanlık paketi (ajan değil): bunu yükleyen her ajan (merkezî, inceleyici, u
 Fikirler kendi cümlelerimizle yazıldı.
 - **Soru sorarak netleştir:** Belirsiz bir tasarımda kod yazmadan önce soruları sırayla sor. Her cevap bir karar dalını kapatır. Cevaplar ADR'ye ya da proje sözlüğüne yazılır. Kullanıcının verdiği kararı yeniden tartışma.
 - **Derin modül, küçük arayüz:** Bir modül çok iş yapsın, dışarıya az ve sade arayüz göstersin. Sadece çağrıyı aktaran sığ sarmalayıcılardan kaçın.
+- **Silme testi:** Bir modülü sildiğini düşün. Karmaşıklık onunla birlikte kayboluyorsa modül yalnızca çağrı aktarıyordur (sığ), çağıranlara taşınabilir. Karmaşıklık çağıranlara dağılıyorsa modül iş görüyordur, kalır. Tek bir uygulaması olan arayüz ya da adaptör varsayımsal bir dikiştir (seam): ikinci uygulama gerçekten gelene kadar eklenmez.
 - **Alan modeli ve sözlük:** Projedeki terimlerin tek anlamı olsun (ör. "kullanıcı" ile "hesap" farkı). Gerekirse proje sayfasına kısa bir sözlük yaz.
 - **Büyük iş:** plan → dikey dilimlere bölünmüş iş parçaları (her biri tek başına çalışır ve doğrulanır) → bağımlılık sırası. Paralel çalışılacaksa dosya sahipliği haritası.
 - **Prototip:** Bir tasarım sorusunu atılacak küçük bir prototiple cevapla. Prototip baştan "atılacak" diye işaretlenir, ürüne taşınmaz.

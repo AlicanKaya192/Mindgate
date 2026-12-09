@@ -30,6 +30,7 @@ When writing the session state (to the vault, a progress file or a handoff note)
   - open errors, error message verbatim
 - **Pending:** approvals and questions expected from the user. Use the same numbers as `inbox/pending.md`.
 - **Next steps.**
+- **Skills to load:** the skills the new session should load when it starts the next task, by name (e.g. `debugging`, `expert-ml`).
 
 The sections work like a checklist: an empty section shows what was forgotten. The summary is not regenerated from scratch each time. Only the new part is summarized and added to the existing sections; regenerating from scratch loses detail every round.
 

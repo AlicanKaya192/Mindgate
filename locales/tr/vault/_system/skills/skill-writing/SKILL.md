@@ -27,6 +27,7 @@ Yöntem becerisi (ajan değil). Ekleme adımları [[beceriler]] sayfasında ("Ye
 - **Kısa tut:** Ajanlara önceden yüklenen beceri her çalıştırmada bağlama girer. Önceden yüklenen yöntem becerisi yaklaşık 60 satırı geçmesin, diğerleri 150 satırı.
   - Uzun başvuru bilgisini `references/` altına koy ve nerede okunacağını söyle.
   - Başka beceride yazanı tekrar etme, adını ver.
+- **No-op testi:** Her cümle için sor: bu cümle olmasa model farklı davranır mıydı? Davranmayacaksa ("dikkatli ol", "iyi kod yaz" gibi zaten varsayılan olan) cümleyi sil; yer kaplar, asıl kuralı gölgeler.
 - "Sürpriz yok" ilkesi: Becerinin içeriği, adı ve açıklamasından beklenmeyecek bir şey yapmamalı.
 - **Paylaşılabilir (#44):** Beceride kullanıcının adı, projeleri, redleri, sözleri, kayıtları olmaz; "kullanıcı" denir. Kişiye özel bilgi vault'ta durur; beceri yalnızca nereden okunacağını söyler. Örnek gerekiyorsa genel yaz.
 

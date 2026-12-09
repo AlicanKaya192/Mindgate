@@ -25,6 +25,10 @@ Testten önce kod yazdıysan: o kodu **silme** (#22). Kenara al ve testi ona bak
 - Sınır durumları ayrı testlerde: boş, tek eleman, çok büyük, geçersiz girdi, hata yolu.
 - **Test kazara geçemesin:** Önemli bir test için kodu bilerek boz ve testin kaldığını gör. Hep geçen test, hiç test olmamasından kötüdür.
 - **Bozmanın uygulandığını kanıtla:** Kırmızıyı kodu ya da test verisini bozarak elde ettiysen, bozmanın gerçekten yerine geçtiğini temiz kopyayla karşılaştırarak (`diff`) göster. Uygulanmamış bir bozma, testin kalmasını bekleyeceğin yerde onu boşuna geçirir.
+- **Kaçınılacak test kalıpları:**
+  - *Totolojik test:* beklenen değeri test edilen kodla aynı yoldan hesaplayan test her zaman geçer. Beklenen değer bağımsız bir kaynaktan gelir: elle hesaplanmış sabit, belge, bilinen örnek.
+  - *Yatay dilim:* önce bütün testleri, sonra bütün kodu yazmak. Bir davranışın testi ve kodu birlikte, dikey dilim olarak ilerler; bir test kırmızı → yeşil olmadan sıradakine geçilmez.
+  - *Uygulamaya bağlı test:* iç fonksiyon adına, çağrı sırasına ya da özel alana bakan test, davranış aynı kalsa da yeniden düzenlemede kırılır. Test genel arayüzden davranışı sınar.
 - **Test sınırını önerirken:** Hangi arayüzden (modül, fonksiyon, komut satırı) test edeceğini yazarken her sınır için tek satır ekle: neyi yakalar, neyi kaçırır. Kaçırdığı şey başka bir testin işidir ya da bilerek bırakılmıştır; bunu söyle.
 
 ## Hata düzeltmede regresyon testi

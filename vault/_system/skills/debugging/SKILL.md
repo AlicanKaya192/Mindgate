@@ -14,6 +14,7 @@ Search `problems/` for the error message and for similar meaning (`grep`, `searc
 ## 1. Root-cause investigation (before fixing)
 - **Read the error message to the end:** stack trace, file:line, error code. The answer is often there.
 - **Reproduce:** Are the steps exact, does it happen every time? If it cannot be reproduced, do not guess; collect data.
+- **Red command gate:** Find one command (a test, a small script, `curl`) that gives exactly the symptom the user sees, gives the same result every time and finishes fast. Do not move on to reading code and building theories until this command is red; if there is no gate, build it first. The fix is done when the same command turns green.
 - **Look at recent changes:** `git diff`, recent commits, new dependency, setting, environment difference.
 - **In a multi-layer system, measure the boundaries:** At each component boundary (e.g. script → subprocess → file) print the data going in and coming out once. Prove at which layer it breaks, then go down into that layer.
 - **Trace the data backwards:** Where did the wrong value come from, who called with this value? Go up to the source; fix at the source.
@@ -23,7 +24,8 @@ Search `problems/` for the error message and for similar meaning (`grep`, `searc
 - If you are applying a pattern or an example, read the reference from start to end; do not skim.
 
 ## 3. Hypothesis and test
-- Write a single hypothesis: "X is the root cause, because Y."
+- Write 3–5 hypotheses and rank them by likelihood. Make each one falsifiable: "If X is the root cause, changing Y removes the symptom." A single hypothesis anchors on the first idea.
+- Test the hypotheses in order, one at a time.
 - Test with the **smallest** change; one variable at a time. If it did not hold, do not add a new fix on top; revert the change and form a new hypothesis.
 - If you do not understand, say "I don't understand X" (#24). Do not pretend.
 

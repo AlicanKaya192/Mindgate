@@ -14,6 +14,7 @@ Yöntem becerisi (ajan değil). Kural #24 (önce doğrula) ve vault `CLAUDE.md` 
 ## 1. Kök neden araştırması (düzeltmeden önce)
 - **Hata mesajını sonuna kadar oku:** yığın izi (stack trace), dosya:satır, hata kodu. Çoğu zaman cevap oradadır.
 - **Yeniden üret:** Adımlar kesin mi, her seferinde oluyor mu? Üretilemiyorsa tahmin etme, veri topla.
+- **Kırmızı komut kapısı:** Kullanıcının gördüğü belirtiyi aynen veren, her seferinde aynı sonucu veren ve hızlı biten tek bir komut bul (test, küçük betik, `curl`). Bu komut kırmızı vermeden kodu okuyup kuram kurmaya geçme; kapı yoksa önce onu kur. Düzeltmenin bitişi de aynı komutun yeşil vermesidir.
 - **Son değişikliklere bak:** `git diff`, son commit'ler, yeni bağımlılık, ayar, ortam farkı.
 - **Çok katmanlı sistemde sınırları ölç:** Her bileşen sınırında (ör. betik → alt süreç → dosya) giren ve çıkan veriyi bir kez yazdır. Hangi katmanda bozulduğunu kanıtla, sonra o katmana in.
 - **Veriyi geriye izle:** Hatalı değer nereden geldi, kim bu değerle çağırdı? Kaynağa kadar çık; düzeltmeyi kaynakta yap.
@@ -23,7 +24,8 @@ Yöntem becerisi (ajan değil). Kural #24 (önce doğrula) ve vault `CLAUDE.md` 
 - Bir kalıbı ya da örneği uyguluyorsan referansı baştan sona oku, göz gezdirme.
 
 ## 3. Hipotez ve test
-- Tek hipotez yaz: "X kök nedendir, çünkü Y."
+- 3–5 hipotez yaz ve olasılığa göre sırala. Her biri yanlışlanabilir olsun: "X kök nedense, Y'yi değiştirmek belirtiyi kaldırır." Tek hipotez ilk akla gelen fikre çapa atar.
+- Hipotezleri sırayla, her seferinde biriyle sına.
 - **En küçük** değişiklikle sına; aynı anda tek değişken. Tutmadıysa üstüne yeni düzeltme ekleme, değişikliği geri al ve yeni hipotez kur.
 - Anlamıyorsan "X'i anlamıyorum" de (#24). Bilmiyormuş gibi yapma.
 
