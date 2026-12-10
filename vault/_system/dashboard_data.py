@@ -2,7 +2,10 @@
 
 Only Claude can publish them, with its own Artifact tools (the /dashboard skill); this script only writes JSON files
 under `_system/output/dashboard/` (outside git) and a manifest of their SHA-256 values, so the skill uploads only the
-data sets that changed. The data sets, their ids and fields follow the dashboard data contract (20 sets plus `meta`).
+data sets that changed. The data sets, their ids and fields follow the dashboard data contract (19 sets plus `meta`).
+The `log` data set carries the last 30 days only: every update uploads the data as new files, and the dashboard's upload
+store has a limit. `project_status` reads the local git repository of every active project with read-only commands;
+it never goes to the network (no fetch) and the folder path does not reach the data.
 
 Privacy filter (rules #17, #18): `me/`, the root `CLAUDE.md`, raw session records (only their number), notes with
 `privacy: private` and paths with a sensitive name never reach a data set; neither do links that touch them. Every text
@@ -23,10 +26,12 @@ import argparse
 import ast
 import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
 from contextlib import nullcontext
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I does not put the script folder on the path
@@ -35,7 +40,7 @@ import session_mode as sm  # noqa: E402
 from common import ascii_lower, atomic_write, frontmatter, locked, name, sensitive_path, vault_path  # noqa: E402
 
 DATASETS = ("meta", "notes", "log", "versions", "links", "tasks", "counts", "progress", "weekly", "pending", "agents",
-            "agent_runs", "expertise", "skills", "discoveries", "rules", "health", "handoff", "system", "cost", "councils")
+            "agent_runs", "expertise", "skills", "rules", "health", "handoff", "system", "councils", "project_status")
 PLACEHOLDER = "_placeholder"
 PLACEHOLDER_KEY = "_placeholder"
 HIDDEN_TEXT = "[hidden]"          # the page shows its own word for it
@@ -49,6 +54,7 @@ ROOT_PAGES = {"index", "log"}                       # pages that are not expecte
 WORK_TYPES = {"project", "progress", "idea", "draft"}   # checklists in other notes are not tasks
 HIDDEN_OPERATIONS = {"profile", "rule"}             # their log titles and bodies stay out
 STALE_DAYS = 60
+LOG_DAYS = 30                                       # the log data set: the last 30 days (fewer uploads to the dashboard)
 SUMMARY_CHARS, DETAIL_CHARS, LOG_CHARS, PROGRESS_CHARS, HANDOFF_CHARS = 220, 260, 420, 420, 1500
 WEEKLY_CHARS, LIST_CHARS, COUNCIL_SUMMARY_CHARS, RULE_TITLE_CHARS = 400, 900, 300, 80
 ATTACHMENTS = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf"}
@@ -59,7 +65,6 @@ SOURCE_ASSETS = "assets"
 LINK = re.compile(r"\[\[([^\]|#]+)")
 LINK_TEXT = re.compile(r"\[\[([^\]|]+)\|?([^\]]*)\]\]")
 EMBED_OR_LINK = re.compile(r"!?" + LINK_TEXT.pattern)
-MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 CODE_BLOCK = re.compile(r"```.*?```", re.S)
 CODE_SPAN = re.compile(r"`[^`\n]*`")
 TASK = re.compile(r"^\s*- \[( |x|X)\] (.+)$", re.M)
@@ -730,6 +735,12 @@ def log_project(text: str, notes: dict, projects: dict, folder: str) -> str:
     return ""
 
 
+def recent_log(rows: list[dict], today: str, days: int) -> list[dict]:
+    """The log rows of the last `days` days, today included; their numbers stay those of the whole log."""
+    since = (date.fromisoformat(today) - timedelta(days=days - 1)).isoformat()
+    return [r for r in rows if r["date"] >= since]
+
+
 def pending_text() -> str:
     archive = vault_path("archive", "pending")
     texts = [read(p) for p in sorted(archive.glob("*.md"))] if archive.is_dir() else []
@@ -1028,96 +1039,6 @@ def skill_rows(private: set) -> list[dict]:
     return rows
 
 
-# ---------- discoveries: trending projects and proposals (rule #31) ----------
-STAR_MEASURE = re.compile(r"([\d.,]+)\s*(k|bin)?\s*★\s*·\s*(\d{4}-\d{2}-\d{2})(\s*\((?:unverified|doğrulanmadı|kaşif)\))?", re.I)
-POPULARITY = ((100_000, "very_high"), (10_000, "high"), (1_000, "medium"), (0, "low"))   # GitHub stars
-FIT = {4: "high", 3: "medium"}      # how many of the four proposal criteria hold; fewer is "low"
-FIT_LOW = "low"
-CRITERION_MET = "✓"
-THOUSAND = 1000
-
-
-def trending_page() -> Path:
-    """The trending note; a Turkish install written by the Turkish weekly task keeps it under its Turkish name."""
-    english = vault_path("knowledge", "trending", "trending-projects.md")
-    turkish = vault_path("knowledge") / "gundem" / "gundemdeki-projeler.md"
-    return english if english.is_file() or not turkish.is_file() else turkish
-
-
-def star_count(digits: str, thousands: str) -> int:
-    """'12.3' + 'k' -> 12300, '298,1' + 'bin' -> 298100, '1,234' -> 1234 (without a suffix, separators group thousands)."""
-    if not thousands:
-        return int(re.sub(r"[.,]", "", digits) or 0)
-    decimal = re.sub(r"[.,](?=.*[.,])", "", digits).replace(",", ".")
-    return round(float(decimal) * THOUSAND)
-
-
-def star_measures(cell: str) -> list[tuple[int, str, bool]]:
-    """'12.3k ★ · 2026-10-12; 13k ★ · 2026-10-20' -> [(12300, '2026-10-12', False), ...], by date."""
-    measures = [(star_count(digits, thousands), day, bool(unverified))
-                for digits, thousands, day, unverified in STAR_MEASURE.findall(cell)]
-    return sorted(measures, key=lambda m: m[1])
-
-
-def movement(measures: list[tuple[int, str, bool]]) -> str:
-    """The average daily growth between the last two measures; one measure gives no guess."""
-    if len(measures) < 2:
-        return "single measure; growth not known yet"
-    (before, first_day, _), (last, last_day, _) = measures[-2], measures[-1]
-    days = max(1, (date.fromisoformat(last_day) - date.fromisoformat(first_day)).days)
-    change = last - before
-    return f"{'+' if change >= 0 else '−'}{abs(change):,} ★ ({days} days, ~{abs(change) // days:,}/day)"
-
-
-def discovery_row(key: str, kind: str, **fields) -> dict:
-    """The shared shape: the page expects the same fields in every row."""
-    row = {"key": key, "kind": kind, "name": "", "url": "", "what": "", "goal": "", "use": "", "license": "", "date": "",
-           "trending": "", "stars": 0, "rating": "", "unverified": 0, "movement": "", "criteria": "", "difficulty": "",
-           "needs": "", "reason": "", "first_step": "", "source": "", "status": "", "rejected_kind": "", "words": "",
-           "instead": ""}
-    return {**row, **fields}
-
-
-def trending_rows(private: set) -> list[dict]:
-    rows = []
-    for i, cells in enumerate(table_rows(hide_private_links(public_text(trending_page()), private))):
-        project, what, goal, use, trend, license_, first_seen, source = padded(cells, 8)
-        link = MD_LINK.search(project)
-        measures = star_measures(trend)
-        stars = measures[-1][0] if measures else 0
-        rows.append(discovery_row(
-            f"trending#{i}", "trending", name=link.group(1) if link else plain(project), url=link.group(2) if link else "",
-            what=bare(what), goal=bare(goal), use=bare(use), license=license_, date=first_seen,
-            trending=trend.split(";")[-1].strip(), stars=stars,
-            rating=next(label for limit, label in POPULARITY if stars >= limit) if measures else "",
-            unverified=int(bool(measures) and measures[-1][2]), movement=movement(measures), source=bare(source)))
-    return rows
-
-
-def proposal_rows(private: set) -> list[dict]:
-    rows = []
-    for i, cells in enumerate(table_rows(hide_private_links(public_text(vault_path("ideas", "project-proposals.md")), private))):
-        day, proposal, what, goal, use, criteria, difficulty, needs, first_step, source, status = padded(cells, 11)
-        rows.append(discovery_row(
-            f"proposal#{i}", "proposal", name=bare(proposal), what=bare(what), goal=bare(goal), use=bare(use), date=day,
-            rating=FIT.get(min(criteria.count(CRITERION_MET), 4), FIT_LOW), criteria=criteria, difficulty=bare(difficulty),
-            needs=bare(needs), first_step=bare(first_step), source=bare(source), status=status))
-    return rows
-
-
-def rejected_rows(private: set) -> list[dict]:
-    rows = []
-    for i, cells in enumerate(table_rows(hide_private_links(public_text(vault_path("ideas", "rejected-proposals.md")), private))):
-        day, proposal, words, reason, instead, status = padded(cells, 6)
-        rows.append(discovery_row(f"rejected#{i}", "rejected", name=bare(proposal), date=day, words=bare(words),
-                                  reason=bare(reason), instead=bare(instead), status=status))
-    return rows
-
-
-def discovery_rows(private: set) -> list[dict]:
-    return trending_rows(private) + proposal_rows(private) + rejected_rows(private)
-
-
 # ---------- rules ----------
 def rule_title_and_text(cell: str) -> tuple[str, str]:
     """A bold start is the title, otherwise the first sentence; the title is not repeated in the text."""
@@ -1265,26 +1186,102 @@ def system_rows() -> list[dict]:
     return [{**row, "order": i} for i, row in enumerate(rows)]
 
 
-COST_FIELDS = ("key", "kind", "model", "input", "output", "cache_read", "cache_write", "cost_usd", "unpriced_models", "chat",
-               "folder", "agent", "date", "order")
-
-
-def cost_rows() -> list[dict]:
-    """Sessions and subagent runs of the days that ended (cost.py); the folder holds no user name (cost.folder_name)."""
-    import cost
-    return [{k: r.get(k, "") for k in COST_FIELDS} for r in cost.finished_rows(cost.rows())]
-
-
 def collect_extras() -> dict:
-    """Health, system and cost rows. A tool that fails leaves its data set to the placeholder, the rest still builds."""
+    """Health and system rows. A tool that fails leaves its data set to the placeholder, the rest still builds."""
     extras = {}
-    for dataset, collect in (("health", health_rows), ("system", system_rows), ("cost", cost_rows)):
+    for dataset, collect in (("health", health_rows), ("system", system_rows)):
         try:
             extras[dataset] = collect()
         except Exception as error:   # one broken tool must not stop the dashboard; the error is kept for health.py
             common.log_error(f"dashboard_data {dataset}", error)
             extras[dataset] = []
     return extras
+
+
+# ---------- project status: the local git repository of every active project (read only, no network) ----------
+GIT_TIMEOUT_S = 10
+# No optional lock (git status would refresh the index otherwise) and no password prompt
+GIT_READ_ONLY = {"GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0"}
+REPO_COMMENT = re.compile(r"\s*\([^)]*\)$")         # a closing note: 'C:\Code\x (local git only)'
+VERSION_NUMBER = re.compile(r"\d+(?:\.\d+)*$")
+
+
+def repo_folder(value) -> Path | None:
+    """The local folder in a project's `repo:` field; None when the field holds no absolute local path (empty, a URL)."""
+    text = REPO_COMMENT.sub("", str(value or "").strip())
+    if not text or "://" in text:
+        return None
+    path = Path(text).expanduser()
+    return path if path.is_absolute() else None
+
+
+def git_read(repo: Path, *args: str) -> str | None:
+    """The output of a read-only git command; None when git fails, is missing or runs out of time."""
+    try:
+        done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_S,
+                              env={**os.environ, **GIT_READ_ONLY})
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def git_status(repo: Path) -> dict:
+    """Branch, commits not pushed to the upstream, uncommitted changes, the last tag and the commits after it."""
+    branch = git_read(repo, "symbolic-ref", "--short", "-q", "HEAD")
+    detached = branch is None
+    if detached:
+        branch = git_read(repo, "rev-parse", "--short", "HEAD")
+    ahead = git_read(repo, "rev-list", "--count", "@{u}..HEAD")
+    changes = git_read(repo, "status", "--porcelain")
+    tag = git_read(repo, "describe", "--tags", "--abbrev=0") or ""
+    after_tag = number(git_read(repo, "rev-list", "--count", f"{tag}..HEAD")) if tag else 0
+    return {"branch": branch or "", "detached": int(detached and bool(branch)), "upstream": int(ahead is not None),
+            "unpushed": number(ahead), "changes": len(changes.splitlines()) if changes else 0, "tag": tag,
+            "after_tag": after_tag, "release_pending": int(after_tag > 0),
+            "last_commit": (git_read(repo, "log", "-1", "--format=%cI") or "")[:10]}
+
+
+def version_match(tag: str, version: str) -> str:
+    """Whether the last tag is the latest version in the notes; the tag's prefix is left out ('setup-1.9.0' = '1.9.0')."""
+    if not tag or not version:
+        return ""
+    found = VERSION_NUMBER.search(tag)
+    return "equal" if found and found.group(0) == version.lstrip("vV") else "different"
+
+
+def project_status_row(project: str, folder: Path | None, note_version: str) -> dict:
+    """One project; `state` says when there is no folder, the folder is not there or it is not a git repository."""
+    row = {"key": project, "project": project, "state": "ok", "branch": "", "detached": 0, "upstream": 0, "unpushed": 0,
+           "changes": 0, "tag": "", "after_tag": 0, "release_pending": 0, "last_commit": "", "note_version": note_version,
+           "version_match": ""}
+    if folder is None:
+        return {**row, "state": "no_folder"}
+    if not folder.is_dir():
+        return {**row, "state": "missing"}
+    if not (folder / ".git").exists():
+        return {**row, "state": "not_git"}
+    status = git_status(folder)
+    return {**row, **status, "version_match": version_match(status["tag"], note_version)}
+
+
+def is_active_project_home(note: dict) -> bool:
+    parts = Path(note["path"]).parts
+    return (note["type"] == "project" and note["status"] == "active" and note["folder"] == "projects"
+            and parts[1:] == (note["id"], f"{note['id']}.md"))
+
+
+def project_status_rows(notes: dict, versions: list[dict]) -> list[dict]:
+    """Every active public project home; the folder comes from its `repo:` field and never reaches the row."""
+    latest = {}
+    for v in sorted(versions, key=lambda v: str(v["date"])):
+        latest[v["project"]] = v["version"]
+    rows = []
+    for stem, note in sorted(notes.items()):
+        if is_active_project_home(note):
+            fields = frontmatter(read(common.VAULT / note["path"]))[0]
+            rows.append(project_status_row(stem, repo_folder(fields.get("repo")), latest.get(stem, "")))
+    return rows
 
 
 # ---------- build and write ----------
@@ -1298,13 +1295,14 @@ def build_datasets(today: str, extras: dict, trace: dict | None = None) -> dict:
     councils = sorted(scan.councils, key=lambda r: (str(r["date"]), r["key"]), reverse=True)
     data = {
         "meta": [{"key": "meta", "language": common.LANGUAGE, "generated": today}],
-        "notes": list(scan.notes.values()), "log": log, "versions": scan.versions, "links": links, "tasks": scan.tasks,
+        "notes": list(scan.notes.values()), "log": recent_log(log, today, LOG_DAYS), "versions": scan.versions,
+        "links": links, "tasks": scan.tasks,
         "counts": count_rows(scan, log, text_of_log), "progress": scan.progress, "weekly": weekly_rows(scan.private),
         "pending": pending_rows(scan.notes, scan.private, trace), "agents": agents, "agent_runs": runs,
-        "expertise": expertise_rows(scan.private), "skills": skill_rows(scan.private), "discoveries": discovery_rows(scan.private),
+        "expertise": expertise_rows(scan.private), "skills": skill_rows(scan.private),
         "rules": rule_rows(scan.private), "health": extras.get("health", []), "handoff": handoff_rows(scan.private),
-        "system": extras.get("system", []),
-        "cost": extras.get("cost", []), "councils": councils,
+        "system": extras.get("system", []), "councils": councils,
+        "project_status": project_status_rows(scan.notes, scan.versions),
     }
     return {dataset: [scrubbed(row) for row in data[dataset]] or [placeholder()] for dataset in DATASETS}
 

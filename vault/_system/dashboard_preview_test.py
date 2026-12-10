@@ -133,5 +133,29 @@ class OutputPathTest(PreviewCase):
         self.assertIn("nope.html", printed.getvalue())
 
 
+class PageDatasetsTest(unittest.TestCase):
+    """The page knows the data sets the data script builds and reads no other (a removed data set stays removed)."""
+
+    def setUp(self):
+        self.page = dp.DEFAULT_PAGE.read_text(encoding="utf-8")
+
+    def test_the_page_list_is_the_data_script_list(self):
+        listed = re.search(r"const DATASETS = \[(.*?)\];", self.page, re.S)
+        self.assertEqual(tuple(re.findall(r"'(\w+)'", listed.group(1))), dp.DATASETS)
+
+    def test_the_page_reads_only_known_data_sets(self):
+        read = set(re.findall(r"\b(?:rows|state)\('(\w+)'\)|data-source=\"(\w+)\"|\bdata: '(\w+)'", self.page))
+        self.assertLessEqual({name for match in read for name in match if name}, set(dp.DATASETS))
+
+    def test_removed_data_sets_are_not_read(self):
+        for removed in ("cost", "discoveries"):
+            with self.subTest(removed=removed):
+                found = re.search(rf"'{removed}'|\"{removed}\"", self.page)
+                self.assertIsNone(found, found and self.page[max(0, found.start() - 60):found.end() + 20])
+
+    def test_the_project_status_table_is_on_the_page(self):
+        self.assertIn('data-source="project_status"', self.page)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,6 +3,7 @@ and never reads the real vault or the real transcripts; nothing is deleted (#22)
 import contextlib
 import io
 import json
+import subprocess
 import tempfile
 import sys
 import unittest
@@ -21,8 +22,7 @@ TODAY = "2026-11-10"
 EN_NAMES = {"folders": {}, "files": {}}
 SECRET = "sk-ant-abcdefghijklmnopqrstuvwx1234"  # secret-scan: allow (fake key on purpose)
 CONTRACT_IDS = ("meta", "notes", "log", "versions", "links", "tasks", "counts", "progress", "weekly", "pending", "agents",
-                "agent_runs", "expertise", "skills", "discoveries", "rules", "health", "handoff", "system", "cost",
-                "councils")
+                "agent_runs", "expertise", "skills", "rules", "health", "handoff", "system", "councils", "project_status")
 
 
 def note(kind: str, title: str, body: str = "", **fields) -> str:
@@ -154,14 +154,6 @@ class EverySourceCase(VaultCase):
         self.write("_system/skills/expert-ml/SKILL.md", f"---\nname: {s}\ndescription: {s}\n---\n\nIdea sources: {s}\n"
                                                         f"https://{s}.example/x\n\n## Lessons\n- 2026-11-09 {s}\n")
         self.write("_system/skills/skills-registry.md", table("| Pack | Field | Usage | Last used |", f"| `expert-ml` | {s} | 3 | {s} |"))
-        self.write("knowledge/trending/trending-projects.md", note("entry", "Trending", table(
-            "| Project | What | Goal | Use | Trend | License | First seen | Source |",
-            f"| [{s}](https://example.com/{s}) | {s} | {s} | {s} | 1,200 ★ · 2026-11-01 | {s} | 2026-11-01 | {s} |")))
-        self.write("ideas/project-proposals.md", note("entry", "Proposals", table(
-            "| Date | Proposal | What | Goal | Use | Criteria | Difficulty | Requirements | First step | Source | Status |",
-            "| 2026-11-09 | " + " | ".join([s] * 10) + " |")))
-        self.write("ideas/rejected-proposals.md", note("idea", "Rejected", table(
-            "| Date | Proposal | User's words | Reason | Chosen instead | Status |", "| 2026-11-09 | " + " | ".join([s] * 5) + " |")))
         self.write("rules/general-rules.md", "# Rules\n\n" + table("| # | Rule | Why |", f"| 1 | **{s}.** {s} | {s} |"))
         self.write("rules/rule-violations.md", note("rule", "Violations", table(
             "| Date | Rule | What happened | Root cause | Fix and safeguard | Noticed by | Chat |",
@@ -175,17 +167,13 @@ class EverySourceCase(VaultCase):
         with mock.patch.object(health, "hook_states", return_value=[("Stop", s, True)]), \
                 mock.patch("task_status.read_statuses", return_value=statuses):
             system = dd.system_rows()
-        cost_row = {k: s for k in ("key", "kind", "model", "unpriced_models", "chat", "folder", "agent")}
-        with mock.patch("cost.rows", return_value=[{**cost_row, "date": "2026-11-09", "input": 1, "output": 1,
-                                                    "cache_read": 0, "cache_write": 0, "cost_usd": 1.0}]):
-            cost_rows = dd.cost_rows()
         result = health.Result(s, s, s, s, s, s)
         with mock.patch.object(health, "checks", return_value=[result]):
             health_rows = dd.health_rows()
         trace = {"chats": {"abcd1234": {"title": s, "folder": s}},
                  "notes": {"a": {"first": ["2026-11-09T10:00", "abcd1234"], "last": ["2026-11-09T10:00", "abcd1234"]}},
                  "lines": {}}
-        return self.build(trace=trace, extras={"health": health_rows, "system": system, "cost": cost_rows})
+        return self.build(trace=trace, extras={"health": health_rows, "system": system})
 
 
 class EveryTextFieldTest(EverySourceCase):
@@ -208,7 +196,7 @@ class PlaceholderTest(VaultCase):
             self.assertTrue(rows, dataset)
 
     def test_placeholder_rows_carry_one_marker(self):
-        for dataset in ("pending", "versions", "weekly", "discoveries", "councils"):
+        for dataset in ("pending", "versions", "weekly", "councils", "project_status"):
             self.assertEqual(self.build()[dataset], [{"key": dd.PLACEHOLDER_KEY, dd.PLACEHOLDER: True}], dataset)
 
     def test_real_rows_have_no_marker(self):
@@ -394,44 +382,6 @@ class AgentTest(VaultCase):
         self.assertEqual(method["lines"], 12)
 
 
-class DiscoveryTest(VaultCase):
-    def test_trending_row(self):
-        self.write("knowledge/trending/trending-projects.md", note("entry", "Trending", table(
-            "| Project | What | Goal | Use | Trend | License | First seen | Source |",
-            "| [tool](https://github.com/o/tool) | a **tool** | goal | use | 12.3k ★ · 2026-11-01; 13.5k ★ · 2026-11-08 (unverified) "
-            "| MIT | 2026-11-01 | GitHub Trending (weekly) |")))
-        row = self.build()["discoveries"][0]
-        self.assertEqual({k: row[k] for k in ("key", "kind", "name", "url", "what", "stars", "rating", "unverified", "movement",
-                                              "trending", "license", "date", "source")},
-                         {"key": "trending#0", "kind": "trending", "name": "tool", "url": "https://github.com/o/tool",
-                          "what": "a tool", "stars": 13500, "rating": "high", "unverified": 1,
-                          "movement": "+1,200 ★ (7 days, ~171/day)", "trending": "13.5k ★ · 2026-11-08 (unverified)",
-                          "license": "MIT", "date": "2026-11-01", "source": "GitHub Trending (weekly)"})
-
-    def test_turkish_star_format_and_single_measure(self):
-        self.write("knowledge/trending/trending-projects.md", note("entry", "Gündem", table(
-            "| Proje | Ne | Hedef | Fayda | Gündem | Lisans | İlk görülme | Kaynak |",
-            "| araç | ne | hedef | fayda | 298,1 bin ★ · 2026-10-12 | MIT | 2026-10-12 | GitHub |")))
-        row = self.build()["discoveries"][0]
-        self.assertEqual((row["stars"], row["rating"], row["movement"], row["unverified"]),
-                         (298100, "very_high", "single measure; growth not known yet", 0))
-
-    def test_proposal_and_rejected_rows(self):
-        self.write("ideas/project-proposals.md", note("entry", "Proposals", table(
-            "| Date | Proposal | What | Goal | Use | Criteria | Difficulty | Requirements | First step | Source | Status |",
-            "| 2026-11-09 | Weather bot | a bot | alerts | learn | ✓ ✓ ✓ ✗ | medium | Python | read the API | [[a]] | proposed |")))
-        self.write("ideas/rejected-proposals.md", note("idea", "Rejected", table(
-            "| Date | Proposal | User's words | Reason | Chosen instead | Status |",
-            "| 2026-11-08 | Chat app | not now | no time | the bot | rejected |")))
-        rows = {r["kind"]: r for r in self.build()["discoveries"]}
-        proposal, rejected = rows["proposal"], rows["rejected"]
-        self.assertEqual((proposal["name"], proposal["rating"], proposal["criteria"], proposal["needs"], proposal["first_step"],
-                          proposal["source"], proposal["status"]),
-                         ("Weather bot", "medium", "✓ ✓ ✓ ✗", "Python", "read the API", "a", "proposed"))
-        self.assertEqual((rejected["key"], rejected["name"], rejected["words"], rejected["reason"], rejected["instead"], rejected["status"]),
-                         ("rejected#0", "Chat app", "not now", "no time", "the bot", "rejected"))
-
-
 class RuleTest(VaultCase):
     def test_general_project_and_violation_rows(self):
         self.write("rules/general-rules.md", "# Rules\n\n" + table("| # | Rule | Why |", "| 1 | **Ask first.** Then act. | Safety |")
@@ -498,12 +448,139 @@ class ExtrasTest(VaultCase):
         self.assertEqual(len(hooks), len(health.EXPECTED_HOOKS))
         self.assertEqual({r["status"] for r in hooks}, {"unknown"})
 
-    def test_cost_rows_follow_the_contract(self):
-        old = {"key": "k1", "kind": "session", "model": "m", "date": "2026-11-09", "cost_usd": 1.5, "folder": "notes",
-               "chat": "title", "agent": "", "input": 1, "output": 2, "cache_read": 3, "cache_write": 4, "unpriced_models": ""}
-        running = {**old, "key": "k2", "date": "9999-01-01"}
-        with mock.patch("cost.rows", return_value=[old, running]):
-            self.assertEqual(dd.cost_rows(), [{**old, "order": 0}])
+
+class LogWindowTest(VaultCase):
+    """The log data set carries the last 30 days only; every upload adds a file to the dashboard's upload store."""
+
+    def test_only_the_last_30_days_are_kept_and_numbers_stay(self):
+        self.write("log.md", "# Log\n\n## [2026-10-11] setup | Too old\n- x\n\n## [2026-10-12] setup | Oldest kept\n- x\n"
+                             "\n## [2026-11-10] setup | Today\n- x\n")
+        log = self.build()["log"]
+        self.assertEqual([(r["no"], r["date"]) for r in log], [(2, "2026-10-12"), (3, "2026-11-10")])
+
+    def test_an_old_log_gives_a_placeholder_and_still_dates_the_last_maintenance(self):
+        self.write("log.md", "# Log\n\n## [2026-09-01] lint | Weekly\n- x\n")
+        data = self.build()
+        self.assertEqual(data["log"], [dd.placeholder()])
+        self.assertEqual({r["key"]: r["text"] for r in data["counts"]}["last_maintenance"], "2026-09-01")
+
+
+def git(repo: Path, *args: str) -> None:
+    """A git command in a test repository; the identity is given here, no setting is changed."""
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args], check=True, capture_output=True, timeout=30)
+
+
+class ProjectStatusTest(VaultCase):
+    """Project status: the local git repository of every active project, read only and without the network."""
+
+    @classmethod
+    def setUpClass(cls):
+        TEST_DIR.mkdir(parents=True, exist_ok=True)
+        cls.repos = Path(tempfile.mkdtemp(prefix="project_status-", dir=TEST_DIR))
+        # Tagged, with an upstream, with uncommitted changes
+        cls.demo = cls.repos / "demo"
+        cls.demo.mkdir()
+        git(cls.demo, "init", "-q", "-b", "main")
+        (cls.demo / "a.txt").write_bytes(b"1\n")
+        git(cls.demo, "add", "a.txt")
+        git(cls.demo, "commit", "-q", "-m", "first")
+        git(cls.demo, "tag", "v1.0.0")
+        git(cls.demo, "commit", "-q", "--allow-empty", "-m", "second")
+        git(cls.demo, "checkout", "-q", "-b", "work")
+        git(cls.demo, "branch", "-q", "--set-upstream-to=main")
+        git(cls.demo, "commit", "-q", "--allow-empty", "-m", "third")
+        (cls.demo / "a.txt").write_bytes(b"2\n")
+        (cls.demo / "b.txt").write_bytes(b"new\n")
+        # No tag, no upstream
+        cls.plain = cls.repos / "plain"
+        cls.plain.mkdir()
+        git(cls.plain, "init", "-q", "-b", "main")
+        git(cls.plain, "commit", "-q", "--allow-empty", "-m", "first")
+        cls.not_git = cls.repos / "not-git"
+        cls.not_git.mkdir()
+
+    def setUp(self):
+        super().setUp()
+        self.write("projects/demo/demo.md", note("project", "Demo", repo=str(self.demo)))
+        self.write("projects/demo/demo-progress.md", note("progress", "Demo progress", "## Version history\n" + table(
+            "| Version | Date | Highlights |", "| 1.0.0 | 2026-11-09 | first |", "| 0.9.0 | 2026-11-01 | beta |"), project='"[[demo]]"'))
+        self.write("projects/plain/plain.md", note("project", "Plain", repo=f"{self.plain} (local git only)"))
+        self.write("projects/notgit/notgit.md", note("project", "Not git", repo=str(self.not_git)))
+        self.write("projects/gone/gone.md", note("project", "Gone", repo=str(self.repos / "nowhere")))
+        self.write("projects/empty/empty.md", note("project", "Empty", repo=""))
+        self.write("projects/old/old.md", note("project", "Old", status="done", repo=str(self.demo)))
+        self.write("projects/zzhidden/zzhidden.md", note("project", "Hidden", privacy="private", repo=str(self.demo)))
+
+    def rows(self) -> dict:
+        return {r["project"]: r for r in real_rows(self.build()["project_status"])}
+
+    def test_every_active_public_project_home_gets_a_row(self):
+        self.assertEqual(set(self.rows()), {"demo", "plain", "notgit", "gone", "empty"})
+
+    def test_a_row_says_when_there_is_no_folder_or_no_git(self):
+        self.assertEqual({p: r["state"] for p, r in self.rows().items()},
+                         {"demo": "ok", "plain": "ok", "notgit": "not_git", "gone": "missing", "empty": "no_folder"})
+
+    def test_branch_unpushed_commits_and_changes_are_counted(self):
+        r = self.rows()["demo"]
+        self.assertEqual((r["branch"], r["upstream"], r["unpushed"], r["changes"]), ("work", 1, 1, 2))
+
+    def test_commits_after_the_last_tag_are_a_pending_release(self):
+        r = self.rows()["demo"]
+        self.assertEqual((r["tag"], r["after_tag"], r["release_pending"]), ("v1.0.0", 2, 1))
+
+    def test_the_latest_version_in_the_notes_is_matched_with_the_tag(self):
+        r = self.rows()["demo"]
+        self.assertEqual((r["note_version"], r["version_match"]), ("1.0.0", "equal"))
+
+    def test_no_upstream_and_no_tag_give_empty_fields(self):
+        r = self.rows()["plain"]
+        self.assertEqual((r["upstream"], r["unpushed"], r["tag"], r["after_tag"], r["release_pending"], r["changes"], r["version_match"]),
+                         (0, 0, "", 0, 0, 0, ""))
+        self.assertRegex(r["last_commit"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_folder_paths_and_private_projects_never_leave(self):
+        dump = json.dumps(self.build(), ensure_ascii=False)
+        self.assertNotIn(self.repos.name, dump)
+        self.assertNotIn("zzhidden", dump)
+
+    def test_git_is_only_read_with_a_time_limit_and_no_lock(self):
+        real = subprocess.run
+        calls = []
+
+        def recorder(command, *args, **kwargs):
+            calls.append((command, kwargs))
+            return real(command, *args, **kwargs)
+
+        with mock.patch.object(dd.subprocess, "run", recorder):
+            self.rows()
+        subcommands = {next(part for part in command[3:] if not part.startswith("-")) for command, _ in calls}
+        self.assertLessEqual(subcommands, {"symbolic-ref", "rev-parse", "rev-list", "status", "describe", "log"})
+        self.assertTrue(all(kwargs.get("timeout") for _, kwargs in calls))
+        self.assertTrue(all(kwargs["env"].get("GIT_OPTIONAL_LOCKS") == "0" for _, kwargs in calls))
+
+    def test_git_that_cannot_run_leaves_empty_fields_and_the_build_goes_on(self):
+        for error in (OSError("no git"), subprocess.TimeoutExpired("git", 10)):
+            with self.subTest(error=type(error).__name__), mock.patch.object(dd.subprocess, "run", side_effect=error):
+                r = self.rows()["demo"]
+                self.assertEqual((r["state"], r["branch"], r["unpushed"], r["tag"]), ("ok", "", 0, ""))
+
+
+class VersionMatchTest(unittest.TestCase):
+    """A tag may carry a prefix ('v1.2.0', 'setup-1.9.0'); it is matched by the version number at its end."""
+
+    def test_prefixes_do_not_matter(self):
+        self.assertEqual(dd.version_match("v1.2.0", "1.2.0"), "equal")
+        self.assertEqual(dd.version_match("setup-1.9.0", "1.9.0"), "equal")
+        self.assertEqual(dd.version_match("v1.0", "v1.0"), "equal")
+
+    def test_another_number_is_different(self):
+        self.assertEqual(dd.version_match("setup-1.9.0", "1.10.0"), "different")
+
+    def test_a_missing_side_gives_no_answer(self):
+        self.assertEqual(dd.version_match("", "1.0.0"), "")
+        self.assertEqual(dd.version_match("v1.0.0", ""), "")
 
 
 class TurkishNamesTest(VaultCase):
@@ -536,11 +613,6 @@ class TurkishNamesTest(VaultCase):
         self.write("kurallar/kural-ihlalleri.md", note("rule", "İhlaller", table(
             "| Tarih | Kural | Ne oldu | Kök neden | Düzeltme | Fark eden | Sohbet |", "| 2026-11-09 | #22 | sildi | acele | sordu | kullanıcı | X |")))
         self.write("projeler/demo/demo-kurallar.md", note("rule", "Demo kuralları", table("| # | Kural | Neden |", "| 1 | Birim yaz. | Açıklık |")))
-        self.write("fikirler/proje-onerileri.md", note("entry", "Öneriler", table(
-            "| Tarih | Öneri | Ne | Hedef | Fayda | Ölçütler | Zorluk | Gerekenler | İlk adım | Kaynak | Durum |",
-            "| 2026-11-09 | Bot | bot | uyarı | öğren | ✓ ✓ ✓ ✓ | orta | Python | oku | x | öneri |")))
-        self.write("bilgi/gundem/gundemdeki-projeler.md", note("entry", "Gündem", table(
-            "| Proje | Ne | Hedef | Fayda | Gündem | Lisans | İlk görülme | Kaynak |", "| araç | ne | h | f | 1.500 ★ · 2026-11-01 | MIT | 2026-11-01 | G |")))
         self.write("_sistem/ajanlar/kasif.md", "---\nname: kasif\ndescription: Okur (Seviye 1).\nmodel: haiku\n---\n")
         self.write("bilgi/ajanlar/ajan-kasif.md", note("concept", "Kaşif — okur", "## Günlük\n" + table(
             "| Tarih | Mod | Model | İş | Sonuç | Sohbet | Proje |", "| 2026-11-09 | 1 | haiku | oku | işe yaradı | X | — |")))
@@ -550,7 +622,6 @@ class TurkishNamesTest(VaultCase):
         data = self.build()
         self.assertEqual(data["weekly"][0]["text"], "bir")
         self.assertEqual([r["key"] for r in data["rules"]], ["general#1", "demo#1", "violation#0"])
-        self.assertEqual({r["kind"]: r["rating"] for r in data["discoveries"]}, {"trending": "medium", "proposal": "high"})
         kasif = {r["key"]: r for r in data["agents"]}["kasif"]
         self.assertEqual((kasif["display"], kasif["level"], kasif["worked"]), ("Kaşif", "1", 1))
         skill = data["skills"][0]
@@ -781,16 +852,13 @@ class IndependentReviewTest(VaultCase):
         self.assertEqual(data["pending"][0]["text"], f"Ask about {dd.HIDDEN_TEXT}")
         self.assertEqual({r["id"]: r["project"] for r in data["notes"]}["pub"], "")
 
-    def test_private_note_names_do_not_leak_into_handoff_lessons_or_discoveries(self):
+    def test_private_note_names_do_not_leak_into_handoff_or_lessons(self):
         self.write("ideas/zzhididea.md", note("idea", "Hidden", privacy="private"))
         self.write("inbox/handoff.md", note("entry", "Handoff") + "\n## 2026-11-10 10:00 · Work · 0123abcd\nsee [[zzhididea]]\n")
         self.write("_system/skills/expert-ml/SKILL.md", "---\nname: expert-ml\ndescription: d\n---\n\n## Lessons\n"
                                                         "- 2026-11-09 from [[zzhididea|it]]\n")
-        self.write("ideas/project-proposals.md", note("entry", "Proposals", table(
-            "| Date | Proposal | What | Goal | Use | Criteria | Difficulty | Needs | First step | Source | Status |",
-            "| 2026-11-09 | p | [[zzhididea]] | g | u | c | d | n | f | s | proposed |")))
         data = self.build()
-        self.assertNotIn("zzhid", json.dumps({k: data[k] for k in ("handoff", "expertise", "skills", "discoveries")},
+        self.assertNotIn("zzhid", json.dumps({k: data[k] for k in ("handoff", "expertise", "skills")},
                                              ensure_ascii=False))
         self.assertIn(dd.HIDDEN_TEXT, data["handoff"][0]["text"])
 

@@ -171,9 +171,11 @@
 .mg-filtered h2 { flex: 1; }
 .mg-input { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-inner); padding: var(--sp1) var(--sp2); font: inherit; font-size: var(--fs-small); min-height: 28px; max-width: 160px; }
 
-/* Projects: list on the left; the selected project and recent progress on the right; strip and releases below */
-.mg-g-projects { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp4); }
-.mg-pr-list { grid-row: 1 / 3; }
+/* Projects: project status on top, as tall as its content (at most 32%, the rest scrolls inside); the list on the left;
+   the selected project and recent progress on the right; strip and releases below */
+.mg-g-projects { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr); grid-template-rows: fit-content(32%) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp4); }
+.mg-pr-status { grid-column: 1 / -1; }
+.mg-pr-list { grid-row: 2 / 4; }
 .mg-pr-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp4); min-height: 0; }
 .mg-pr-picked { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp5); overflow: hidden; }
 .mg-pr-picked > div { min-height: 0; overflow: auto; scrollbar-width: thin; }
@@ -194,10 +196,9 @@
 .mg-council-table td:nth-child(2) { max-width: 0; width: 45%; }
 .mg-team { grid-row: 1 / 3; }
 
-/* Knowledge: filter and breakdown on the left, paged list on the right; Discoveries are three even panels */
+/* Knowledge: filter and breakdown on the left, paged list on the right */
 .mg-g-knowledge { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2.6fr); gap: var(--sp4); }
 .mg-kn-left { display: grid; grid-template-rows: fit-content(55%) minmax(0, 1fr); gap: var(--sp4); min-height: 0; }
-.mg-g-discover { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp4); }
 .mg-form { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp2) var(--sp3); align-items: center; }
 .mg-form label { font-size: var(--fs-small); color: var(--muted); }
 .mg-form .mg-input { max-width: none; width: 100%; }
@@ -218,42 +219,22 @@
 .mg-legend i { width: 8px; height: 8px; border-radius: 2px; }
 .mg .mg-input-search { width: 160px; }
 
-/* System: inner tabs; Status has a measure strip and 3x2 panels, the others two or three columns */
+/* System: inner tabs; Status has a measure strip and 3x2 panels, Rules three columns, Skills two, Project health one table */
 .mg-sys-area { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--sp4); }
 .mg-sys-measures { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp2); }
 .mg-sys-measures .mg-measure { min-width: 0; }
 .mg-measure.mg-static { cursor: default; }
 .mg-measure.mg-static:hover { border-color: var(--line); }
-.mg-g-status, .mg-g-rules, .mg-g-skills, .mg-g-cost, .mg-g-analysis { flex: 1; min-height: 0; display: grid; gap: var(--sp4); }
+.mg-g-status, .mg-g-rules, .mg-g-skills { flex: 1; min-height: 0; display: grid; gap: var(--sp4); }
+.mg-sys-area > .mg-panel { flex: 1; }
 .mg-g-status { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .mg-g-rules { grid-template-columns: minmax(240px, .9fr) minmax(0, 2fr) minmax(0, 1.5fr); }
 .mg-g-skills { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 .mg-skills-right { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp4); min-height: 0; }
-.mg-g-cost { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr); }
-.mg-g-cost > .mg-panel:first-child { grid-column: 1 / -1; }
-.mg-g-analysis { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.mg-wide { grid-column: span 2; }
-.mg-an-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3); }
-.mg-an-top .mg-sys-measures { flex: 1; min-width: 280px; }
-.mg-an-top .mg-sys-measures, #mg-co-measures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.mg-bar-row.mg-static { cursor: default; }
 #mg-ru-name { white-space: nowrap; }
-.mg-shrink-name td:first-child { max-width: 0; width: 70%; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .mg-ratio { height: 4px; margin-top: var(--sp1); border-radius: 2px; background: var(--panel-2); }
 .mg-ratio i { display: block; height: 100%; border-radius: 2px; background: var(--good); }
-.mg-table tr[aria-pressed="true"] td { color: var(--accent); }
 .mg-open { color: var(--warn); font-weight: 600; }
-.mg-area-fill { fill: var(--accent); fill-opacity: .14; }
-.mg-area-line { fill: none; stroke: var(--accent); stroke-width: 2; }
-.mg-area-dot { fill: var(--accent); }
-.mg-heat { display: block; }
-.mg-heat .mg-h0, .mg-heat-legend .mg-h0 { fill: var(--panel-2); background: var(--panel-2); }
-.mg-heat .mg-h1, .mg-heat-legend .mg-h1 { fill: color-mix(in srgb, var(--accent) 30%, var(--panel)); background: color-mix(in srgb, var(--accent) 30%, var(--panel)); }
-.mg-heat .mg-h2, .mg-heat-legend .mg-h2 { fill: color-mix(in srgb, var(--accent) 52%, var(--panel)); background: color-mix(in srgb, var(--accent) 52%, var(--panel)); }
-.mg-heat .mg-h3, .mg-heat-legend .mg-h3 { fill: color-mix(in srgb, var(--accent) 76%, var(--panel)); background: color-mix(in srgb, var(--accent) 76%, var(--panel)); }
-.mg-heat .mg-h4, .mg-heat-legend .mg-h4 { fill: var(--accent); background: var(--accent); }
-.mg-heat-legend { display: flex; align-items: center; gap: var(--sp1); margin-top: var(--sp3); }
-.mg-heat-legend i { width: 10px; height: 10px; border-radius: 2px; }
 
 /* Drawer: opens from the right, no shadow, an edge line only */
 .mg-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 20; }
@@ -283,8 +264,8 @@
 @media (min-width: 1200px) and (max-height: 820px) {
   .mg-main { padding: var(--sp4) var(--sp5); }
   .mg-page { gap: var(--sp3); }
-  .mg-g-today, .mg-today-right, .mg-three, .mg-g-projects, .mg-pr-bottom, .mg-g-agents, .mg-g-knowledge, .mg-kn-left, .mg-g-discover, .mg-g-log,
-  .mg-sys-area, .mg-g-status, .mg-g-rules, .mg-g-skills, .mg-skills-right, .mg-g-cost, .mg-g-analysis { gap: var(--sp3); }
+  .mg-g-today, .mg-today-right, .mg-three, .mg-g-projects, .mg-pr-bottom, .mg-g-agents, .mg-g-knowledge, .mg-kn-left, .mg-g-log,
+  .mg-sys-area, .mg-g-status, .mg-g-rules, .mg-g-skills, .mg-skills-right { gap: var(--sp3); }
   .mg-sys-measures .mg-measure { padding-top: var(--sp1); padding-bottom: var(--sp1); }
   .mg-three .mg-two, .mg-dense .mg-two { -webkit-line-clamp: 1; }
   .mg-three .mg-row, .mg-dense .mg-row { padding-top: var(--sp2); padding-bottom: var(--sp2); }
@@ -305,13 +286,14 @@
   .mg-flow-right { grid-template-rows: 300px 360px; }
   .mg-g-projects, .mg-g-agents { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .mg-g-projects > .mg-panel, .mg-g-agents > .mg-panel, .mg-pr-bottom > .mg-panel { height: 400px; grid-row: auto; }
+  .mg-g-projects > .mg-pr-status { height: auto; max-height: 400px; }
   .mg-pr-bottom { grid-template-columns: minmax(0, 1fr); }
-  .mg-g-knowledge, .mg-g-discover { grid-template-columns: minmax(0, 1fr); }
-  .mg-g-knowledge > .mg-panel, .mg-g-discover > .mg-panel { height: 520px; }
+  .mg-g-knowledge { grid-template-columns: minmax(0, 1fr); }
+  .mg-g-knowledge > .mg-panel { height: 520px; }
   .mg-kn-left { grid-template-rows: auto 360px; }
   .mg-g-log { grid-template-rows: 168px 640px; }
-  .mg-g-status, .mg-g-rules, .mg-g-skills, .mg-g-cost, .mg-g-analysis { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .mg-g-status > .mg-panel, .mg-g-rules > .mg-panel, .mg-g-skills > .mg-panel, .mg-g-cost > .mg-panel, .mg-g-analysis > .mg-panel { height: 400px; grid-column: auto; }
+  .mg-g-status, .mg-g-rules, .mg-g-skills { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .mg-g-status > .mg-panel, .mg-g-rules > .mg-panel, .mg-g-skills > .mg-panel { height: 400px; grid-column: auto; }
   .mg-skills-right { grid-template-rows: 400px 400px; }
 }
 /* Phone: the rail turns into a top bar; panels stack, each at most 440 px */
@@ -354,13 +336,11 @@
   .mg-top { flex-wrap: wrap; row-gap: 0; }
   .mg-top > span { white-space: nowrap; }
   .mg .mg-oneline { min-height: 44px; }
-  .mg-g-knowledge, .mg-kn-left, .mg-g-discover, .mg-g-log { display: flex; flex-direction: column; }
-  .mg-g-knowledge > .mg-panel, .mg-g-discover > .mg-panel { height: auto; }
+  .mg-g-knowledge, .mg-kn-left, .mg-g-log { display: flex; flex-direction: column; }
+  .mg-g-knowledge > .mg-panel { height: auto; }
   .mg-g-log > .mg-panel:first-child { height: 168px; flex: none; }
-  .mg-g-status, .mg-g-rules, .mg-g-skills, .mg-skills-right, .mg-g-cost, .mg-g-analysis { display: flex; flex-direction: column; }
-  .mg-g-status > .mg-panel, .mg-g-rules > .mg-panel, .mg-g-skills > .mg-panel, .mg-g-cost > .mg-panel, .mg-g-analysis > .mg-panel, .mg-skills-right > .mg-panel { height: auto; }
-  .mg-g-analysis .mg-canvas { min-height: 220px; }
-  .mg-an-top .mg-sys-measures, #mg-co-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 100%; }
+  .mg-g-status, .mg-g-rules, .mg-g-skills, .mg-skills-right { display: flex; flex-direction: column; }
+  .mg-g-status > .mg-panel, .mg-g-rules > .mg-panel, .mg-g-skills > .mg-panel, .mg-skills-right > .mg-panel { height: auto; }
   .mg .mg-input-search { width: 0; }
   /* Four filters leave no room for the list on a phone: the detail text is read in the drawer */
   #mg-lg-list .mg-two { display: none; }
@@ -379,6 +359,11 @@
   .mg-council-table td:nth-child(n+6) { display: none; }
   .mg-council-table .mg-narrow-only { display: inline; }
   .mg-council-table td:nth-child(2) { max-width: none; width: auto; }
+  /* Project status: a two-column card; every value carries its column name */
+  .mg-status-table tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 2px; }
+  .mg .mg-status-table td { grid-column: auto; grid-row: auto; text-align: left; white-space: normal; }
+  .mg-status-table td:first-child, .mg-status-table td[colspan] { grid-column: 1 / -1; }
+  .mg-status-table td[data-name]::before { content: attr(data-name) " · "; color: var(--muted); font-weight: 400; font-size: var(--fs-small); }
 }
 </style>
 
@@ -427,6 +412,7 @@
     <section class="mg-page" id="mg-p-projects" data-i18n-label="tabs.projects" hidden>
       <header class="mg-head"><div><h1 data-i18n="tabs.projects"></h1><p class="mg-sub mg-muted" id="mg-pr-sub"></p></div></header>
       <div class="mg-g-projects">
+        <section class="mg-panel mg-pr-status"><div class="mg-panel-head"><h2 data-i18n="h.projectStatus"></h2><span class="mg-extra" id="mg-pr-status-x"></span></div><div class="mg-body" id="mg-pr-status" data-source="project_status" data-list="project-status" data-limit="0"></div></section>
         <section class="mg-panel mg-pr-list"><div class="mg-panel-head"><h2 data-i18n="h.projectList"></h2><span class="mg-extra" data-i18n="h.byLast"></span></div>
           <div class="mg-body"><div id="mg-pr-list" data-source="notes" data-list="projects-list" data-limit="0"></div><div id="mg-pr-done" data-source="notes" data-list="projects-done" data-limit="0"></div></div></section>
         <section class="mg-panel"><div class="mg-panel-head"><h2 id="mg-pr-name" data-i18n="h.pickedProject"></h2><button type="button" class="mg-extra" id="mg-pr-page" data-i18n="h.projectPage"></button></div><div class="mg-body mg-pr-picked" id="mg-pr-picked"></div></section>
@@ -460,11 +446,6 @@
           <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.breakdown"></h2><span class="mg-extra" data-i18n="h.clickFilter"></span></div><div class="mg-body" id="mg-kn-breakdown" data-source="notes" data-list="knowledge-breakdown" data-limit="0"></div></section>
         </div>
         <section class="mg-panel mg-dense"><div class="mg-panel-head"><h2 id="mg-kn-list-name"></h2><span class="mg-extra" id="mg-kn-n"></span></div><div class="mg-presets" id="mg-kn-presets" role="group" data-i18n-label="h.presets" hidden></div><div class="mg-body" id="mg-kn-list" data-source="notes" data-list="knowledge-list" data-limit="25"></div></section>
-      </div>
-      <div class="mg-g-discover" id="mg-kn-discover" hidden>
-        <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.proposals"></h2><span class="mg-extra" id="mg-ds-prop-n"></span></div><div class="mg-body" id="mg-ds-prop" data-source="discoveries" data-list="discoveries-proposals" data-limit="25"></div></section>
-        <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.rejected"></h2><span class="mg-extra" id="mg-ds-rej-n"></span></div><div class="mg-body" id="mg-ds-rej" data-source="discoveries" data-list="discoveries-rejected" data-limit="25"></div></section>
-        <section class="mg-panel"><div class="mg-panel-head mg-filtered"><h2 data-i18n="h.trending"></h2><label class="mg-sr" for="mg-ds-rating" data-i18n="h.byRating"></label><select class="mg-input" id="mg-ds-rating"></select></div><div class="mg-body" id="mg-ds-trend" data-source="discoveries" data-list="discoveries-trending" data-limit="25"></div></section>
       </div>
     </section>
     <section class="mg-page" id="mg-p-log" data-i18n-label="tabs.log" hidden>
@@ -517,27 +498,8 @@
           <section class="mg-panel mg-dense"><div class="mg-panel-head"><h2 data-i18n="h.expertise"></h2><span class="mg-extra" id="mg-sk-exp-n"></span></div><div class="mg-body" id="mg-sk-exp" data-source="expertise" data-list="skills-expertise" data-limit="25"></div></section>
         </div>
       </div>
-      <div class="mg-sys-area" id="mg-sy-cost" hidden>
-        <div class="mg-sys-measures" id="mg-co-measures"></div>
-        <div class="mg-g-cost">
-          <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.dailyCost"></h2><span class="mg-extra" id="mg-co-days-x"></span></div><div class="mg-body" id="mg-co-days"></div></section>
-          <section class="mg-panel mg-dense"><div class="mg-panel-head"><h2 data-i18n="h.sessions"></h2><span class="mg-extra" id="mg-co-sessions-x"></span></div><div class="mg-body" id="mg-co-sessions" data-source="cost" data-list="cost-sessions" data-limit="0"></div></section>
-          <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.agentShare"></h2><span class="mg-extra" id="mg-co-agents-x"></span></div><div class="mg-body" id="mg-co-agents" data-source="cost" data-list="cost-agents" data-limit="0"></div></section>
-        </div>
-      </div>
-      <div class="mg-sys-area" id="mg-sy-analysis" hidden>
-        <div class="mg-an-top">
-          <div class="mg-views" id="mg-an-period" role="group" data-i18n-label="h.period"></div>
-          <label class="mg-sr" for="mg-an-project" data-i18n="h.byProject"></label><select class="mg-input" id="mg-an-project"></select>
-          <div class="mg-sys-measures" id="mg-an-measures"></div>
-        </div>
-        <div class="mg-g-analysis">
-          <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.growth"></h2><span class="mg-extra" id="mg-an-growth-x"></span></div><div class="mg-body mg-chart"><div class="mg-canvas" id="mg-an-growth"></div></div></section>
-          <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.calendar"></h2><span class="mg-extra" id="mg-an-heat-x"></span></div><div class="mg-body" id="mg-an-heat"></div></section>
-          <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.chats"></h2><span class="mg-extra" id="mg-an-chats-x"></span></div><div class="mg-body" id="mg-an-chats" data-source="log" data-list="analysis-chats" data-limit="9"></div></section>
-          <section class="mg-panel mg-wide"><div class="mg-panel-head"><h2 data-i18n="h.projectHealth"></h2><span class="mg-extra" data-i18n="h.rowFilter"></span></div><div class="mg-body" id="mg-an-projects" data-source="notes" data-list="analysis-projects" data-limit="0"></div></section>
-          <section class="mg-panel"><div class="mg-panel-head"><h2 data-i18n="h.pendingAge"></h2><span class="mg-extra" id="mg-an-pending-x"></span></div><div class="mg-body" id="mg-an-pending" data-source="pending" data-list="analysis-pending" data-limit="0"></div></section>
-        </div>
+      <div class="mg-sys-area" id="mg-sy-projects" hidden>
+        <section class="mg-panel mg-dense"><div class="mg-panel-head"><h2 data-i18n="h.projectHealth"></h2><span class="mg-extra" data-i18n="h.rowOpen"></span></div><div class="mg-body" id="mg-ph-table" data-source="notes" data-list="system-project-health" data-limit="0"></div></section>
       </div>
     </section>
     <section class="mg-page mg-searchpage" id="mg-p-search" hidden>
@@ -561,37 +523,33 @@
       palette: 'Palette', paletteButton: '{name} palette', palettes: { ink: 'Ink', graphite: 'Graphite', pine: 'Pine' }, close: 'Close',
       tabs: { today: 'Today', projects: 'Projects', flow: 'Flow', agents: 'Agents and councils', knowledge: 'Knowledge', system: 'System', log: 'Log' },
       loading: 'Loading…', loadError: 'Could not load.', missing: 'No such data set.', noDash: 'The dashboard runtime is not available.',
-      empty: 'Nothing yet.', hidden: '(hidden)', unknown: 'unknown', unknownCap: 'Unknown', all: 'All', other: 'Other', root: 'root', noStatus: 'No status',
-      today: 'today', yesterday: 'yesterday', nDays: '{n} {n|day|days}', nDaysAgo: '{n} {n|day|days} ago', pct: '{n}%', dollar: '${n}', nRecords: '{n} {n|record|records}', latestOf: 'latest {n} / {m}',
-      chat: 'Chat', project: 'Project', vaultAndSystem: 'Vault and system', tempWork: 'Temporary work', desktop: 'Desktop', mainChat: 'Main chat', mainChatLower: 'main chat',
+      empty: 'Nothing yet.', hidden: '(hidden)', unknown: 'unknown', all: 'All', other: 'Other', root: 'root', noStatus: 'No status',
+      today: 'today', yesterday: 'yesterday', nDays: '{n} {n|day|days}', nDaysAgo: '{n} {n|day|days} ago', pct: '{n}%', nRecords: '{n} {n|record|records}', latestOf: 'latest {n} / {m}',
+      chat: 'Chat', project: 'Project', vaultAndSystem: 'Vault and system',
       partly: 'Partly', unclear: 'Unclear', noNextStep: 'No next step in the log.', modeN: 'Mode {n}', modePrefix: 'Mode {n} · ', levelPrefix: 'Level {n} · ',
       pages: 'Pages', prevPage: 'Previous page', nextPage: 'Next page',
       h: {
         waiting: 'Waiting for you', oldestFirst: 'oldest first', nextSteps: 'Next step in projects', byLast: 'by latest record', lastHandoff: 'Latest handoff', all: 'All', details: 'Details',
         flowTitle: 'What went where', flowViews: 'Flow view', selected: 'Selected', clearPick: 'Clear selection', recent: 'Recent records',
-        projectList: 'Project list', pickedProject: 'Selected project', projectPage: 'Project page', recentProgress: 'Recent progress', inTime: 'Projects over time', versions: 'Releases',
+        projectStatus: 'Project status', projectList: 'Project list', pickedProject: 'Selected project', projectPage: 'Project page', recentProgress: 'Recent progress', inTime: 'Projects over time', versions: 'Releases',
         team: 'Agent team', teamHint: 'pick one to filter the log', councils: 'Councils', agentLog: 'Agent log', byAgent: 'Filter by agent', byMode: 'Filter by mode', byResult: 'Filter by result',
         allAgents: 'All agents', allModes: 'All modes', allResults: 'All results',
         knSubs: 'Knowledge section', filter: 'Filter', reset: 'Reset', breakdown: 'Breakdown', clickFilter: 'click to filter', presets: 'Preset filters',
-        proposals: 'Project proposals', rejected: 'Rejected', trending: 'Trending', byRating: 'Filter by popularity', allRatings: 'All ratings',
         activity: 'Activity', vaultLog: 'Vault log', searchLog: 'Search the log', searchPh: 'Search', byOp: 'Filter by operation', allOps: 'All operations', pendingMode: 'Pending: open + closed',
         byProject: 'Filter by project', allProjects: 'All projects', byChat: 'Filter by chat', allChats: 'All chats',
         sySubs: 'System section', health: 'Health check', tasksHooks: 'Tasks and hooks', weekly: 'Weekly maintenance', news: 'Recent changes', upkeep: 'Lesson candidates and upkeep', tools: 'Tools',
         rules: 'Rules', bySource: 'Filter by source', allSources: 'All sources', searchRules: 'Search rules and violations', violations: 'Violations',
         skills: 'Skills', byKind: 'Filter by kind', allKinds: 'All kinds', byAgentCan: 'Filter by the agent that can use it', searchSkills: 'Search skills', usage: 'Usage', expertise: 'Expertise packs',
-        dailyCost: 'Daily cost', sessions: 'Sessions', agentShare: 'Subagent share',
-        period: 'Period', growth: 'Note growth', calendar: 'Activity calendar', chats: 'Contribution by chat', projectHealth: 'Project health', rowFilter: 'click a row to filter by project',
-        pendingAge: 'Age of pending items', results: 'Search results',
+        projectHealth: 'Project health', rowOpen: 'click a row to open the project', results: 'Search results',
       },
       none: { filterRecords: 'Nothing matches this filter.', filterRules: 'No rule matches this filter.', filterViolations: 'No violation matches this filter.',
         filterSkills: 'No skill matches this filter.', filterPending: 'No pending item matches this filter.', nothingWaiting: 'Nothing is waiting for you.',
         noProjectPages: 'No project home pages.', noHandoff: 'No handoff cards yet.', noRuns: 'No agent runs.', noDays: 'No records in the last {d} {d|day|days}.',
         noRecords: 'No records.', noProject: 'No project.', noOpenTasks: 'No open tasks.', noProjectLog: 'No log records in this project.', noVersions: 'No releases yet.',
-        noAgents: 'No agents.', noCouncils: 'No councils yet.', noBreakdown: 'No breakdown.', noProposals: 'No proposals yet.', noRejected: 'No rejected proposals yet.',
-        noTrending: 'Nothing recorded yet.', noHealth: 'The health check has not run yet.', noTasks: 'No task or hook records.', noWeekly: 'Weekly maintenance has not run yet.',
-        noNews: 'Nothing new yet.', noTools: 'No tool records.', noExpertise: 'No expertise packs.', noCost: 'No cost records in the last {d} {d|day|days}.',
-        noSessions: 'No sessions in the last {d} {d|day|days}.', noAgentCost: 'No subagent ran in the last {d} {d|day|days}.',
-        noChats: 'No log entries with a known chat in this period.', noOpenPending: 'No open pending items.', noProjects: 'No projects yet.' },
+        noAgents: 'No agents.', noCouncils: 'No councils yet.', noBreakdown: 'No breakdown.',
+        noHealth: 'The health check has not run yet.', noTasks: 'No task or hook records.', noWeekly: 'Weekly maintenance has not run yet.',
+        noNews: 'Nothing new yet.', noTools: 'No tool records.', noExpertise: 'No expertise packs.', noProjects: 'No projects yet.',
+        noProjectStatus: 'No active project yet.' },
       td: {
         waiting: '{n} {n|item is|items are} waiting for your answer', nothingWaiting: 'Nothing is waiting for you', oldest: 'Oldest opened {when}', held: '{n} {n|item|items} set aside for later',
         warnings: '{n} system {n|warning|warnings}', later: 'For later ({n})', cards: '{n} {n|card|cards}', council: 'Council · Mode {n}', councilsError: 'Councils could not be loaded.',
@@ -603,17 +561,17 @@
       },
       cols: {
         project: 'Project', nextStep: 'Next step', openTasks: 'Open tasks', lastRecord: 'Last record', date: 'Date', job: 'Job', mode: 'Mode', agents: 'Agents', result: 'Result', calls: 'Calls',
-        tool: 'Tool', whatItDoes: 'What it does', lines: 'Lines', test: 'Test', chat: 'Chat', days: 'Days', cost: 'Cost', status: 'Status', notes: 'Notes', tasks: 'Tasks',
+        tool: 'Tool', whatItDoes: 'What it does', lines: 'Lines', test: 'Test', status: 'Status', notes: 'Notes', tasks: 'Tasks',
         openProblems: 'Open problems', latestRelease: 'Latest release', lastActivity: 'Last activity',
+        branch: 'Branch', unpushed: 'Not pushed', uncommitted: 'Not committed', lastTag: 'Last tag', releasePending: 'Waiting for a release',
+        noteVersion: 'Version in the notes', lastCommit: 'Last commit',
       },
       d: {
         summary: 'Summary', detail: 'Details', whatToDo: 'What to do', project: 'Project', chat: 'Chat', lastChat: 'Last chat', tags: 'Tags', aliases: 'Aliases', created: 'Created',
         updated: 'Updated', path: 'Path', length: 'Length', words: '{n} {n|word|words}', linksIn: 'Incoming links', linksOut: 'Outgoing links', openTasks: 'Open tasks ({n})', noOpenTasks: 'No open tasks.',
         noneLower: 'none', item: 'Item', opened: 'Opened', source: 'Source', handoffCard: 'Handoff card', time: 'Time', session: 'Session', date: 'Date', agents: 'Agents', calls: 'Calls',
         callsN: '{n} (Opus {o})', councilNote: 'Council note', decisionNote: 'Decision note', job: 'Job', modeModel: 'Mode and model', goal: 'Goal', status: 'Status', nextStep: 'Next step',
-        latestRelease: 'Latest release', tasks: 'Tasks', day: 'Day', record: 'Record', releaseNote: 'Release note', what: 'What', useToYou: 'Benefit to you', criteria: 'Criteria',
-        difficulty: 'Difficulty', needs: 'Needs', firstStep: 'First step', whatFor: 'What for', yourWords: 'Your words', why: 'Why', instead: 'Chosen instead', movement: 'Movement',
-        trending: 'Trending', license: 'License', link: 'Link', whatItDoes: 'What it does', lesson: 'Lesson', evidence: 'Evidence', suggestedPlace: 'Suggested place', rule: 'Rule',
+        latestRelease: 'Latest release', tasks: 'Tasks', day: 'Day', record: 'Record', releaseNote: 'Release note', whatFor: 'What for', why: 'Why', whatItDoes: 'What it does', lesson: 'Lesson', evidence: 'Evidence', suggestedPlace: 'Suggested place', rule: 'Rule',
         section: 'Section', added: 'Added', whatHappened: 'What happened', whyHappened: 'Why it happened', whatDone: 'What was done', noticedBy: 'Noticed by', whenToUse: 'When to use',
         lessonsN: 'Lessons ({n})', preloaded: 'Preloaded', canLoad: 'Can load', uses: 'Uses', lastUsed: 'Last used', ideaSources: 'Idea sources', file: 'File', lessons: 'Lessons',
         lessonCount: 'Lessons', lastLesson: 'Last lesson',
@@ -638,11 +596,10 @@
       modes: { 1: 'Mode 1 · on its own', 2: 'Mode 2 · core council', 3: 'Mode 3 · full council', before: 'Before the mode system' },
       results: { worked: 'Worked', partly: 'Partly', unnecessary: 'Was unnecessary', upgraded: 'Upgraded', failed: 'Failed', stopped: 'Stopped halfway' },
       flow: {
-        work: { name: 'Work', intro: 'Which job every record written to the vault came from, and which project it went to.', cols: ['Operation', 'Project'] },
+        work: { name: 'Work', intro: 'Which job every record written to the vault in the last {d} days came from, and which project it went to.', cols: ['Operation', 'Project'] },
         notes: { name: 'Notes', intro: 'Which type each note is, which folder it sits in, and what state it is in now.', cols: ['Type', 'Folder', 'Status'] },
         pending: { name: 'Pending', intro: 'What kind of thing was asked of you, and what became of it.', cols: ['Kind', 'Status'] },
         agents: { name: 'Agents', intro: 'How every agent run turned out.', cols: ['Agent', 'Result'] },
-        cost: { name: 'Cost', intro: 'Which model the tokens came from, which folder the work was in, and who used them. Dollars at API prices; not charged again on a subscription.', cols: ['Model', 'Folder', 'Who'] },
       },
       fl: {
         total: 'total {n}', chartLabel: '{name} flow chart, total {n}', unit: ' record| records', totalUnit: 'Total {n}{unit}', hint: 'Press a heading or a band to see where it came from and where it went.',
@@ -658,17 +615,14 @@
         noneFor: 'No records for {name}.',
       },
       kn: {
-        subs: { notes: 'Notes', learned: 'Learned', problems: 'Problems', discoveries: 'Discoveries' }, units: { notes: 'note|notes', learned: 'lesson|lessons', problems: 'problem|problems' },
+        subs: { notes: 'Notes', learned: 'Learned', problems: 'Problems' }, units: { notes: 'note|notes', learned: 'lesson|lessons', problems: 'problem|problems' },
         f: { q: 'Search', type: 'Type', status: 'Status', project: 'Project', chat: 'Chat', tag: 'Tag', sort: 'Sort' }, conceptSource: 'Concepts and sources',
         sorts: { updated: 'Last updated', created: 'Last created', links_in: 'Most linked to', title: 'By title' },
         presets: { decisions: 'Recent decisions', central: 'Most central notes', concepts: 'Concept and tool notes' },
         by: { type: 'By type', status: 'By status', project: 'By project', tag: 'By tag' },
-        linksN: '{n} {n|link|links}', openN: '{n} open', discoverSub: '{a} {a|proposal|proposals} · {b} rejected · {c} trending', withFilter: ' · {n} with the filter',
-        fit: 'Fit: {r}', kind: 'Kind: {k}', popularity: 'Popularity: {r}', trending: 'Trending', unverified: 'unverified',
+        linksN: '{n} {n|link|links}', openN: '{n} open', withFilter: ' · {n} with the filter',
       },
-      discStatus: { proposed: 'Proposed', liked: 'Liked', likedLater: 'Liked later', project: 'Became a project', rejected: 'Rejected', notChosen: 'Not chosen' },
-      ratings: { very_high: 'Very high', high: 'High', medium: 'Medium', low: 'Low' },
-      sy: { subs: { status: 'Status', rules: 'Rules', skills: 'Skills and expertise', cost: 'Cost', analysis: 'Analysis' } },
+      sy: { subs: { status: 'Status', rules: 'Rules', skills: 'Skills and expertise', projects: 'Project health' }, projectsSub: '{n} {n|project|projects} · notes, tasks, problems and releases' },
       st: {
         data: 'Data from {date}', lastMaint: 'last maintenance {when}', errorsWarnings: '{e} {e|error|errors}, {w} {w|warning|warnings}', okOf: '{ok} / {n} OK',
         m: { tools: 'Tools', withTests: '{n} with tests', hooks: 'Hooks', installed: 'installed', skills: 'Skills', usage: 'usage', agents: 'Agents', subagents: 'subagents',
@@ -676,7 +630,7 @@
           unprocessed: 'unprocessed', orphanBroken: 'Orphan / broken', noteLink: 'note / link', stale: 'Stale notes', staleSub: 'active for 60+ days', quiz: 'Memory quiz',
           noneYet: 'none yet', lastScore: 'last score' },
         notRun: 'not run yet', late: 'late', taskStatus: { done: 'done', running: 'running' }, scheduled: 'scheduled task', lastRun: 'Last run {date} {time} ({when})',
-        notRunYet: 'Not run yet.', tasksExtra: '{t} {t|task|tasks} · {i} / {h} {h|hook|hooks}', weeklyOn: 'Weekly maintenance · {date}', newsOps: 'setup, rule, release',
+        notRunYet: 'Not run yet.', tasksExtra: '{t} {t|task|tasks} · {i} / {h} {h|hook|hooks}', weeklyOn: 'Weekly maintenance · {date}', newsOps: 'setup, rule, release · last {d} days',
         candidate: 'Lesson candidate {e}', orphan: 'Orphan note', broken: 'Broken link', counters: 'Upkeep counters', clean: 'no orphans or broken links', issues: '{n} {n|issue|issues}',
         countersText: 'Orphan notes {o} · broken links {b} · private notes {p} (not on the dashboard)', candidatesN: '{n} lesson {n|candidate|candidates}', scripts: '{n} {n|script|scripts}',
         runsAll: 'runs all the tests', yes: 'yes', no: 'no', runner: 'runner',
@@ -694,22 +648,13 @@
         sub: '{n} {n|skill|skills} · {u} {u|use|uses} · {e} expertise {e|pack|packs}', byKind: 'By kind', mostUsed: 'Most used', notInstalled: 'not installed', uses: '{n} {n|use|uses}', noneYet: 'none yet',
         file: '{path} · {n} {n|line|lines}', path: '_system/skills/{name}/SKILL.md', packs: '{n} {n|pack|packs} · {l} {l|lesson|lessons}', lessonsWhen: '{n} {n|lesson|lessons} · {when}', lessonsN: '{n} {n|lesson|lessons}', noLessons: 'No lessons yet.',
       },
-      co: {
-        sub: 'Dollars at API prices; not charged again on a subscription. Today’s record arrives the next day.', yesterday: 'Yesterday', sessionsN: '{n} {n|session|sessions}', lastDays: 'Last {d} {d|day|days}',
-        lastDaysLower: 'last {d} {d|day|days}', subagents: 'subagents {x}', share: 'Subagent share', mainChat: 'Main chat', subagent: 'Subagent', daysLabel: 'Cost of the last {d} {d|day|days}: {x}',
-        dayTitle: '{day}: main chat {a}, subagent {b}', daysFoot: '{x} · {d} {d|day|days}', sessionsExtra: '{n} {n|session|sessions} · {x}', unpriced: ' (unpriced: {m})', agentsExtra: '{x} · {p} of the total',
-        agentRuns: '{name} · {n} {n|run|runs}',
-      },
-      an: {
-        nDays: '{n} {n|day|days}', sub: '{scope} · {period} · charts from {date} to today', wholeVault: 'Whole vault', lastDays: 'last {n} {n|day|days}', allTime: 'all time',
-        same: 'same as the previous {d} {d|day|days}', change: '{sign}{n} vs the previous {d} {d|day|days}', newNotes: 'New notes', logEntries: 'Log entries', solved: 'Solved problems', activeDays: 'Active days',
-        outOf: 'out of {n} {n|day|days}', growthExtra: '{n} {n|note|notes} · +{m} in the period', growthLabel: 'Note growth from {a} to today; {n} {n|note|notes} today, {m} new in the period',
-        growthTitle: '{date}: {n} {n|note|notes} (+{m})', weekdays: ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'], heatLabel: 'Activity calendar: {n} {n|event|events} in {d} {d|day|days}',
-        heatTitle: '{date}: {n} {n|event|events} (notes + log)', less: 'Less', more: 'More', heatExtra: '{n} {n|event|events} · {a} active {a|day|days}', otherChats: '{n} other {n|chat|chats}', chatsExtra: '{n} {n|entry|entries} · {c} {c|chat|chats}',
-        unknownChats: 'The chat is unknown for {n} {n|record|records} (old log entries); they are left out of the chart.', pendingExtra: '{n} open · {d} {d|day|days} on average',
+      ps: {
+        extra: '{n} local {n|repository|repositories} · {w} with work waiting', localOnly: 'local git only, no network', noUpstream: 'no upstream', noTag: 'no tag',
+        commitsAfter: '{n} {n|commit|commits}', differs: 'not the last tag', detached: 'detached at {c}',
+        states: { no_folder: 'No local folder in the project note (repo field)', missing: 'The folder in the project note is not there', not_git: 'The folder is not a git repository' },
       },
       lg: {
-        sub: '{n} {n|record|records} · {w} in the last 7 days', logEntry: 'Log entry', newNote: 'New note', barsLabel: 'Last {d} {d|day|days}: {a} log {a|entry|entries}, {b} new {b|note|notes}',
+        sub: 'Last {d} days: {n} {n|record|records} · {w} in the last 7 days', logEntry: 'Log entry', newNote: 'New note', barsLabel: 'Last {d} {d|day|days}: {a} log {a|entry|entries}, {b} new {b|note|notes}',
         barTitle: '{day}: {a} log {a|entry|entries}, {b} new {b|note|notes}', closed: 'Closed', pending: 'Pending', pendingExtra: '{o} open · {c} closed', ofRecords: '{n} / {m} {m|record|records}',
       },
       sr: {
@@ -722,37 +667,33 @@
       palette: 'Palet', paletteButton: '{name} paleti', palettes: { ink: 'Mürekkep', graphite: 'Grafit', pine: 'Çam' }, close: 'Kapat',
       tabs: { today: 'Bugün', projects: 'Projeler', flow: 'Akış', agents: 'Ajanlar ve kurullar', knowledge: 'Bilgi', system: 'Sistem', log: 'Günlük' },
       loading: 'Yükleniyor…', loadError: 'Yüklenemedi.', missing: 'Veri seti yok.', noDash: 'Pano çalışma ortamı kullanılamıyor.',
-      empty: 'Henüz yok.', hidden: '(gizlendi)', unknown: 'bilinmiyor', unknownCap: 'Bilinmiyor', all: 'Tümü', other: 'Diğer', root: 'Kök', noStatus: 'Durumsuz',
-      today: 'bugün', yesterday: 'dün', nDays: '{n} gün', nDaysAgo: '{n} gün önce', pct: '%{n}', dollar: '{n} $', nRecords: '{n} kayıt', latestOf: 'son {n} / {m}',
-      chat: 'Sohbet', project: 'Proje', vaultAndSystem: 'Vault ve sistem', tempWork: 'Geçici çalışma', desktop: 'Masaüstü', mainChat: 'Ana sohbet', mainChatLower: 'ana sohbet',
+      empty: 'Henüz yok.', hidden: '(gizlendi)', unknown: 'bilinmiyor', all: 'Tümü', other: 'Diğer', root: 'Kök', noStatus: 'Durumsuz',
+      today: 'bugün', yesterday: 'dün', nDays: '{n} gün', nDaysAgo: '{n} gün önce', pct: '%{n}', nRecords: '{n} kayıt', latestOf: 'son {n} / {m}',
+      chat: 'Sohbet', project: 'Proje', vaultAndSystem: 'Vault ve sistem',
       partly: 'Kısmen', unclear: 'Belirsiz', noNextStep: 'Günlükte sıradaki adım yok.', modeN: 'Mod {n}', modePrefix: 'Mod {n} · ', levelPrefix: 'Seviye {n} · ',
       pages: 'Sayfalar', prevPage: 'Önceki sayfa', nextPage: 'Sonraki sayfa',
       h: {
         waiting: 'Sizden bekleyenler', oldestFirst: 'en eskisi üstte', nextSteps: 'Projelerde sıradaki adım', byLast: 'son kayda göre', lastHandoff: 'Son devir', all: 'Tümü', details: 'Ayrıntı',
         flowTitle: 'Neyin nereye gittiği', flowViews: 'Akış görünümü', selected: 'Seçilen', clearPick: 'Seçimi kaldır', recent: 'Son kayıtlar',
-        projectList: 'Proje listesi', pickedProject: 'Seçilen proje', projectPage: 'Proje sayfası', recentProgress: 'Son ilerleme', inTime: 'Zaman içinde projeler', versions: 'Sürümler',
+        projectStatus: 'Proje durumu', projectList: 'Proje listesi', pickedProject: 'Seçilen proje', projectPage: 'Proje sayfası', recentProgress: 'Son ilerleme', inTime: 'Zaman içinde projeler', versions: 'Sürümler',
         team: 'Ajan takımı', teamHint: 'seçin: günlük süzülür', councils: 'Kurullar', agentLog: 'Ajan günlüğü', byAgent: 'Ajana göre süzün', byMode: 'Moda göre süzün', byResult: 'Sonuca göre süzün',
         allAgents: 'Tüm ajanlar', allModes: 'Tüm modlar', allResults: 'Tüm sonuçlar',
         knSubs: 'Bilgi bölümü', filter: 'Süzgeç', reset: 'Sıfırla', breakdown: 'Dağılım', clickFilter: 'tıklayın: süzün', presets: 'Hazır süzgeçler',
-        proposals: 'Proje önerileri', rejected: 'Reddedilenler', trending: 'Gündemdekiler', byRating: 'Popülerliğe göre süzün', allRatings: 'Tüm dereceler',
         activity: 'Etkinlik', vaultLog: 'Vault günlüğü', searchLog: 'Günlükte arayın', searchPh: 'Arayın', byOp: 'İşleme göre süzün', allOps: 'Tüm işlemler', pendingMode: 'Bekleyenler: açık + kapanan',
         byProject: 'Projeye göre süzün', allProjects: 'Tüm projeler', byChat: 'Sohbete göre süzün', allChats: 'Tüm sohbetler',
         sySubs: 'Sistem bölümü', health: 'Sağlık kontrolü', tasksHooks: "Görevler ve hook'lar", weekly: 'Haftalık bakım', news: 'Son yenilikler', upkeep: 'Ders adayları ve bakım', tools: 'Araçlar',
         rules: 'Kurallar', bySource: 'Kaynağa göre süzün', allSources: 'Tüm kaynaklar', searchRules: 'Kurallarda ve ihlallerde arayın', violations: 'İhlaller',
         skills: 'Beceriler', byKind: 'Türe göre süzün', allKinds: 'Tüm türler', byAgentCan: 'Kullanabilen ajana göre süzün', searchSkills: 'Becerilerde arayın', usage: 'Kullanım', expertise: 'Uzmanlık paketleri',
-        dailyCost: 'Günlük maliyet', sessions: 'Oturumlar', agentShare: 'Alt ajan payı',
-        period: 'Dönem', growth: 'Not birikimi', calendar: 'Etkinlik takvimi', chats: 'Sohbetlere göre katkı', projectHealth: 'Proje sağlığı', rowFilter: 'satıra tıklayın: projeye süzün',
-        pendingAge: 'Bekleyenlerin yaşı', results: 'Arama sonuçları',
+        projectHealth: 'Proje sağlığı', rowOpen: 'satıra tıklayın: proje açılır', results: 'Arama sonuçları',
       },
       none: {
         filterRecords: 'Bu süzgeçle kayıt yok.', filterRules: 'Bu süzgeçle kural yok.', filterViolations: 'Bu süzgeçle ihlal yok.', filterSkills: 'Bu süzgeçle beceri yok.',
         filterPending: 'Bu süzgeçle bekleyen yok.', nothingWaiting: 'Sizden bekleyen bir şey yok.', noProjectPages: 'Proje ana sayfası yok.', noHandoff: 'Henüz devir kartı yok.',
         noRuns: 'Ajan çalıştırması yok.', noDays: 'Son {d} günde kayıt yok.', noRecords: 'Kayıt yok.', noProject: 'Proje yok.', noOpenTasks: 'Açık görev yok.',
         noProjectLog: 'Bu projede günlük kaydı yok.', noVersions: 'Henüz sürüm yok.', noAgents: 'Ajan yok.', noCouncils: 'Henüz kurul yok.', noBreakdown: 'Dağılım yok.',
-        noProposals: 'Henüz öneri yok.', noRejected: 'Henüz reddedilen öneri yok.', noTrending: 'Henüz kayıt yok.', noHealth: 'Sağlık kontrolü henüz çalışmadı.',
+        noHealth: 'Sağlık kontrolü henüz çalışmadı.',
         noTasks: 'Görev ya da hook kaydı yok.', noWeekly: 'Henüz haftalık bakım çalışmadı.', noNews: 'Henüz yenilik yok.', noTools: 'Araç kaydı yok.', noExpertise: 'Uzmanlık paketi yok.',
-        noCost: 'Son {d} günde maliyet kaydı yok.', noSessions: 'Son {d} günde oturum yok.', noAgentCost: 'Son {d} günde alt ajan çalışmadı.',
-        noChats: 'Bu dönemde sohbeti bilinen günlük girdisi yok.', noOpenPending: 'Açık bekleyen yok.', noProjects: 'Henüz proje yok.',
+        noProjects: 'Henüz proje yok.', noProjectStatus: 'Henüz aktif proje yok.',
       },
       td: {
         waiting: '{n} madde sizden cevap bekliyor', nothingWaiting: 'Sizden bekleyen bir şey yok', oldest: 'En eskisi {when} açıldı', held: '{n} madde sonra bakılacak',
@@ -765,17 +706,17 @@
       },
       cols: {
         project: 'Proje', nextStep: 'Sıradaki adım', openTasks: 'Açık görev', lastRecord: 'Son kayıt', date: 'Tarih', job: 'İş', mode: 'Mod', agents: 'Ajanlar', result: 'Sonuç', calls: 'Çağrı',
-        tool: 'Araç', whatItDoes: 'Ne yapar', lines: 'Satır', test: 'Test', chat: 'Sohbet', days: 'Gün', cost: 'Maliyet', status: 'Durum', notes: 'Not', tasks: 'Görevler',
+        tool: 'Araç', whatItDoes: 'Ne yapar', lines: 'Satır', test: 'Test', status: 'Durum', notes: 'Not', tasks: 'Görevler',
         openProblems: 'Açık sorun', latestRelease: 'Son sürüm', lastActivity: 'Son etkinlik',
+        branch: 'Dal', unpushed: 'Push edilmemiş', uncommitted: 'Commit edilmemiş', lastTag: 'Son etiket', releasePending: 'Sürüm bekleyen',
+        noteVersion: 'Nottaki sürüm', lastCommit: 'Son commit',
       },
       d: {
         summary: 'Özet', detail: 'Ayrıntı', whatToDo: 'Ne yapılmalı', project: 'Proje', chat: 'Sohbet', lastChat: 'Son sohbet', tags: 'Etiketler', aliases: 'Takma adlar', created: 'Oluşturma',
         updated: 'Güncelleme', path: 'Yol', length: 'Uzunluk', words: '{n} kelime', linksIn: 'Gelen bağlantılar', linksOut: 'Giden bağlantılar', openTasks: 'Açık görevler ({n})', noOpenTasks: 'Açık görev yok.',
         noneLower: 'yok', item: 'Madde', opened: 'Açıldı', source: 'Kaynak', handoffCard: 'Devir kartı', time: 'Zaman', session: 'Oturum', date: 'Tarih', agents: 'Ajanlar', calls: 'Çağrı',
         callsN: '{n} (Opus {o})', councilNote: 'Kurul notu', decisionNote: 'Karar notu', job: 'İş', modeModel: 'Mod ve model', goal: 'Hedef', status: 'Durum', nextStep: 'Sıradaki adım',
-        latestRelease: 'Son sürüm', tasks: 'Görevler', day: 'Gün', record: 'Kayıt', releaseNote: 'Sürüm notu', what: 'Ne', useToYou: 'Size faydası', criteria: 'Ölçütler',
-        difficulty: 'Zorluk', needs: 'Gerekenler', firstStep: 'İlk adım', whatFor: 'Ne için', yourWords: 'Kendi sözleriniz', why: 'Neden', instead: 'Yerine seçilen', movement: 'Hareket',
-        trending: 'Gündem', license: 'Lisans', link: 'Bağlantı', whatItDoes: 'Ne yapar', lesson: 'Ders', evidence: 'Kanıt', suggestedPlace: 'Önerilen yer', rule: 'Kural',
+        latestRelease: 'Son sürüm', tasks: 'Görevler', day: 'Gün', record: 'Kayıt', releaseNote: 'Sürüm notu', whatFor: 'Ne için', why: 'Neden', whatItDoes: 'Ne yapar', lesson: 'Ders', evidence: 'Kanıt', suggestedPlace: 'Önerilen yer', rule: 'Kural',
         section: 'Bölüm', added: 'Eklendi', whatHappened: 'Ne oldu', whyHappened: 'Neden oldu', whatDone: 'Ne yapıldı', noticedBy: 'Fark eden', whenToUse: 'Ne zaman kullanılır',
         lessonsN: 'Dersler ({n})', preloaded: 'Önceden yüklü', canLoad: 'Kullanabilir', uses: 'Kullanım', lastUsed: 'Son kullanım', ideaSources: 'Fikir kaynakları', file: 'Dosya', lessons: 'Dersler',
         lessonCount: 'Ders', lastLesson: 'Son ders',
@@ -800,11 +741,10 @@
       modes: { 1: 'Mod 1 · tek başına', 2: 'Mod 2 · çekirdek kurul', 3: 'Mod 3 · tam kurul', before: 'Mod sistemi öncesi' },
       results: { worked: 'İşe yaradı', partly: 'Kısmen', unnecessary: 'Gereksizdi', upgraded: 'Yükseltildi', failed: 'Başarısız', stopped: 'Yarıda' },
       flow: {
-        work: { name: 'İş', intro: "Vault'a yazılan her kayıt hangi işten geldi ve hangi projeye gitti.", cols: ['İşlem', 'Proje'] },
+        work: { name: 'İş', intro: "Son {d} günde vault'a yazılan her kayıt hangi işten geldi ve hangi projeye gitti.", cols: ['İşlem', 'Proje'] },
         notes: { name: 'Notlar', intro: 'Her not hangi türde, hangi klasörde duruyor, şimdi ne durumda.', cols: ['Tür', 'Klasör', 'Durum'] },
         pending: { name: 'Bekleyenler', intro: 'Sizden istenen her şey ne türdeydi, ne oldu.', cols: ['Tür', 'Durum'] },
         agents: { name: 'Ajanlar', intro: 'Her ajan çalıştırması nasıl sonuçlandı.', cols: ['Ajan', 'Sonuç'] },
-        cost: { name: 'Maliyet', intro: 'Token kullanımı hangi modelden, hangi klasördeki işe, kime gitti. API fiyatıyla eşdeğer dolar; abonelikte ayrıca ödenmez.', cols: ['Model', 'Klasör', 'Kim'] },
       },
       fl: {
         total: 'toplam {n}', chartLabel: '{name} akış şeması, toplam {n}', unit: ' kayıt', totalUnit: 'Toplam {n}{unit}', hint: 'Bir başlığa ya da kola basın: nereden geldiği ve nereye gittiği burada açılır.',
@@ -820,17 +760,14 @@
         noneFor: '{name} için kayıt yok.',
       },
       kn: {
-        subs: { notes: 'Notlar', learned: 'Öğrenilenler', problems: 'Sorunlar', discoveries: 'Keşifler' }, units: { notes: 'not', learned: 'ders', problems: 'sorun' },
+        subs: { notes: 'Notlar', learned: 'Öğrenilenler', problems: 'Sorunlar' }, units: { notes: 'not', learned: 'ders', problems: 'sorun' },
         f: { q: 'Arama', type: 'Tür', status: 'Durum', project: 'Proje', chat: 'Sohbet', tag: 'Etiket', sort: 'Sıralama' }, conceptSource: 'Kavram ve kaynak',
         sorts: { updated: 'Son güncellenen', created: 'Son oluşturulan', links_in: 'En çok bağlantı alan', title: 'Başlığa göre' },
         presets: { decisions: 'Son kararlar', central: 'En merkezi notlar', concepts: 'Kavram ve araç notları' },
         by: { type: 'Türe göre', status: 'Duruma göre', project: 'Projeye göre', tag: 'Etikete göre' },
-        linksN: '{n} bağlantı', openN: '{n} açık', discoverSub: '{a} öneri · {b} reddedilen · {c} gündemde', withFilter: ' · süzgeçle {n}',
-        fit: 'Uygunluk: {r}', kind: 'Tür: {k}', popularity: 'Popülerlik: {r}', trending: 'Gündem', unverified: 'doğrulanmadı',
+        linksN: '{n} bağlantı', openN: '{n} açık', withFilter: ' · süzgeçle {n}',
       },
-      discStatus: { proposed: 'Öneri', liked: 'Beğenildi', likedLater: 'Sonra beğenildi', project: 'Projeye döndü', rejected: 'Reddedildi', notChosen: 'Seçilmedi' },
-      ratings: { very_high: 'Çok yüksek', high: 'Yüksek', medium: 'Orta', low: 'Düşük' },
-      sy: { subs: { status: 'Durum', rules: 'Kurallar', skills: 'Beceriler ve uzmanlık', cost: 'Maliyet', analysis: 'Analiz' } },
+      sy: { subs: { status: 'Durum', rules: 'Kurallar', skills: 'Beceriler ve uzmanlık', projects: 'Proje sağlığı' }, projectsSub: '{n} proje · not, görev, sorun ve sürüm özeti' },
       st: {
         data: '{date} tarihli veri', lastMaint: 'son bakım {when}', errorsWarnings: '{e} hata, {w} uyarı', okOf: '{ok} / {n} tamam',
         m: { tools: 'Araç', withTests: '{n} testli', hooks: 'Hook', installed: 'kurulu', skills: 'Beceri', usage: 'kullanım', agents: 'Ajan', subagents: 'alt ajan',
@@ -838,7 +775,7 @@
           unprocessed: 'işlenmemiş', orphanBroken: 'Yetim / kırık', noteLink: 'not / link', stale: 'Eski not', staleSub: '60+ gün aktif', quiz: 'Hafıza sınavı',
           noneYet: 'henüz yok', lastScore: 'son puan' },
         notRun: 'henüz çalışmadı', late: 'gecikti', taskStatus: { done: 'bitti', running: 'çalışıyor' }, scheduled: 'zamanlanmış görev', lastRun: 'Son çalışma {date} {time} ({when})',
-        notRunYet: 'Henüz çalışmadı.', tasksExtra: '{t} görev · {i} / {h} hook', weeklyOn: 'Haftalık bakım · {date}', newsOps: 'kurulum, kural, sürüm',
+        notRunYet: 'Henüz çalışmadı.', tasksExtra: '{t} görev · {i} / {h} hook', weeklyOn: 'Haftalık bakım · {date}', newsOps: 'kurulum, kural, sürüm · son {d} gün',
         candidate: 'Ders adayı {e}', orphan: 'Yetim not', broken: 'Kırık link', counters: 'Bakım sayaçları', clean: 'yetim ve kırık yok', issues: '{n} sorun',
         countersText: 'Yetim not {o} · kırık link {b} · gizli not {p} (panoda yok)', candidatesN: '{n} ders adayı', scripts: '{n} betik',
         runsAll: 'testlerin hepsini çalıştırır', yes: 'var', no: 'yok', runner: 'çalıştırıcı',
@@ -856,22 +793,13 @@
         sub: '{n} beceri · {u} kullanım · {e} uzmanlık paketi', byKind: 'Türe göre', mostUsed: 'En çok kullanılan', notInstalled: 'kurulu değil', uses: '{n} kullanım', noneYet: 'henüz yok',
         file: '{path} · {n} satır', path: '_sistem/beceriler/{name}/SKILL.md', packs: '{n} paket · {l} ders', lessonsWhen: '{n} ders · {when}', lessonsN: '{n} ders', noLessons: 'Henüz ders yok.',
       },
-      co: {
-        sub: 'API fiyatıyla eşdeğer dolar; abonelikte ayrıca ödenmez. Bugünün kaydı ertesi gün gelir.', yesterday: 'Dün', sessionsN: '{n} oturum', lastDays: 'Son {d} gün',
-        lastDaysLower: 'son {d} gün', subagents: 'alt ajanlar {x}', share: 'Alt ajan payı', mainChat: 'Ana sohbet', subagent: 'Alt ajan', daysLabel: 'Son {d} günün maliyeti: {x}',
-        dayTitle: '{day}: ana sohbet {a}, alt ajan {b}', daysFoot: '{x} · {d} gün', sessionsExtra: '{n} oturum · {x}', unpriced: ' (fiyatsız: {m})', agentsExtra: '{x} · toplamın {p}',
-        agentRuns: '{name} · {n} çalıştırma',
-      },
-      an: {
-        nDays: '{n} gün', sub: '{scope} · {period} · grafikler {date} ile bugün arası', wholeVault: 'Bütün vault', lastDays: 'son {n} gün', allTime: 'tüm zamanlar',
-        same: 'önceki {d} günle aynı', change: '{sign}{n} önceki {d} güne göre', newNotes: 'Yeni not', logEntries: 'Günlük girdisi', solved: 'Çözülen sorun', activeDays: 'Aktif gün',
-        outOf: '{n} günün içinde', growthExtra: '{n} not · dönemde +{m}', growthLabel: 'Not birikimi: {a} ile bugün arası; bugün {n} not, dönemde {m} yeni',
-        growthTitle: '{date}: {n} not (+{m})', weekdays: ['Pzt', '', 'Çar', '', 'Cum', '', 'Paz'], heatLabel: 'Etkinlik takvimi: {d} günde {n} etkinlik',
-        heatTitle: '{date}: {n} etkinlik (not + günlük)', less: 'Az', more: 'Çok', heatExtra: '{n} etkinlik · {a} aktif gün', otherChats: 'Diğer {n} sohbet', chatsExtra: '{n} girdi · {c} sohbet',
-        unknownChats: '{n} kaydın sohbeti bilinmiyor (eski log girdileri); grafiğe alınmadı.', pendingExtra: '{n} açık · ortalama {d} gün',
+      ps: {
+        extra: '{n} yerel depo · {w} projede bekleyen iş', localOnly: 'yalnızca yerel git, ağ yok', noUpstream: 'upstream yok', noTag: 'etiket yok',
+        commitsAfter: '{n} commit', differs: 'son etiketten farklı', detached: 'ayrık HEAD {c}',
+        states: { no_folder: 'Proje notunda yerel klasör yok (repo alanı)', missing: 'Proje notundaki klasör yok', not_git: 'Klasör bir git deposu değil' },
       },
       lg: {
-        sub: '{n} kayıt · son 7 günde {w}', logEntry: 'Günlük girdisi', newNote: 'Yeni not', barsLabel: 'Son {d} gün: {a} günlük girdisi, {b} yeni not',
+        sub: 'Son {d} gün: {n} kayıt · son 7 günde {w}', logEntry: 'Günlük girdisi', newNote: 'Yeni not', barsLabel: 'Son {d} gün: {a} günlük girdisi, {b} yeni not',
         barTitle: '{day}: {a} günlük girdisi, {b} yeni not', closed: 'Kapandı', pending: 'Bekleyenler', pendingExtra: '{o} açık · {c} kapanan', ofRecords: '{n} / {m} kayıt',
       },
       sr: {
@@ -886,7 +814,9 @@
   const PALETTES = [['ink', '#0b1020', '#8ab4f0'], ['graphite', '#161412', '#d9925f'], ['pine', '#091612', '#b5d67a']];
   const TABS = ['today', 'projects', 'flow', 'agents', 'knowledge', 'system', 'log'];
   const DATASETS = ['meta', 'notes', 'log', 'versions', 'links', 'tasks', 'counts', 'progress', 'weekly', 'pending', 'agents', 'agent_runs',
-    'expertise', 'skills', 'discoveries', 'rules', 'health', 'handoff', 'system', 'cost', 'councils'];
+    'expertise', 'skills', 'rules', 'health', 'handoff', 'system', 'councils', 'project_status'];
+  // dashboard_data.py sends the vault log of the last 30 days only (fewer uploads to the dashboard's store)
+  const LOG_DAYS = 30;
   const BUILD_DELAY_MS = 120;
   const SEARCH_DELAY_MS = 200;
   const MIN_HEIGHT = 700;
@@ -932,13 +862,11 @@
   });
   const lbl = (group, value) => pick(T[group], value ?? '') ?? String(value ?? '');
   const none = (key) => pick(T.none, key) ?? T.empty;
-  let numberFormat; let longDate; let shortDate; let dollarFormat; let exactDollar;
+  let numberFormat; let longDate; let shortDate;
   function setFormats() {
     numberFormat = new Intl.NumberFormat(lang);
     longDate = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     shortDate = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    dollarFormat = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
-    exactDollar = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   const num = (n) => numberFormat.format(Number(n) || 0);
   const lower = (s) => String(s ?? '').toLocaleLowerCase(lang);
@@ -1341,16 +1269,13 @@
   /* ---------- Flow: every record draws one path through the columns; every column adds up to the same total ---------- */
   const NS = 'http://www.w3.org/2000/svg';
   const OTHER = '\u0000other';
-  const folderName = (k) => { const n = String(k || ''); return !n ? T.unknownCap : /^AppData-/.test(n) ? T.tempWork : n === 'Desktop' ? T.desktop : capitalize(n.replace(/--claude-worktrees-.*$/, '')); };
   const resultGroup = (s) => (/^(kısmen|partly)/i.test(freeText(s)) ? T.partly : capitalize(s || T.unclear));
-  const dollar = (n) => fmt(T.dollar, { n: dollarFormat.format(Number(n)) });
   const FLOW_MAX = 6;
   const FLOW_NARROW = 560;
   const FLOW_MIN_HEIGHT = 320;
   const FLOW_RECORD_LIMIT = 30;
   const FLOW_BAND_LIMIT = 8;
   const FLOW_COLOR_COUNT = 6;
-  const shortModel = (m) => String(m || '').replace(/^claude-/, '');
   const FLOW = {
     work: { data: 'log', time: (r) => r.date, path: [(r) => pick(T.ops, r.operation) ?? capitalize(r.operation), (r) => projectLabel(r.project)], row: (r) => logRow(r) },
     notes: { data: 'notes', time: (r) => r.updated,
@@ -1359,9 +1284,6 @@
     pending: { data: 'pending', time: (r) => r.closed || r.date,
       path: [(r) => pick(T.kinds, r.kind) ?? capitalize(r.kind), (r) => pick(T.flowPending, r.status) ?? capitalize(r.status)], row: (r) => pendingRow(r) },
     agents: { data: 'agent_runs', time: (r) => r.date, path: [(r) => plain(readable(r.agent)), (r) => resultGroup(r.result)], row: (r) => agentRow(r) },
-    cost: { data: 'cost', time: (r) => r.date, weight: (r) => Number(r.cost_usd) || 0, format: dollar,
-      path: [(r) => shortModel(r.model) || T.unknownCap, (r) => folderName(r.folder), (r) => (r.agent ? readable(r.agent) : T.mainChat)],
-      row: (r) => searchRow(r, topLine(r.chat || folderName(r.folder), el('span', 'mg-small mg-muted', shortModel(r.model)), el('span', 'mg-right mg-num', dollar(r.cost_usd))), `${dateText(r.date)} · ${r.agent ? readable(r.agent) : T.mainChatLower}`) },
   };
   const flowText = (view) => T.flow[view];
   function logRow(r) {
@@ -1376,8 +1298,8 @@
 
   function computeFlow(view) {
     if (flowCache.has(view)) return flowCache.get(view);
-    const def = FLOW[view]; const weight = def.weight || (() => 1);
-    const records = rows(def.data).map((r) => ({ r, names: def.path.map((f) => f(r)), w: weight(r) }));
+    const def = FLOW[view];
+    const records = rows(def.data).map((r) => ({ r, names: def.path.map((f) => f(r)), w: 1 }));
     // At most 6 groups per column; the rest collect in "Other", the total stays the same
     const grouper = (i) => {
       const total = new Map(); records.forEach((k) => total.set(k.names[i], (total.get(k.names[i]) || 0) + k.w));
@@ -1404,7 +1326,6 @@
     flowCache.set(view, flow);
     return flow;
   }
-  const formatOf = (flow) => flow.def.format || num;
   const share = (flow, value) => pct(value, flow.total);
   const bandName = (flow, b) => `${flow.find.get(b.source).name} → ${flow.find.get(b.target).name}`;
   const byOtherThenValue = (a, b) => (a.other - b.other) || b.value - a.value;
@@ -1420,11 +1341,11 @@
     }
     box.querySelectorAll('button').forEach((b) => { b.textContent = flowText(b.dataset.view).name; b.setAttribute('aria-pressed', String(b.dataset.view === flowState.view)); });
     const def = FLOW[flowState.view]; const text = flowText(flowState.view);
-    $('#mg-f-intro').textContent = text.intro;
+    $('#mg-f-intro').textContent = fmt(text.intro, { d: LOG_DAYS });
     $('#mg-f-name').textContent = `${text.name}: ${text.cols.join(' → ')}`;
     $('#mg-f-records').dataset.source = def.data;
     const flow = state(def.data) === 'ok' ? computeFlow(flowState.view) : null;
-    $('#mg-f-total').textContent = flow ? fmt(T.fl.total, { n: formatOf(flow)(flow.total) }) : '';
+    $('#mg-f-total').textContent = flow ? fmt(T.fl.total, { n: num(flow.total) }) : '';
     drawFlow();
     flowDetail(flow);
     flowRecords(flow);
@@ -1483,7 +1404,7 @@
   const svgText = (attrs, text) => { const e = svgEl('text', attrs); e.textContent = text; return e; };
 
   function flowSvg(canvas, flow, W, H) {
-    const f = formatOf(flow); const picked = flowState.pick; const sel = picked && flow.find.get(picked); const text = flowText(flow.view);
+    const f = num; const picked = flowState.pick; const sel = picked && flow.find.get(picked); const text = flowText(flow.view);
     const related = (x) => !sel || x.k === picked || (sel.source ? x.k === sel.source || x.k === sel.target : x.source === picked || x.target === picked);
     const { scale, color, THICK } = layoutFlow(flow, H, W);
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'group', 'aria-label': fmt(T.fl.chartLabel, { name: text.name, n: f(flow.total) }), 'data-total': flow.total });
@@ -1527,7 +1448,7 @@
 
   // A chart cannot be read on a narrow screen: each column turns into a proportional row list with the same facts
   function flowList(canvas, flow) {
-    const f = formatOf(flow); const parts = [];
+    const f = num; const parts = [];
     flowText(flow.view).cols.forEach((colName, s) => {
       const box = el('div', 'mg-flow-col'); box.append(el('h3', '', colName));
       flow.nodes.filter((d) => d.col === s).sort(byOtherThenValue).forEach((d) => {
@@ -1546,22 +1467,22 @@
   function bandButton(flow, b, went) {
     const other = flow.find.get(went ? b.target : b.source);
     const x = el('button', 'mg-link-row'); x.type = 'button';
-    x.append(el('span', '', fmt(went ? T.fl.wentTo : T.fl.cameFrom, { x: other.name })), el('b', 'mg-num', formatOf(flow)(b.value)));
+    x.append(el('span', '', fmt(went ? T.fl.wentTo : T.fl.cameFrom, { x: other.name })), el('b', 'mg-num', num(b.value)));
     x.addEventListener('click', () => pickFlow(b.k));
     return x;
   }
   function nodeButton(flow, k, withCol) {
     const d = flow.find.get(k); const x = el('button', 'mg-link-row'); x.type = 'button';
-    x.append(el('span', '', withCol ? `${flowText(flow.view).cols[d.col]}: ${d.name}` : d.name), el('b', 'mg-num', formatOf(flow)(d.value)));
+    x.append(el('span', '', withCol ? `${flowText(flow.view).cols[d.col]}: ${d.name}` : d.name), el('b', 'mg-num', num(d.value)));
     x.addEventListener('click', () => pickFlow(k));
     return x;
   }
   function flowDetail(flow) {
     const box = $('#mg-f-detail'); const clear = $('#mg-f-clear'); const F = T.fl;
     if (!flow) { clear.hidden = true; ready(box, [FLOW[flowState.view].data]); return; }
-    const f = formatOf(flow); const s = flowState.pick && flow.find.get(flowState.pick); const cols = flowText(flow.view).cols;
+    const f = num; const s = flowState.pick && flow.find.get(flowState.pick); const cols = flowText(flow.view).cols;
     clear.hidden = !s;
-    const unit = (value) => (flow.def.format ? '' : countWord(F.unit, value));
+    const unit = (value) => countWord(F.unit, value);
     if (!s) {
       // The chart's nodes are reached by keyboard too; here the first column also stands as a button list (the narrow view is a list already)
       const first = $('#mg-f-canvas').classList.contains('mg-narrow') ? [] : flow.nodes.filter((d) => d.col === 0).sort(byOtherThenValue);
@@ -1643,6 +1564,7 @@
     }).sort((a, b) => FINISHED.has(a.p.status) - FINISHED.has(b.p.status) || b.last.localeCompare(a.last));
   }
   function buildProjects() {
+    writeProjectStatus();
     if (!allReady(['#mg-pr-list', '#mg-pr-picked', '#mg-pr-progress', '#mg-pr-versions'], ['notes', 'progress', 'tasks', 'versions'])) { $('#mg-pr-done').replaceChildren(); return; }
     const list = projectSummaries();
     if (!list.some((o) => o.p.id === pickedProject)) pickedProject = list.length ? list[0].p.id : '';
@@ -1652,6 +1574,37 @@
     writePickedProject(list.find((o) => o.p.id === pickedProject));
     writeVersions();
     stripSig = ''; drawStrip();
+  }
+  // Project status: the local git repository of every active project (dashboard_data.py, read only, no network)
+  function writeProjectStatus() {
+    const box = $('#mg-pr-status'); const extra = $('#mg-pr-status-x'); const S = T.ps; const C = T.cols;
+    if (!ready(box, ['project_status'])) { extra.textContent = ''; return; }
+    const list = rows('project_status').sort((a, b) => String(b.last_commit).localeCompare(String(a.last_commit)) || String(a.project).localeCompare(String(b.project)));
+    const repos = list.filter((r) => r.state === 'ok');
+    const waiting = repos.filter((r) => Number(r.unpushed) > 0 || Number(r.changes) > 0 || Number(r.release_pending) === 1).length;
+    extra.textContent = repos.length ? fmt(S.extra, { n: num(repos.length), w: num(waiting) }) : S.localOnly;
+    if (!list.length) { box.replaceChildren(el('p', 'mg-empty', none('noProjectStatus'))); return; }
+    const columns = [[C.project], [C.branch], [C.unpushed, 'mg-end'], [C.uncommitted, 'mg-end'], [C.lastTag], [C.releasePending], [C.noteVersion], [C.lastCommit, 'mg-end']];
+    const table = tableOf(columns, 'mg-status-table');
+    const countCell = (n) => el('td', `mg-end mg-num${Number(n) > 0 ? ' mg-open' : ''}`, num(n));
+    list.forEach((r) => {
+      const tr = keyed(el('tr'), r.key); tr.dataset.state = r.state;
+      tr.append(el('td', '', projectName(r.project)));
+      if (r.state !== 'ok') {
+        const why = el('td', 'mg-muted', pick(S.states, r.state) ?? r.state); why.colSpan = columns.length - 1; tr.append(why);
+      } else {
+        const pending = el('td'); pending.append(Number(r.release_pending) ? badge(fmt(S.commitsAfter, { n: num(r.after_tag) }), 'b-warn') : el('span', 'mg-muted', '—'));
+        const version = el('td', r.note_version ? 'mg-num' : 'mg-muted', r.note_version || '—');
+        if (r.version_match === 'different') version.append(' ', badge(S.differs, 'b-warn'));
+        tr.append(el('td', 'mg-muted', !r.branch ? '—' : Number(r.detached) ? fmt(S.detached, { c: r.branch }) : r.branch),
+          Number(r.upstream) ? countCell(r.unpushed) : el('td', 'mg-end mg-muted', S.noUpstream), countCell(r.changes),
+          el('td', r.tag ? 'mg-num' : 'mg-muted', r.tag || S.noTag), pending, version, el('td', 'mg-end mg-muted', r.last_commit ? relative(r.last_commit) : '—'));
+        // On a narrow screen the header row is hidden; every cell carries its column name
+        [...tr.cells].slice(1).forEach((td, i) => { td.dataset.name = columns[i + 1][0]; });
+      }
+      table.tBodies[0].append(findNote(r.project) ? clickable(tr, () => pickProject(r.project)) : tr);
+    });
+    box.replaceChildren(table);
   }
   function projectRow(o) {
     const li = rowItem(o.p); li.dataset.project = o.p.id; li.setAttribute('aria-pressed', String(o.p.id === pickedProject)); const P = T.pr;
@@ -1889,20 +1842,15 @@
   const NOTE_SORTS = ['updated', 'created', 'links_in', 'title'];
   const PROBLEM_ORDER = { open: 0, solved: 1 };
   const PROBLEM_BADGE = { open: 'b-warn', solved: 'b-ok' };
-  const DISCOVERY_STATUS = [[/^(proposed|öneri)$/i, 'proposed', 'b-approval'], [/^(liked later|sonra beğenildi)$/i, 'likedLater', 'b-ok'], [/^(liked|beğenildi)$/i, 'liked', 'b-ok'],
-    [/^(became a project|projeye döndü)$/i, 'project', 'b-ok'], [/^(rejected|reddedildi)$/i, 'rejected', ''], [/^(not chosen|seçilmedi)$/i, 'notChosen', '']];
-  const RATINGS = ['very_high', 'high', 'medium', 'low'];
   const KN_DEFAULT = { notes: { sort: 'updated' }, learned: {}, problems: {} };
   const KN_LINK_PREFIX = 'knowledge-';
-  const KN_SUBS = ['notes', 'learned', 'problems', 'discoveries'];
+  const KN_SUBS = ['notes', 'learned', 'problems'];
   let knSub = 'notes';
   const knFilter = { notes: { ...KN_DEFAULT.notes }, learned: {}, problems: {} };
   let knSearchTimer = 0;
   const learned = () => rows('progress').filter((r) => LEARNED(r.label));
   const problemNotes = () => rows('notes').filter((n) => n.type === 'problem');
   const projectOptions = (ids) => unique(ids).map((id) => [id, projectLabel(id)]);
-  const discoveryStatus = (s) => { const t = String(s || '').trim(); const m = DISCOVERY_STATUS.find(([re]) => re.test(t)); return m ? [m[2], lbl('discStatus', m[1])] : ['', t || '—']; };
-  const ratingName = (r) => lbl('ratings', r);
 
   function noteRows(s) {
     const q = lower(s.q || '');
@@ -1962,9 +1910,7 @@
       breakdown: () => { const B = T.kn.by; return [{ title: B.status, field: 'status', counts: tally(problemNotes().map((n) => n.status)), name: statusName },
         { title: B.tag, field: 'tag', counts: tally(problemNotes().flatMap(tagsOf)).slice(0, BREAKDOWN_LIMIT) },
         { title: B.project, field: 'project', counts: tally(problemNotes().map((n) => n.project)), name: projectLabel }]; } },
-    discoveries: { data: ['discoveries'] },
   };
-  const discoveries = (kind) => rows('discoveries').filter((r) => r.kind === kind);
 
   function buildKnowledge() {
     const box = $('#mg-kn-subs');
@@ -1975,11 +1921,10 @@
         box.append(b);
       });
       $('#mg-kn-reset').addEventListener('click', () => { knFilter[knSub] = { ...KN_DEFAULT[knSub] }; buildKnFilter(); writeKnList(); });
-      $('#mg-ds-rating').addEventListener('change', writeTrending);
     }
     // Every inner tab shows its total; Problems also shows the open count, in the warning color
     const problems = problemNotes();
-    const counts = { notes: [rows('notes').length], learned: [learned().length], problems: [problems.length, problems.filter((n) => n.status === 'open').length], discoveries: [rows('discoveries').length] };
+    const counts = { notes: [rows('notes').length], learned: [learned().length], problems: [problems.length, problems.filter((n) => n.status === 'open').length] };
     box.querySelectorAll('button').forEach((b) => {
       const [n, open] = counts[b.dataset.sub]; b.firstChild.textContent = T.kn.subs[b.dataset.sub];
       const x = b.querySelector('.mg-count'); x.replaceChildren(n ? num(n) : '');
@@ -1988,10 +1933,8 @@
     showKnowledge();
   }
   function showKnowledge() {
-    const def = KN[knSub]; const discover = knSub === 'discoveries';
+    const def = KN[knSub];
     $('#mg-kn-subs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sub === knSub)));
-    $('#mg-kn-grid').hidden = discover; $('#mg-kn-discover').hidden = !discover;
-    if (discover) { $('#mg-kn-sub').textContent = fmt(T.kn.discoverSub, { a: num(discoveries('proposal').length), b: num(discoveries('rejected').length), c: num(discoveries('trending').length) }); writeDiscoveries(); return; }
     $('#mg-kn-list-name').textContent = T.kn.subs[knSub];
     $('#mg-kn-list').dataset.source = def.source; $('#mg-kn-breakdown').dataset.source = def.source;
     if (!allReady(['#mg-kn-list', '#mg-kn-filter', '#mg-kn-breakdown'], def.data)) { $('#mg-kn-sub').textContent = ''; return; }
@@ -2032,44 +1975,11 @@
     breakdown($('#mg-kn-breakdown'), def.breakdown(), s, () => { buildKnFilter(); writeKnList(); });
   }
 
-  function discoveryRow(r, [cls, text], body, drawer) {
-    const li = rowItem(r); const top = el('div', 'mg-top');
-    top.append(el('strong', '', plain(r.name)), badge(text, cls), el('span', 'mg-right', r.date ? short(readDate(r.date)) : ''));
-    li.append(top, el('p', 'mg-two mg-muted', plain(body)));
-    return clickable(li, drawer);
-  }
-  function discoveryDrawer(r, badges, parts) {
-    const D = T.d;
-    openDrawer(plain(r.name), [badgeRow(badges), r.what ? section(D.what, r.what) : null, ...parts.filter(([, m]) => m).map(([e, m]) => section(e, m)),
-      fields([[D.date, dateText(r.date)], [D.link, r.url || ''], [D.source, findNote(r.source) ? noteLink(r.source) : r.source || '']])]);
-  }
-  function writeDiscoveries() {
-    if (!allReady(['#mg-ds-prop', '#mg-ds-rej', '#mg-ds-trend'], ['discoveries'])) return;
-    const newestFirst = (a, b) => String(b.date).localeCompare(String(a.date)); const D = T.d;
-    const proposals = discoveries('proposal').sort(newestFirst); const rejected = discoveries('rejected').sort(newestFirst);
-    $('#mg-ds-prop-n').textContent = num(proposals.length); $('#mg-ds-rej-n').textContent = num(rejected.length);
-    paged($('#mg-ds-prop'), proposals, (r) => { const d = discoveryStatus(r.status); return discoveryRow(r, d, r.what, () => discoveryDrawer(r, [badge(d[1], d[0]), r.rating ? badge(fmt(T.kn.fit, { r: ratingName(r.rating) })) : null],
-      [[D.goal, r.goal], [D.useToYou, r.use], [D.criteria, r.criteria], [D.difficulty, r.difficulty], [D.needs, r.needs], [D.firstStep, r.first_step]])); }, KN_PAGE, none('noProposals'));
-    paged($('#mg-ds-rej'), rejected, (r) => { const d = discoveryStatus(r.status); return discoveryRow(r, d, r.words || r.goal, () => discoveryDrawer(r, [badge(d[1], d[0]), r.rejected_kind ? badge(fmt(T.kn.kind, { k: plain(r.rejected_kind) })) : null],
-      [[D.whatFor, r.goal], [D.yourWords, r.words], [D.why, r.reason], [D.instead, r.instead]])); }, KN_PAGE, none('noRejected'));
-    const rating = $('#mg-ds-rating');
-    fillOptions(rating, RATINGS.filter((d) => discoveries('trending').some((r) => r.rating === d)).map((d) => [d, ratingName(d)]));
-    writeTrending();
-  }
-  function writeTrending() {
-    const box = $('#mg-ds-trend'); if (!ready(box, ['discoveries'])) return;
-    const rating = $('#mg-ds-rating').value; const D = T.d;
-    const list = discoveries('trending').filter((r) => !rating || r.rating === rating).sort((a, b) => Number(b.stars) - Number(a.stars) || String(a.name).localeCompare(String(b.name)));
-    const pop = (r) => fmt(T.kn.popularity, { r: ratingName(r.rating) });
-    paged(box, list, (r) => discoveryRow(r, ['b-question', r.rating ? pop(r) : T.kn.trending], r.what, () => discoveryDrawer(r, [r.rating ? badge(pop(r), 'b-question') : null, Number(r.unverified) ? badge(T.kn.unverified, 'b-warn') : null],
-      [[D.goal, r.goal], [D.useToYou, r.use], [D.movement, r.movement], [D.trending, r.trending], [D.license, r.license]])), KN_PAGE, none('noTrending'));
-  }
-
   /* ---------- System: inner tabs ---------- */
-  const SY_SUBS = ['status', 'rules', 'skills', 'cost', 'analysis'];
+  const SY_SUBS = ['status', 'rules', 'skills', 'projects'];
   const SY_LINK_PREFIX = 'system-';
   const SY_PAGE = 25;
-  const SY_BUILD = { status: () => buildStatus(), rules: () => buildRules(), skills: () => buildSkills(), cost: () => buildCost(), analysis: () => buildAnalysis() };
+  const SY_BUILD = { status: () => buildStatus(), rules: () => buildRules(), skills: () => buildSkills(), projects: () => buildProjectHealth() };
   let sySub = 'status';
   let syBuilt = new Set();
   const sySubText = {};
@@ -2096,15 +2006,6 @@
     if (typeof dash.setLink === 'function') dash.setLink(SY_LINK_PREFIX + sub);
   }
   const subText = (sub, text) => { sySubText[sub] = text; if (sySub === sub) $('#mg-sy-sub').textContent = text; };
-  // A row with a horizontal bar (breakdown look); with `action` it is a button
-  function barRow(name, valueText, ratio, value, action, key) {
-    const x = el(action ? 'button' : 'div', 'mg-bar-row' + (action ? '' : ' mg-static')); x.dataset.value = value; x.title = `${name}: ${valueText}`;
-    if (key != null) keyed(x, key);
-    const bar = el('i'); bar.style.width = `${Math.max(2, ratio * 100)}%`;
-    x.append(el('span', '', name), el('b', 'mg-num', valueText), bar);
-    if (action) { x.type = 'button'; x.addEventListener('click', action); }
-    return x;
-  }
   const itemRow = (r, top, text, cls) => { const li = r ? rowItem(r) : el('li', 'mg-row'); li.append(top); if (text) li.append(el('p', cls || 'mg-two mg-muted', plain(text))); return li; };
 
   /* Status */
@@ -2181,7 +2082,7 @@
   function writeNews() {
     const box = $('#mg-st-news'); if (!ready(box, ['log'])) return;
     const list = rows('log').filter((r) => NEWS_OPS.has(r.operation)).sort((a, b) => Number(b.no) - Number(a.no));
-    $('#mg-st-news-x').textContent = T.st.newsOps;
+    $('#mg-st-news-x').textContent = fmt(T.st.newsOps, { d: LOG_DAYS });
     paged(box, list, logRow, SY_PAGE, none('noNews'));
   }
   function writeUpkeep() {
@@ -2310,222 +2211,35 @@
     SY_PAGE, none('noExpertise'));
   }
 
-  /* Cost: periods are the full days before today; the cost script does not write today */
-  const COST_DAYS = 30;
-  const COST_WEEK = 7;
-  const usdSum = (list) => list.reduce((t, r) => t + (Number(r.cost_usd) || 0), 0);
-  const sessionId = (r) => String(r.key).split(':')[1];
-  function buildCost() {
-    if (!allReady(['#mg-co-measures', '#mg-co-days', '#mg-co-sessions', '#mg-co-agents'], ['cost'])) return;
-    const list = rows('cost'); const yesterday = daysBefore(1); const C = T.co;
-    const period = (days) => list.filter((r) => { const t = dayPart(r.date); return t >= daysBefore(days) && t <= yesterday; });
-    const agentShare = (l) => usdSum(l.filter((r) => r.kind === 'agent'));
-    const month = period(COST_DAYS); const week = period(COST_WEEK); const day = period(1); const monthTotal = usdSum(month);
-    subText('cost', C.sub);
-    $('#mg-co-measures').replaceChildren(
-      measure(C.yesterday, exactDollar.format(usdSum(day)), fmt(C.sessionsN, { n: num(new Set(day.filter((r) => r.kind === 'session').map(sessionId)).size) })),
-      measure(fmt(C.lastDays, { d: COST_WEEK }), exactDollar.format(usdSum(week)), fmt(C.subagents, { x: exactDollar.format(agentShare(week)) })),
-      measure(fmt(C.lastDays, { d: COST_DAYS }), exactDollar.format(monthTotal), fmt(C.subagents, { x: exactDollar.format(agentShare(month)) })),
-      measure(C.share, pct(agentShare(month), monthTotal), fmt(C.lastDaysLower, { d: COST_DAYS })),
-    );
-    costDays(month); costSessions(month); costAgents(month);
-  }
-  function costDays(month) {
-    const days = Array.from({ length: COST_DAYS }, (_, i) => daysBefore(COST_DAYS - i)); const C = T.co;
-    const main = new Map(); const sub = new Map();
-    month.forEach((r) => { const m = r.kind === 'agent' ? sub : main; const g = dayPart(r.date); m.set(g, (m.get(g) || 0) + (Number(r.cost_usd) || 0)); });
-    const most = days.reduce((m, g) => Math.max(m, main.get(g) || 0, sub.get(g) || 0), 0);
-    $('#mg-co-days-x').replaceChildren(legendMark('mg-sa', C.mainChat), legendMark('mg-sb', C.subagent));
-    if (!most) { $('#mg-co-days').replaceChildren(el('p', 'mg-empty', fmt(none('noCost'), { d: COST_DAYS }))); return; }
-    const bars = el('div', 'mg-stack-bars'); bars.setAttribute('role', 'img');
-    bars.setAttribute('aria-label', fmt(C.daysLabel, { d: COST_DAYS, x: exactDollar.format(usdSum(month)) }));
-    days.forEach((g) => {
-      const a = main.get(g) || 0; const b = sub.get(g) || 0; const dayBox = el('span'); dayBox.dataset.value = a + b;
-      dayBox.title = fmt(C.dayTitle, { day: short(readDate(g)), a: exactDollar.format(a), b: exactDollar.format(b) });
-      [['mg-sa', a], ['mg-sb', b]].forEach(([cls, d]) => { const c = el('i', cls); c.style.height = `${(d / most) * 100}%`; dayBox.append(c); });
-      bars.append(dayBox);
-    });
-    const foot = el('div', 'mg-bars-foot mg-small mg-muted');
-    foot.append(el('span', '', short(readDate(days[0]))), el('span', 'mg-num', fmt(C.daysFoot, { x: exactDollar.format(usdSum(month)), d: COST_DAYS })), el('span', '', T.yesterday));
-    const box = el('div', 'mg-activity'); box.append(bars, foot); $('#mg-co-days').replaceChildren(box);
-  }
-  function costSessions(month) {
-    // The days of one session merge (key "session:<id>:<day>")
-    const sessions = new Map(); const C = T.co;
-    month.filter((r) => r.kind === 'session').forEach((r) => {
-      const k = sessionId(r); const o = sessions.get(k) || { key: k, name: r.chat || folderName(r.folder), usd: 0, days: new Set(), unpriced: '' };
-      o.usd += Number(r.cost_usd) || 0; o.days.add(dayPart(r.date)); o.unpriced = o.unpriced || r.unpriced_models; sessions.set(k, o);
-    });
-    const list = [...sessions.values()].sort((a, b) => b.usd - a.usd);
-    $('#mg-co-sessions-x').textContent = fmt(C.sessionsExtra, { n: num(list.length), x: exactDollar.format(list.reduce((t, o) => t + o.usd, 0)) });
-    if (!list.length) { $('#mg-co-sessions').replaceChildren(el('p', 'mg-empty', fmt(none('noSessions'), { d: COST_DAYS }))); return; }
-    const table = tableOf([[T.cols.chat], [T.cols.days, 'mg-end'], [T.cols.cost, 'mg-end']], 'mg-shrink-name');
-    list.forEach((o) => {
-      const name = o.name + (o.unpriced ? fmt(C.unpriced, { m: o.unpriced }) : ''); const td = el('td', '', name); td.title = name;
-      const tr = keyed(el('tr'), o.key); tr.append(td, el('td', 'mg-end mg-num', num(o.days.size)), el('td', 'mg-end mg-num', exactDollar.format(o.usd))); table.tBodies[0].append(tr);
-    });
-    $('#mg-co-sessions').replaceChildren(table);
-  }
-  function costAgents(month) {
-    const agents = new Map(); const C = T.co;
-    month.filter((r) => r.kind === 'agent').forEach((r) => { const o = agents.get(r.agent) || [0, 0]; o[0] += Number(r.cost_usd) || 0; o[1] += 1; agents.set(r.agent, o); });
-    const sorted = [...agents.entries()].sort((a, b) => b[1][0] - a[1][0]); const most = sorted.length ? sorted[0][1][0] : 0;
-    const total = sorted.reduce((t, [, [u]]) => t + u, 0); const all = usdSum(month);
-    $('#mg-co-agents-x').textContent = fmt(C.agentsExtra, { x: exactDollar.format(total), p: pct(total, all) });
-    $('#mg-co-agents').replaceChildren(...(sorted.length ? sorted.map(([name, [u, n]]) => barRow(fmt(C.agentRuns, { name: plain(agentName(name)), n: num(n) }), exactDollar.format(u), most ? u / most : 0, u, null, name))
-      : [el('p', 'mg-empty', fmt(none('noAgentCost'), { d: COST_DAYS }))]));
-  }
-
-  /* Analysis: the period and project filter; the time axis does not start before the vault's first record */
-  const AN_PERIODS = [7, 30, 90, 0];
-  const CHAT_MAX = 8;
-  const HEAT_STEPS = 4;
-  const HEAT_GAP = 3;
-  const HEAT_LEFT = 30;
-  const HEAT_LEGEND = 34;
-  const HEAT_CELL = { min: 10, max: 22, narrow: 16 };
-  const GROWTH_EDGE = { left: 36, right: 16, top: 12, bottom: 22 };
-  const AXIS_LABEL_GAP = 80;
-  const analysis = { days: 30, project: '' };
-  let analysisSig = '';
-  const inPeriod = (t, window = 0) => { if (!analysis.days) return window === 0; const f = daysAgo(t); return f >= window * analysis.days && f < (window + 1) * analysis.days; };
-  const roundStep = (n) => { const p = 10 ** Math.floor(Math.log10(Math.max(1, n))); return [1, 2, 5, 10].map((k) => k * p).find((a) => a >= n); };
-  function analysisData() {
-    const p = analysis.project; const n = spanDays(analysis.days);
-    const days = Array.from({ length: n }, (_, i) => daysBefore(n - 1 - i));
-    return { days, daySet: new Set(days), notes: rows('notes').filter((x) => !p || x.project === p || x.id === p),
-      log: rows('log').filter((r) => !p || r.project === p), pending: rows('pending').filter((r) => !p || r.project === p) };
-  }
-  function buildAnalysis() {
-    if (!allReady(['#mg-an-growth', '#mg-an-heat', '#mg-an-chats', '#mg-an-projects', '#mg-an-pending'], ['notes', 'log', 'pending', 'tasks', 'progress', 'versions'])) return;
-    const period = $('#mg-an-period');
-    if (!period.childElementCount) {
-      AN_PERIODS.forEach((days) => { const b = el('button', 'mg-view'); b.type = 'button'; b.dataset.days = days; b.addEventListener('click', () => { analysis.days = days; drawAnalysis(); }); period.append(b); });
-    }
-    period.querySelectorAll('button').forEach((b) => { const d = Number(b.dataset.days); b.textContent = d ? fmt(T.an.nDays, { n: d }) : T.all; });
-    fillOptions($('#mg-an-project'), projectPages().map((p) => [p.id, shortName(plain(p.title))]).sort((a, b) => a[1].localeCompare(b[1], lang)));
-    drawAnalysis();
-  }
-  function drawAnalysis() {
-    const A = T.an;
-    $('#mg-an-period').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.days) === analysis.days)));
-    $('#mg-an-project').value = analysis.project;
-    const v = analysisData();
-    subText('analysis', fmt(A.sub, { scope: analysis.project ? projectName(analysis.project) : A.wholeVault, period: analysis.days ? fmt(A.lastDays, { n: analysis.days }) : A.allTime, date: dateText(v.days[0]) }));
-    analysisMeasures(v); chatContribution(v); projectHealth(); pendingAge(v);
-    analysisSig = ''; fitAnalysis(v);
-  }
-  // Note growth and the calendar are drawn to the panel size; they are not redrawn until the size or a filter changes
-  function fitAnalysis(v) {
-    const canvas = $('#mg-an-growth'); const heat = $('#mg-an-heat');
-    const sig = `${canvas.clientWidth}x${canvas.clientHeight}|${heat.clientWidth}x${heat.clientHeight}|${dataVersion}|${analysis.days}|${analysis.project}|${lang}`;
-    if (!canvas.clientWidth || sig === analysisSig) return;
-    analysisSig = sig;
-    const data = v || analysisData(); drawGrowth(data); drawHeat(data);
-  }
-  function analysisMeasures(v) {
-    const A = T.an;
-    const n = (list, field, window) => list.filter((r) => inPeriod(r[field], window)).length;
-    const change = (now, before) => (!analysis.days ? A.allTime : now === before ? fmt(A.same, { d: analysis.days }) : fmt(A.change, { sign: now > before ? '+' : '−', n: num(Math.abs(now - before)), d: analysis.days }));
-    const card = (name, list, field) => { const c = n(list, field, 0); return measure(name, num(c), change(c, n(list, field, 1))); };
-    const active = new Set([...v.notes.map((x) => dayPart(x.created)), ...v.log.map((r) => dayPart(r.date))].filter((t) => DAY_PATTERN.test(t) && inPeriod(t))).size;
-    $('#mg-an-measures').replaceChildren(card(A.newNotes, v.notes, 'created'), card(A.logEntries, v.log, 'date'),
-      card(A.solved, v.notes.filter((x) => x.type === 'problem' && x.status === 'solved'), 'updated'), measure(A.activeDays, num(active), fmt(A.outOf, { n: num(v.days.length) })));
-  }
-  function drawGrowth(v) {
-    const canvas = $('#mg-an-growth'); const W = canvas.clientWidth; const H = canvas.clientHeight; const first = v.days[0]; const A = T.an;
-    const added = new Map(); let total = 0;
-    v.notes.forEach((n) => { const g = dayPart(n.created); if (!DAY_PATTERN.test(g) || daysAgo(g) < 0) return; if (g < first) total += 1; else added.set(g, (added.get(g) || 0) + 1); });
-    const series = v.days.map((g) => { total += added.get(g) || 0; return { g, added: added.get(g) || 0, total }; });
-    const periodNew = series.reduce((t, s) => t + s.added, 0);
-    $('#mg-an-growth-x').textContent = fmt(A.growthExtra, { n: num(total), m: num(periodNew) });
-    const { left, right, top, bottom } = GROWTH_EDGE; const last = series.length - 1;
-    const stepY = roundStep(Math.max(1, total) / 4); const peak = Math.max(stepY, Math.ceil(total / stepY) * stepY);
-    const x = (i) => left + (last ? (i / last) * (W - left - right) : (W - left - right) / 2);
-    const y = (n) => H - bottom - (n / peak) * (H - bottom - top);
-    const svg = svgEl('svg', { width: W, height: H, role: 'img', 'aria-label': fmt(A.growthLabel, { a: dateText(first), n: num(total), m: num(periodNew) }) });
-    svg.dataset.total = total; svg.dataset.added = periodNew;
-    for (let t = 0; t <= peak; t += stepY) svg.append(svgEl('line', { class: 'mg-grid-line', x1: left, x2: W - right, y1: y(t), y2: y(t) }), svgText({ class: 'mg-axis', x: left - 6, y: y(t) + 4, 'text-anchor': 'end' }, num(t)));
-    const points = series.map((s, i) => `${x(i).toFixed(1)},${y(s.total).toFixed(1)}`).join('L');
-    svg.append(svgEl('path', { class: 'mg-area-fill', d: `M${x(0)},${y(0)}L${points}L${x(last)},${y(0)}Z` }), svgEl('path', { class: 'mg-area-line', d: `M${points}` }),
-      svgEl('circle', { class: 'mg-area-dot', cx: x(last), cy: y(total), r: 4 }));
-    const stepX = Math.max(1, Math.ceil(series.length / Math.max(2, Math.floor((W - left - right) / AXIS_LABEL_GAP))));
-    series.forEach((s, i) => {
-      if ((i % stepX || last - i < stepX / 2) && i !== last) return;
-      svg.append(svgText({ class: 'mg-axis', x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === last ? 'end' : 'middle' }, i === last ? T.today : short(readDate(s.g))));
-    });
-    const width = last ? (W - left - right) / last : W - left - right;
-    series.forEach((s, i) => {
-      const r = svgEl('rect', { x: x(i) - width / 2, y: top, width, height: H - bottom - top, fill: 'transparent', 'data-day': s.g });
-      const t = svgEl('title'); t.textContent = fmt(A.growthTitle, { date: dateText(s.g), n: num(s.total), m: num(s.added) }); r.append(t); svg.append(r);
-    });
-    canvas.replaceChildren(svg);
-  }
-  function drawHeat(v) {
-    const box = $('#mg-an-heat'); const counts = new Map(); const A = T.an;
-    [...v.notes.map((n) => dayPart(n.created)), ...v.log.map((r) => dayPart(r.date))].forEach((t) => { if (v.daySet.has(t)) counts.set(t, (counts.get(t) || 0) + 1); });
-    let col = 0;
-    const days = v.days.map((t, i) => { const rowNo = (readDate(t).getUTCDay() + 6) % 7; if (i && rowNo === 0) col += 1; return { t, n: counts.get(t) || 0, rowNo, col }; });
-    const most = Math.max(1, ...days.map((d) => d.n)); const total = days.reduce((t, d) => t + d.n, 0);
-    // On a desktop the cell grows to fit the panel; on a narrow screen the panel grows with its content, so the cell stays fixed
-    const fit = matchMedia(`(min-width: ${FIT_WIDTH}px)`).matches;
-    const best = Math.min((box.clientWidth - 2 * 16 - HEAT_LEFT) / (col + 1), (box.clientHeight - 16 - HEAT_LEGEND) / 7) - HEAT_GAP;
-    const cell = fit ? Math.max(HEAT_CELL.min, Math.min(HEAT_CELL.max, Math.floor(best))) : HEAT_CELL.narrow; const step = cell + HEAT_GAP;
-    const svg = svgEl('svg', { class: 'mg-heat', width: HEAT_LEFT + (col + 1) * step, height: 7 * step, role: 'img', 'aria-label': fmt(A.heatLabel, { d: num(v.days.length), n: num(total) }) });
-    svg.dataset.total = total;
-    A.weekdays.forEach((name, i) => { if (name) svg.append(svgText({ class: 'mg-axis', x: 0, y: i * step + cell / 2 + 4 }, name)); });
-    days.forEach((d) => {
-      const r = svgEl('rect', { x: HEAT_LEFT + d.col * step, y: d.rowNo * step, width: cell, height: cell, rx: 3, class: `mg-h${d.n ? Math.min(HEAT_STEPS, Math.ceil((d.n / most) * HEAT_STEPS)) : 0}`, 'data-day': d.t });
-      const t = svgEl('title'); t.textContent = fmt(A.heatTitle, { date: dateText(d.t), n: num(d.n) }); r.append(t); svg.append(r);
-    });
-    const legend = el('div', 'mg-heat-legend mg-small mg-muted'); legend.append(A.less, ...Array.from({ length: HEAT_STEPS + 1 }, (_, k) => el('i', `mg-h${k}`)), A.more);
-    $('#mg-an-heat-x').textContent = fmt(A.heatExtra, { n: num(total), a: num(days.filter((d) => d.n).length) });
-    box.replaceChildren(svg, legend);
-  }
-  function chatContribution(v) {
-    const inside = v.log.filter((r) => inPeriod(r.date)); const unknown = inside.filter((r) => !r.chat).length; const A = T.an;
-    const counts = tally(inside.filter((r) => r.chat).map((r) => r.chat));
-    const top = counts.slice(0, CHAT_MAX); const rest = counts.slice(CHAT_MAX).reduce((t, [, n]) => t + n, 0);
-    if (rest) top.push([fmt(A.otherChats, { n: num(counts.length - CHAT_MAX) }), rest]);
-    const most = Math.max(1, ...top.map(([, n]) => n)); const total = top.reduce((t, [, n]) => t + n, 0);
-    $('#mg-an-chats-x').textContent = fmt(A.chatsExtra, { n: num(total), c: num(counts.length) });
-    const note = unknown ? [el('p', 'mg-small mg-muted', fmt(A.unknownChats, { n: num(unknown) }))] : [];
-    $('#mg-an-chats').replaceChildren(...(top.length ? top.map(([name, n]) => barRow(name, num(n), n / most, n, null, name)) : [el('p', 'mg-empty', none('noChats'))]), ...note);
-  }
-  function pendingAge(v) {
-    const open = v.pending.filter((b) => b.status === 'open').map((b) => ({ b, days: Math.max(0, daysAgo(b.date)) })).sort((a, c) => c.days - a.days); const A = T.an;
-    const most = Math.max(1, ...open.map((x) => x.days));
-    $('#mg-an-pending-x').textContent = open.length ? fmt(A.pendingExtra, { n: num(open.length), d: num(Math.round(open.reduce((t, x) => t + x.days, 0) / open.length)) }) : '';
-    $('#mg-an-pending').replaceChildren(...(open.length ? open.map(({ b, days }) => barRow(`${b.id} · ${lbl('kinds', b.kind)}`, days ? fmt(T.nDays, { n: num(days) }) : T.today, days / most, days, () => pendingDrawer(b), b.key))
-      : [el('p', 'mg-empty', none('noOpenPending'))]));
-  }
-  // Picking a row filters the whole analysis to that project; picking it again lifts the filter
-  function projectHealth() {
-    const box = $('#mg-an-projects'); const notes = rows('notes'); const tasks = rows('tasks'); const progress = rows('progress'); const versions = rows('versions'); const C = T.cols;
+  /* Project health: notes, tasks, problems and the latest release of every project; a row opens the project */
+  function buildProjectHealth() {
+    const box = $('#mg-ph-table');
+    if (!ready(box, ['notes', 'tasks', 'progress', 'versions'])) return;
+    const notes = rows('notes'); const tasks = rows('tasks'); const progress = rows('progress'); const versions = rows('versions'); const C = T.cols;
     const projects = projectPages().map((p) => {
       const linked = notes.filter((n) => n.id === p.id || n.project === p.id); const g = tasks.filter((x) => x.project === p.id);
       const version = versions.filter((s) => s.project === p.id).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
       const last = [...progress.filter((r) => r.project === p.id).map((r) => dayPart(r.date)), ...linked.map((n) => dayPart(n.updated))].filter(Boolean).sort().pop() || '';
       return { p, linked, g, done: g.filter((x) => Number(x.done) !== 0).length, version, last };
     }).sort((a, b) => b.last.localeCompare(a.last));
+    subText('projects', fmt(T.sy.projectsSub, { n: num(projects.length) }));
     if (!projects.length) { box.replaceChildren(el('p', 'mg-empty', none('noProjects'))); return; }
     const table = tableOf([[C.project], [C.status], [C.notes, 'mg-end'], [C.tasks, 'mg-end'], [C.openProblems, 'mg-end'], [C.latestRelease], [C.lastActivity, 'mg-end']]);
     projects.forEach(({ p, linked, g, done, version, last }) => {
-      const tr = keyed(el('tr'), p.key); tr.dataset.tasks = g.length; tr.setAttribute('aria-pressed', String(analysis.project === p.id));
+      const tr = keyed(el('tr'), p.key); tr.dataset.tasks = g.length;
       const status = el('td'); status.append(badge(lbl('status', p.status) || '—', FINISHED.has(p.status) ? '' : 'b-ok'));
       const task = el('td', 'mg-end mg-num', g.length ? `${num(done)} / ${num(g.length)}` : '—');
       if (g.length) { const ratio = el('div', 'mg-ratio'); const i = el('i'); i.style.width = `${Math.round((done / g.length) * 100)}%`; ratio.append(i); task.append(ratio); }
       const openCount = linked.filter((n) => n.type === 'problem' && n.status === 'open').length;
       tr.append(el('td', '', shortName(plain(p.title))), status, el('td', 'mg-end mg-num', num(linked.length)), task, el('td', `mg-end mg-num${openCount ? ' mg-open' : ''}`, num(openCount)),
         el('td', 'mg-muted', version ? `${version.version} · ${relative(version.date)}` : '—'), el('td', 'mg-end mg-muted', last ? relative(last) : '—'));
-      table.tBodies[0].append(clickable(tr, () => { analysis.project = analysis.project === p.id ? '' : p.id; drawAnalysis(); }));
+      table.tBodies[0].append(clickable(tr, () => { openTab('projects'); pickProject(p.id); }));
     });
     box.replaceChildren(table);
   }
 
   /* ---------- Log (and the pending mode) ---------- */
   const LOG_PAGE = 25;
-  const ACTIVITY_MAX_DAYS = 60;
   const PENDING_MODE = '__pending';
   const PENDING_ORDER = { open: 0, held: 1, done: 2 };
   let logSearchTimer = 0;
@@ -2533,7 +2247,7 @@
   function buildLog() {
     const log = rows('log'); const L = T.lg;
     const week = log.filter((r) => { const g = daysAgo(r.date); return g >= 0 && g < WEEK_DAYS; }).length;
-    $('#mg-lg-sub').textContent = state('log') === 'ok' ? fmt(L.sub, { n: num(log.length), w: num(week) }) : '';
+    $('#mg-lg-sub').textContent = state('log') === 'ok' ? fmt(L.sub, { d: LOG_DAYS, n: num(log.length), w: num(week) }) : '';
     const sources = [...log, ...rows('pending')];
     fillOptions($('#mg-lg-op'), unique(log.map((r) => r.operation)).map((v) => [v, lbl('ops', v)]), 2);
     fillOptions($('#mg-lg-project'), projectOptions(sources.map((r) => r.project)));
@@ -2550,12 +2264,11 @@
     const first = firstDay(); const passed = first ? Math.max(1, daysAgo(first) + 1) : 1;
     return most ? Math.min(most, passed) : passed;
   }
-  const daysBefore = (n) => new Date(todayUtc() - n * DAY_MS).toISOString().slice(0, 10);
   const legendMark = (cls, name) => { const s = el('span', 'mg-legend'); s.append(el('i', cls), name); return s; };
   function writeActivity() {
     const box = $('#mg-lg-activity'); const L = T.lg;
     if (!ready(box, ['log', 'notes'])) return;
-    const dayCount = spanDays(ACTIVITY_MAX_DAYS);
+    const dayCount = spanDays(LOG_DAYS);
     const notes = new Array(dayCount).fill(0); const log = new Array(dayCount).fill(0);
     const add = (list, t) => { const g = daysAgo(t); if (g >= 0 && g < dayCount) list[dayCount - 1 - g] += 1; };
     rows('notes').forEach((n) => add(notes, n.created)); rows('log').forEach((r) => add(log, r.date));
@@ -2660,14 +2373,12 @@
     setFixedOptions($('#mg-ag-agent'), [['', H.allAgents]]);
     setFixedOptions($('#mg-ag-mode'), [['', H.allModes], ...MODE_FILTER.map((k) => [k, T.modes[k]])]);
     setFixedOptions($('#mg-ag-result'), [['', H.allResults], ...Object.keys(RESULT_FILTER).map((k) => [k, T.results[k]])]);
-    setFixedOptions($('#mg-ds-rating'), [['', H.allRatings]]);
     setFixedOptions($('#mg-lg-op'), [['', H.allOps], [PENDING_MODE, H.pendingMode]]);
     setFixedOptions($('#mg-lg-project'), [['', H.allProjects]]);
     setFixedOptions($('#mg-lg-chat'), [['', H.allChats]]);
     setFixedOptions($('#mg-ru-source'), [['', H.allSources]]);
     setFixedOptions($('#mg-sk-kind'), [['', H.allKinds], ...SKILL_KINDS.map((k) => [k, lbl('skillKinds', k)])]);
     setFixedOptions($('#mg-sk-agent'), [['', H.allAgents]]);
-    setFixedOptions($('#mg-an-project'), [['', H.allProjects]]);
   }
 
   /* ---------- Data arrival ---------- */
@@ -2708,16 +2419,12 @@
     new ResizeObserver(askHeight).observe(document.documentElement);
     new ResizeObserver(() => requestAnimationFrame(drawFlow)).observe($('#mg-f-canvas'));
     new ResizeObserver(() => requestAnimationFrame(drawStrip)).observe($('#mg-pr-strip'));
-    new ResizeObserver(() => requestAnimationFrame(() => {
-      if (!$('#mg-sy-analysis').hidden && $('#mg-an-period').childElementCount && ['notes', 'log'].every((id) => state(id) === 'ok')) fitAnalysis();
-    })).observe($('#mg-an-growth'));
   }
   $('#mg-ru-source').addEventListener('change', (e) => { ruleFilter.source = e.target.value; writeRules(); });
   $('#mg-ru-search').addEventListener('input', (e) => { ruleFilter.q = e.target.value.trim(); clearTimeout(ruleSearchTimer); ruleSearchTimer = setTimeout(writeRules, SEARCH_DELAY_MS); });
   $('#mg-ru-viol-all').addEventListener('click', () => { ruleFilter.rule = ''; writeRules(); });
   ['kind', 'agent'].forEach((k) => $(`#mg-sk-${k}`).addEventListener('change', (e) => { skillFilter[k] = e.target.value; writeSkills(); }));
   $('#mg-sk-search').addEventListener('input', (e) => { skillFilter.q = e.target.value.trim(); clearTimeout(skillSearchTimer); skillSearchTimer = setTimeout(writeSkills, SEARCH_DELAY_MS); });
-  $('#mg-an-project').addEventListener('change', (e) => { analysis.project = e.target.value; drawAnalysis(); });
   $('#mg-ag-agent').addEventListener('change', (e) => { pickedAgent = e.target.value; markPicked($('#mg-ag-team'), 'agent', pickedAgent); writeAgentLog(); });
   $('#mg-ag-result').addEventListener('change', writeAgentLog);
   $('#mg-ag-mode').addEventListener('change', writeAgentLog);
