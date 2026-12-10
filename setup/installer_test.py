@@ -409,6 +409,20 @@ class LanguageTest(unittest.TestCase):
         self.assertEqual(ids, set(msg.HOOK_DESCRIPTIONS["en"]))
 
 
+class OptionalRulesTest(unittest.TestCase):
+    """The optional rules are found whatever line endings the checkout has (Windows git with core.autocrlf=true)."""
+
+    def test_optional_rules_are_found_with_crlf_line_endings(self):
+        for rules in (HERE.parent / "vault" / "rules" / "general-rules.md",
+                      HERE.parent / "locales" / "tr" / "vault" / "rules" / "general-rules.md"):
+            text = rules.read_text(encoding="utf-8").replace("\r\n", "\n")
+            with self.subTest(rules=rules.parent.parent.name):
+                lf = [r.number for r in lib.optional_rules(text)]
+                crlf = [r.number for r in lib.optional_rules(text.replace("\n", "\r\n"))]
+                self.assertEqual(lf, [9, 17])
+                self.assertEqual(crlf, lf)
+
+
 class GuardMatcherTest(unittest.TestCase):
     """The Claude hook template covers every tool the guards check (vault/_system/health.py reports a narrowed one)."""
 

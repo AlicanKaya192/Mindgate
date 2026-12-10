@@ -9,7 +9,10 @@
 <h1 align="center">Mindgate</h1>
 
 > [!IMPORTANT]
-> **v1.2.2 bir güvenlik güncellemesidir. Güncellemeniz önerilir.** Kapılardaki şu açıkları kapatır:
+> **v1.3.0 yayımlandı.** Kalite kontrol ajanı, yeni beceriler (`sunum`, `diyagram`, `yayin`) ve yenilenen pano gelir;
+> iki şey düzelir: kayda "hayır" diyen bir sohbet artık kendi kendine kaydı açamaz, kurucu da Windows'ta CRLF satır
+> sonlarıyla klonlanmış depoda isteğe bağlı kuralları bulur. v1.2.1 ya da daha eskisini kullanıyorsanız güncelleyin,
+> çünkü v1.2.2 kapılardaki şu açıkları kapattı:
 >
 > - **Kapıların kendi dosyaları** (her asistanın hook ve izin ayarları, kapı betikleri, ajan tanımları, git kancaları, kara liste, kurallar ve talimatlar) tek bir kabuk komutu ya da dosya yazımıyla değiştirilebiliyordu. Artık sorulur.
 > - **Kabuktan ağa çıkış** (`curl`, `Invoke-WebRequest`, soket, `ssh`, `git clone`, `gh api`, Python ya da node içindeki ağ kodu) site kapısını dolanıyordu. Artık adresiyle sorulur. İndirileni yorumlayıcıya bağlamak, araya başka borular, süreç ikamesi ya da base64 girse de reddedilir.

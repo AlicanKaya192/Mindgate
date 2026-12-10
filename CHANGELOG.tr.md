@@ -4,9 +4,13 @@
 
 # Değişiklik günlüğü
 
-## Yayımlanmamış
+## v1.3.0 — Kalite kontrol, sunum ve diyagram, yenilenen pano
 
-v1.2.2'den sonraki, henüz bir sürümde olmayan değişiklikler.
+Mindgate v1.3.0 bir kalite kontrol ajanı ve yeni beceriler getiriyor; bunların arasında `sunum`, `diyagram` ve `yayin`
+var. Pano yeni bir görünüm kazandı; veri setleri daha az ve daha küçük, çünkü yapıtın yükleme deposu en çok 5.000 dosya
+tutuyor. İki düzeltme ayrıca öne çıkıyor: komut kapısı, kayda "hayır" denmiş bir sohbet kaydı yeniden açmadan önce artık
+soruyor; Windows'ta kurucu, CRLF satır sonlarıyla klonlanan depoda isteğe bağlı kuralları artık buluyor ve Türkçe
+kurulum da düzeliyor. Güncellemeniz önerilir; asıl nedeni bu iki düzeltme.
 
 - **Yeni beceri: sunum** (`sunum`, İngilizce kurulumda `slides`): bağımlılıksız tek bir HTML sunum üretir. Sabit boyutlu
   16:9 sahne pencereye bütün olarak ölçeklenir. Yoğunluk konuşmacı destekli ya da okumalık olarak seçilir; soyut
@@ -51,6 +55,58 @@ v1.2.2'den sonraki, henüz bir sürümde olmayan değişiklikler.
 - **Yeni kural #49:** rapor ya da belge üreten yardımcı araçlar (Markdown'dan Word ya da PDF'e derleyiciler,
   dönüştürücüler, kapak ve numara basıcılar) ve testleri projenin git deposunun dışında kalır: `.gitignore`'a girer,
   README ve gönderilerde anılmaz.
+
+- **Komut kapısı, kayda "hayır" denmiş bir sohbetin kaydı yeniden açmasından önce sorar.** Kullanıcı kayıt sorusuna
+  (#43) "hayır" deyince sohbet kayıtsız kalır ve vault'a yalnızca okuyan komutlar girer. Şimdiye kadar
+  `session_mode.py set <sohbet> recorded` komutu geçiyordu; böyle bir sohbet kaydı kendi kendine açabiliyordu. Kapı
+  artık kullanıcıya soruyor ve çıkan pencere, onayın yalnızca kullanıcı sohbette kaydı açmayı istediyse verilmesini
+  söylüyor. Henüz cevap vermemiş sohbet ve zamanlanmış görev kaydı yine cevapla açar.
+- **Kural #22'nin bir istisnası var ve geçici dosyaların nereye gideceğini söylüyor.** Bir test, aynı çalıştırmada
+  kendi açtığı `_system/output/test_*` deneme klasörünü (Türkçe kurulumda `_sistem/cikti/test_*`; git dışı, yalnızca
+  testin az önce yazdığı dosyalar) sormadan silebilir; yoksa eski veri sonraki çalıştırmaya sızar ve test yanlışlıkla
+  geçebilir. İstisna başka hiçbir klasörü ve test olmayan kodu kapsamaz. Geçici dosya projeye ya da vault'a değil
+  scratchpad'e yazılır; Claude'un kendi açtığı geçici dosya da izinsiz silinmez; aynı adlı klasör varsa "temiz başlamak
+  için" silinmez, yeni bir ad seçilir. `gorev-yazma` bunu kısıt satırında taşır.
+- **Kural #13:** PowerShell betiği `-ExecutionPolicy Bypass` bayrağıyla çalıştırılmaz.
+- **Kurucu: Windows'ta isteğe bağlı kurallar.** `setup/installer_lib.py` içinde isteğe bağlı kurallar başlığı, satır
+  sonunda satır başı karakteri (`\r`) olduğunda eşleşmiyordu. Windows'ta `core.autocrlf=true` ile klonlanan depoda
+  isteğe bağlı kurallar (9 ve 17) bulunamıyor ve geçersiz sayılıyordu; Türkçe kurulum da bozuluyordu. Başlık artık CRLF
+  satır sonlarıyla da bulunuyor; bir test hem İngilizce hem Türkçe kurallar dosyasını sınıyor.
+- **`haber` ajanı her alan adını izinli listeyle denetler.** Her WebFetch ya da başka web aracı çağrısından önce ajan
+  hedef adresin alan adını görev metnindeki izinli listeyle birebir karşılaştırır. Alt alan adı (örneğin
+  `www.edpb.europa.eu`) listede ayrıca yazılı değilse izinli değildir. Eşleşme yoksa ajan çağrıyı yapmaz, alan adını
+  raporda önerilen ek alan adı olarak yazar.
+- **Beceri ekleri** (`hata-ayiklama`, `test-yazma`, `beceri-yazma`, `baglam-yonetimi`, `uzman-mimari`):
+  - `hata-ayiklama` kırmızı komut kapısıyla başlar: kullanıcının gördüğü belirtiyi her seferinde aynı veren, hızlı biten
+    tek bir komut; o komut kırmızı olmadan kod okunmaz ve kuram kurulmaz, aynı komut yeşile dönünce düzeltme biter.
+    Ayrıca tek hipotez yerine olasılığa göre sıralanmış, çürütülebilir 3 ila 5 hipotez istenir ve bunlar teker teker
+    sınanır.
+  - `test-yazma` kaçınılacak üç kalıp sayar: totolojik test (beklenen değer sınanan kodla aynı yoldan hesaplanır),
+    yatay dilim (önce bütün testler, sonra bütün kod) ve gerçekleştirmeye bağlı test.
+  - `beceri-yazma` boş cümle sınaması ekler: her cümle için, o olmadan model farklı davranır mı? Davranmazsa silinir.
+  - `baglam-yonetimi` devir notuna "Yüklenecek beceriler" bölümü ekler.
+  - `uzman-mimari` modüller için silme sınaması ekler: karmaşıklık modülle birlikte kayboluyorsa modül yalnızca çağrıyı
+    iletiyordur; çağıranlara yayılıyorsa modül kalır.
+
+  `NOTICE.md` burada kullanılan mattpocock/skills fikirlerini (`writing-for-agents`, `handoff`) artık anıyor.
+- **`stil` Windows'ta, başka biçimlerle ve Whisper olmadan.** Başsız tarayıcı Bash'ten başlatılınca çıktı vermeden
+  kapanırsa ("Failed to launch the browser process", kod 0) render komutu PowerShell'den çalıştırılır. Stil bölümleri
+  her biçim için (yatay, dikey, kare) ayrı bir yerleşim yazılmasını ister: ilk denemede yalnızca referansın biçimine
+  göre yazılan bir istem, dikey videonun alt %40'ını boş bıraktı. Whisper kurulu değilse beceri yine durup sorar;
+  kullanıcı onaylarsa kayıttaki duraklardan (ffmpeg `silencedetect`) cümle düzeyinde zamanlama alır ve ölçülen sınırları
+  raporda tablo olarak verir.
+- **Yeni beceri: yayın** (`yayin`, İngilizce kurulumda `release`): bir yazılım projesinin yeni sürümünü yayımlamanın
+  adımları. Sürüm numarası tek yerde durur, sürüm notunda yer tutucu olmaz; etiket adı, sürüm dosyası ve not aynı
+  sürümü söylemelidir. Etiketten önce son CI çalışması yeşil olmalı (CI yerel çalıştırmadan daha kapsamlıdır) ve
+  doğrulama ile paket duman testi temiz bir klonda çalışır. Push, etiket ve yayın yalnızca kullanıcının açık sözüyle
+  yapılır (kural #46); bir onay sonraki sürüme geçmez. Yayından sonra iş akışı çalışması, GitHub sürümünün taslak durumu
+  ile dosyaları ve paket dizinindeki sürüm denetlenir. Adımlar kendi yayınlarımızdan çıktı, dış kaynaktan alınmadı.
+- **Arama ölçümü kaçan soruyu numarasıyla yazar.** `search_eval.py` her kaçırmanın yanına soru metnini basıyordu. Soruyu
+  alıntılayan bir rapor haftalık özete kopyalanıyor ve sonraki ölçümde bu kopya doğru notun önüne geçiyordu. Satır artık
+  `Q07 → expected …` biçiminde; metin basılmaz.
+- **`pano`:** İngilizce arayüzde, bekleyen kaç iş olduğunu söyleyen başlık "1 item is" yerine ham çoğul kalıbını
+  (`{n|item is|items are}`) gösteriyordu; artık çözülüyor. Ayrıca değişen bir veri seti yüklenemediyse
+  `dashboard_check.py save` hiç çalıştırılmaz; sohbet sonu hatırlatması o veri seti yüklenene kadar durur.
 
 ## v1.2.2 — Güvenlik güncellemesi: beceri dosyalarındaki hook'lar
 

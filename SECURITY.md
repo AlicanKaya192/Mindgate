@@ -12,7 +12,8 @@ Mindgate is in early development. Reports are checked against the current
 | Version | Supported |
 |---|:-:|
 | `main` | ✅ |
-| `v1.2.2` (security update, latest) | ✅ |
+| `v1.3.0` (latest) | ✅ |
+| `v1.2.2` (security update) | ✅ |
 | `v1.2.1` (security update) | ✅ (a `hooks:` field in a skill or agent definition is not asked: update to v1.2.2) |
 | `v1.2.0` (security update) | ✅ (on Python 3.10 the command guard does not load: update to v1.2.1) |
 | `v1.1.0` and older | ❌ (please update, see [CHANGELOG.md](CHANGELOG.md)) |

@@ -4,9 +4,13 @@
 
 # Changelog
 
-## Unreleased
+## v1.3.0 — Quality control, slides and diagrams, a redesigned dashboard
 
-Changes after v1.2.2 that are not in a release yet.
+Mindgate v1.3.0 adds a quality-control agent and new skills, among them `slides`, `diagram` and `release`. The dashboard
+has a new look and fewer, smaller data sets, because the artifact's upload store holds at most 5,000 files. Two fixes
+stand out: the command guard now asks before a chat that answered "no" to recording can turn it back on, and
+on Windows the installer finds the optional rules in a repository cloned with CRLF line endings, which also repairs the
+Turkish install. Updating is recommended, mainly for those two fixes.
 
 - **New skill: presentations** (`slides`, Turkish `sunum`): builds a single HTML presentation with no dependencies. The
   16:9 stage has a fixed size and is scaled to the window as a whole. You pick the density (speaker-supported or
@@ -52,6 +56,59 @@ Changes after v1.2.2 that are not in a release yet.
 - **New rule #49:** helper tools that generate reports or documents (Markdown to Word or PDF builds, converters,
   cover and number stampers) and their tests stay out of the project's git repository: they go into `.gitignore`,
   and the README and posts do not mention them.
+
+- **The command guard asks before a chat that answered "no" turns recording back on.** When the user answers "no" to
+  the record question (#43), the chat stays unrecorded and only commands that read may touch the vault. Until now the
+  command `session_mode.py set <chat> recorded` was let through, so such a chat could switch recording on by itself.
+  The guard now asks the user, and the prompt says to approve only if the user asked in the chat to turn recording on.
+  A chat that has not answered yet, and a scheduled task, still turn recording on with the answer.
+- **Rule #22 has one exception, and says where temporary files go.** A test may remove, without asking, the
+  `_system/output/test_*` scratch folder it created in the same run (outside git, only files the test just wrote);
+  otherwise stale data leaks into the next run and the test can pass by mistake. The exception covers no other folder
+  and no code other than tests. A temporary file is written to the scratchpad, not to the project or the vault; one
+  that Claude created itself is not deleted without permission either; and when a folder with the same name exists, it
+  is not deleted "to start clean"; a new name is chosen. `task-writing` carries this in its constraints line.
+- **Rule #13:** a PowerShell script is not run with the `-ExecutionPolicy Bypass` flag.
+- **Installer: optional rules on Windows.** In `setup/installer_lib.py`, the heading of the optional rules did not
+  match when the line ended in a carriage return (`\r`). In a repository cloned on Windows with `core.autocrlf=true`,
+  the optional rules (9 and 17) were not found and counted as invalid, and the Turkish install broke as well. The
+  heading is now found with CRLF line endings too; a test checks both the English and the Turkish rules file.
+- **The `news` agent checks every domain against the allowed list.** Before every WebFetch or other web tool call, the
+  agent compares the target URL's domain exactly with the allowed list in the task text. A subdomain (for example
+  `www.edpb.europa.eu`) is not allowed unless the list names it separately. When there is no match, the agent makes no
+  call and writes the domain in the report as a suggested extra domain.
+- **Skill additions** (`debugging`, `test-writing`, `skill-writing`, `context-management`, `expert-architecture`):
+  - `debugging` starts with a red command gate: one fast command that gives the symptom the user sees, the same every
+    time; no code is read and no theory is built until it is red, and the fix is done when it turns green. It also asks
+    for 3 to 5 falsifiable hypotheses ranked by likelihood, tested one at a time, instead of a single one.
+  - `test-writing` names three patterns to avoid: the tautological test (the expected value is computed the same way
+    as in the code), the horizontal slice (all tests first, then all code) and the implementation-bound test.
+  - `skill-writing` has a no-op test: for each sentence, would the model behave differently without it? If not, it goes.
+  - `context-management` adds a "Skills to load" section to the handoff note.
+  - `expert-architecture` adds a deletion test for modules: if the complexity disappears with the module, it only
+    passes calls on; if it spreads to the callers, the module stays.
+
+  `NOTICE.md` now credits the mattpocock/skills ideas used here (`writing-for-agents`, `handoff`).
+- **`style` on Windows, with other formats and without Whisper.** When the headless browser closes with no output
+  under Bash ("Failed to launch the browser process", code 0), the render command is run from PowerShell. The style
+  sections ask for a separate layout for each format (landscape, portrait, square): in a first test, a prompt written
+  only for the reference's format left the bottom 40% of a portrait video empty. If Whisper is not installed, the skill
+  still stops and asks; when the user agrees, it takes sentence-level times from the pauses in the recording
+  (`silencedetect` in ffmpeg) and gives the measured boundaries as a table in the report.
+- **New skill: release** (`release`, Turkish `yayin`): the steps of publishing a new version of a software project. The
+  version number lives in one place, release notes have no placeholders, and the tag name, the version file and the
+  notes must name the same version. Before the tag, the latest CI run must be green (CI covers more than a local run),
+  and the validation and package smoke test run in a clean clone. Push, tag and release happen only on the user's
+  explicit word (rule #46), and an approval does not carry over to the next version. After the release the skill checks
+  the workflow run, the draft state and assets of the GitHub release, and the version on the package index. The steps
+  come from our own releases, not from an outside source.
+- **Search measurement names a missed question by its number.** `search_eval.py` printed the question text next to
+  each miss. A report that quoted the question was copied into the weekly summary, and in the next measurement that
+  copy ranked above the right note. The line now reads `Q07 → expected …`; the text is not printed.
+- **`dashboard`:** in the English interface, the headline that says how many items are waiting showed the raw plural
+  pattern `{n|item is|items are}` instead of "1 item is"; it now resolves. Also, when a changed data set could not be
+  uploaded, `dashboard_check.py save` is not run at all, so the end-of-chat reminder stays until that data set is
+  uploaded.
 
 ## v1.2.2 — Security update: hooks in skill files
 
