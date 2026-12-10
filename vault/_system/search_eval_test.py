@@ -20,6 +20,14 @@ class SearchEvalTest(unittest.TestCase):
         self.assertEqual(summary["hit@5"], 0.75)
         self.assertEqual(summary["mrr"], round((1 + 0.5 + 0.25) / 4, 3))
 
+    def test_missed_line_names_the_number_not_the_question(self):
+        """A report that quotes the question is copied into the weekly summary and outranks the right note next time."""
+        line = se.missed_line(7, {"question": "may I stop the process holding the port", "expected": ["general-rules"],
+                                  "rank": 4, "found": ["a", "b", "c"]})
+        self.assertIn("Q07", line)
+        self.assertNotIn("holding the port", line)
+        self.assertIn("general-rules", line)
+
     def test_exam_file_is_valid(self):
         questions = json.loads(se.EXAM.read_text(encoding="utf-8"))["questions"]
         self.assertGreaterEqual(len(questions), 20)

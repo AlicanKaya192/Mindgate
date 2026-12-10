@@ -43,15 +43,21 @@ def measure(automatic: bool = False, exam: Path = EXAM) -> tuple[dict, list[dict
     return summarize([d["rank"] for d in details]), details
 
 
+def missed_line(number: int, d: dict) -> str:
+    """The line for a missed question. It names the question's number, not its text: a report that quotes the
+    question is copied into the weekly summary, and next time that copy outranks the right note."""
+    return f"  ✗ Q{number:02d} → expected {d['expected'][0]}, rank {d['rank'] or '-'}; top 3: {', '.join(d['found'])}"
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     p.add_argument("--auto", action="store_true")
     summary, details = measure(p.parse_args().auto)
     print(" · ".join(f"{k} {v}" for k, v in summary.items()))
-    for d in details:
+    for number, d in enumerate(details, 1):
         if not d["rank"] or d["rank"] > 3:
-            print(f"  ✗ {d['question'][:60]} → expected {d['expected'][0]}, rank {d['rank'] or '-'}; top 3: {', '.join(d['found'])}")
+            print(missed_line(number, d))
 
 
 if __name__ == "__main__":
