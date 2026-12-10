@@ -7,7 +7,9 @@ Commands:
   check          Stop hook. When this chat wrote to the vault and the vault changed since the last publish, it adds a
                  reminder to the chat: "update the dashboard", or, while the dashboard has never been published, a
                  one-line note that /dashboard publishes it. The same vault state is reminded once per chat, so a chat
-                 without the Artifact tools (CLI, other assistants) is not reminded after every answer. Silent in an
+                 without the Artifact tools (CLI, other assistants) is not reminded after every answer, and one chat
+                 is reminded at most once every 3 hours: every update adds files to the dashboard's upload store,
+                 which has a limit, and the next reminder or the nightly task catches up. Silent in an
                  unrecorded chat (#43) and while another Stop hook already continues the chat. It builds no data and
                  needs no git: it compares file sizes and change times, so it ends well within the hook time limit.
                  It never breaks the session: every error is swallowed and written to the hook error log.
@@ -26,7 +28,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I does not put the script folder on the path
@@ -40,6 +42,7 @@ STATE_NAME = "dashboard_state.json"
 OUT_OF_VAULT = {".obsidian", ".git", ".trash", ".claude"}
 SIGNED_SUFFIXES = {".md", ".html"}           # notes, agent and skill files, and the dashboard page
 KEPT_SESSIONS = 200
+REMIND_EVERY = timedelta(hours=3)            # one chat is reminded at most this often: each update fills the upload store
 DASHBOARD_URL = re.compile(r"https://claude\.ai/(?:code/)?artifact/[A-Za-z0-9_-]+")   # always used with fullmatch
 WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 SHELL_TOOLS = {"Bash", "PowerShell"}
@@ -189,6 +192,19 @@ def check(event: dict) -> None:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "Stop", "additionalContext": text}}, ensure_ascii=False))
 
 
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def reminded_recently(state: dict, sid: str, moment: datetime) -> bool:
+    """Was this chat reminded less than REMIND_EVERY ago? A missing or unreadable time counts as never."""
+    try:
+        last = datetime.fromisoformat((state.get("reminded_at") or {})[sid])
+        return moment - last < REMIND_EVERY
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def reminder(sid: str, transcript: str, config: dict) -> str:
     """The reminder for this chat, or "" when there is nothing to say; records what it decided."""
     state = read_json(state_file())
@@ -199,11 +215,15 @@ def reminder(sid: str, transcript: str, config: dict) -> str:
         writers = (writers + [sid])[-KEPT_SESSIONS:]
     signature = vault_signature()
     reminded = state.get("reminded", {})
-    if signature == state.get("published") or reminded.get(sid) == signature:
+    moment = now()
+    if (signature == state.get("published") or reminded.get(sid) == signature
+            or reminded_recently(state, sid, moment)):
         write_state({**state, "writers": writers})
         return ""
     reminded[sid] = signature
-    write_state({**state, "writers": writers, "reminded": dict(list(reminded.items())[-KEPT_SESSIONS:])})
+    reminded_at = {**(state.get("reminded_at") or {}), sid: moment.isoformat()}
+    write_state({**state, "writers": writers, "reminded": dict(list(reminded.items())[-KEPT_SESSIONS:]),
+                 "reminded_at": dict(list(reminded_at.items())[-KEPT_SESSIONS:])})
     language = "tr" if config.get("language") == "tr" else "en"
     return MESSAGES[language]["out_of_date" if dashboard_url() else "not_published"]
 

@@ -41,6 +41,9 @@ Bazı oturumlarda `Artifact` ve `ArtifactData` yoktur ama `mcp__claude-artifacts
 
 **Kural #29:** Yeni bir yapı türünün panoda yeri yoksa veri setini (`dashboard_data.py`, testiyle) ve sayfadaki bölümünü aynı işte ekle; sonra gerçekten göründüğünü denetle.
 
+## Yükleme deposu dolunca
+claude.ai sayfa başına en çok 5.000 yüklenmiş dosya (1 GB) tutar. Her güncelleme dosya eklediği için sık güncellenen pano, 4.4'teki silmelere rağmen zamanla dolar; dolunca hiçbir yükleme geçmez ve pano eskir. Bir yükleme bu yüzden reddedilirse ya da depo sınıra yaklaştıysa (`claude-artifacts` aracı `list_assets` dosyaları sayar), kopyaları tek tek silmek yerine temiz bir pano aç: kullanıcıya tek satırla söyle, sonra 3.2–3.7 adımlarını uygula; 3.4 yeni adresi `dashboard_check.py set-url` ile yazar. Eski panoya artık yazılmaz; onu silmek kullanıcının işidir, senin değil.
+
 ## Veri seti başlıkları
 | id | başlık |
 |---|---|
@@ -58,13 +61,12 @@ Bazı oturumlarda `Artifact` ve `ArtifactData` yoktur ama `mcp__claude-artifacts
 | agent_runs | Ajan çalıştırmaları |
 | expertise | Uzmanlık paketleri |
 | skills | Beceriler |
-| discoveries | Gündemdeki projeler ve öneriler |
 | rules | Kurallar |
 | councils | Kurullar |
 | handoff | Devir kartları |
 | health | Sağlık denetimi |
 | system | Araçlar, hook'lar ve görevler |
-| cost | Token maliyeti |
+| project_status | Proje durumu |
 
 ## Dersler
 <!-- Merkezî ajan doğrulanmış dersleri ekler: tarih — proje — ders. -->

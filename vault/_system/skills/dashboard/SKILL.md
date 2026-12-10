@@ -38,6 +38,9 @@ The first publish (step 3) and the page write (4.3) have not been tried this way
 
 **Rule #29:** when a new kind of structure has no place on the dashboard, add its data set (`dashboard_data.py`, with a test) and its section on the page in the same job, then check that it really shows.
 
+## When the upload store is full
+claude.ai keeps at most 5,000 uploaded files (1 GB) per page. Every update adds files, so a dashboard that is updated often fills up in time, even with the deletes in 4.4; once it is full, no upload goes through and the dashboard goes stale. When an upload is refused for this reason, or the store is close to the limit (the `claude-artifacts` `list_assets` tool counts the files), start a clean dashboard instead of deleting copies one by one: tell the user in one line, then run steps 3.2 to 3.7; step 3.4 writes the new address with `dashboard_check.py set-url`. Nothing is written to the old dashboard any more; deleting it is the user's job, never yours.
+
 ## Data set titles
 | id | title |
 |---|---|
@@ -55,13 +58,12 @@ The first publish (step 3) and the page write (4.3) have not been tried this way
 | agent_runs | Agent runs |
 | expertise | Expertise packs |
 | skills | Skills |
-| discoveries | Trending projects and proposals |
 | rules | Rules |
 | councils | Councils |
 | handoff | Handoff cards |
 | health | Health check |
 | system | Tools, hooks and tasks |
-| cost | Token cost |
+| project_status | Project status |
 
 ## Lessons
 <!-- The central agent adds verified lessons: date — project — lesson. -->

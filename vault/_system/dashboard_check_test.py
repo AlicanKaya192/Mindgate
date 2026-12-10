@@ -89,7 +89,21 @@ class ReminderTest(CheckCase):
         self.assertNotEqual(self.check(transcript), "")
         self.assertEqual(self.check(transcript), "")       # the same vault state: no second reminder (CLI has no tools)
         self.touch_vault()
-        self.assertNotEqual(self.check(transcript), "")    # the vault changed again
+        with mock.patch.object(dc, "now", return_value=dc.now() + dc.REMIND_EVERY):
+            self.assertNotEqual(self.check(transcript), "")    # the vault changed again and the wait is over
+
+    def test_a_vault_change_within_the_wait_stays_silent(self):
+        dc.set_url(URL)
+        transcript = self.wrote_in_vault()
+        self.assertNotEqual(self.check(transcript), "")
+        self.touch_vault()
+        self.assertEqual(self.check(transcript), "")       # each reminder costs an upload; one chat waits 3 hours
+        self.assertNotEqual(self.check(transcript, sid="s2"), "")   # another chat is not held back
+
+    def test_a_broken_reminder_time_counts_as_never_reminded(self):
+        dc.set_url(URL)
+        dc.write_state({"reminded_at": {"s1": "not a time"}})
+        self.assertNotEqual(self.check(self.wrote_in_vault()), "")
 
     def test_turkish_message(self):
         config = json.loads(self.config.read_text(encoding="utf-8"))
