@@ -62,6 +62,7 @@ Preloaded for an agent at its start through the `skills:` field of the agent def
 | `external-agent` | main chat | Using an installed external coding agent (Codex and the like) off by default, with permission per task | 0 | — |
 | `reverse-engineering` | main chat | Understanding a program, package or file format without source code: authority and limits first, path by target, summary first, observation/inference/unknown, findings ledger | 0 | — |
 | `graph` | main chat, scout | Note graph (`graph.py`: shortest path, neighbours, communities, bridge notes) and Python code map (`code_map.py`: import graph, cycles, callers; extracted/guessed label). Standard library, no network | 0 | — |
+| `release` | main chat | Software release: version number, release notes, match check, CI and clean clone, user approval (#46), tag, after-release checks, vault record | 0 | — |
 | `synthetic-customer-test` | main chat | Testing an idea, offer or price on a panel of evidence-based virtual customers: independent questions, a decision rule, a real-world test (not evidence of demand) | 0 | — |
 
 ## Adding a new skill

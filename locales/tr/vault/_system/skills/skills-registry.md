@@ -62,6 +62,7 @@ Ajan tanımındaki `skills:` alanıyla o ajana başlarken önceden yüklenir. An
 | `dis-ajan` | ana sohbet | Kurulu dış kodlama ajanını (Codex vb.) varsayılan kapalı, görev başına izinle kullanma | 0 | — |
 | `tersine-muhendislik` | ana sohbet | Kaynak kodu olmadan program, paket ya da dosya biçimini anlama: önce yetki ve sınır, hedefe göre yol, önce özet, gözlem/çıkarım/bilinmeyen, bulgu defteri | 0 | — |
 | `graf` | ana sohbet, `kasif` | Not grafı (`graph.py`: en kısa yol, komşular, topluluk, köprü not) ve Python kod haritası (`code_map.py`: import grafı, döngü, çağıranlar; çıkarıldı/tahmin etiketi). Standart kütüphane, ağ yok | 0 | — |
+| `yayin` | ana sohbet | Yazılım sürümü yayını: sürüm numarası, sürüm notu, eşleşme denetimi, CI ve temiz klon, kullanıcı onayı (#46), etiket, yayın sonrası doğrulama, vault kaydı | 0 | — |
 | `sentetik-musteri-testi` | ana sohbet | Bir fikri, teklifi ya da fiyatı kanıta dayalı sanal müşteri paneline sınatma: bağımsız sorular, karar kuralı, gerçek dünya testi (talep kanıtı değildir) | 0 | — |
 
 ## Yeni beceri ekleme
