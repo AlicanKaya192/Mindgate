@@ -1,6 +1,6 @@
 # Hareket, etkileşim ve UX ölçüleri
 
-**(K)** kâşif raporundan, ham metinle karşılaştırılmadı; diğerleri 30 Ekim 2026'da sayfadan okundu.
+**(K)** kâşif raporundan, ham metinle karşılaştırılmadı; diğerleri 30 Ekim 2026'da sayfadan okundu. Kesinti, sürükleme, koreografi, hareket performansı ve mobil web bölümleri 10 Aralık 2026'da emilkowalski/skills becerilerinin ham metninden kendi cümlelerimizle alındı (MIT, Copyright (c) 2026 Emil Kowalski; kod alınmadı).
 
 ## Hareket: önce gerekli mi?
 - Amaç sor: nedeni ya da sonucu açıklıyor mu, mekânsal tutarlılık veriyor mu, nadir bir sevinç mi? Cevap yoksa ekleme. (Kowalski, Vercel)
@@ -20,11 +20,56 @@
 - Popover tetikleyiciden açılır; `transform-origin: center` çoğu zaman yanlış. (Kowalski, Vercel)
 - Tooltip: ilkinde gecikme, grupta sonrakilerde gecikme ve animasyon yok. Etkileşimli içerik koyma. (Kowalski, Vercel, Freiberg)
 - Yalnızca `transform` ve `opacity`; `width`, `height`, `top`, `left` kaçınılır. `transition: all` yasak; özellikleri tek tek yaz. (Vercel)
-- Hareket kesilebilir olsun. Önce CSS, sonra Web Animations API, sonra JS kütüphanesi. (Vercel)
+- Hareket kesilebilir olsun (ayrıntı aşağıda, "Kesinti"). Önce CSS, sonra Web Animations API, sonra JS kütüphanesi. (Vercel)
 - Otomatik oynayan ve >5 sn süren harekette durdur ya da gizle düğmesi. Görünmeyen döngüyü duraklat. (Vercel, Freiberg)
 - `prefers-reduced-motion` karşılığı zorunlu. (Vercel)
 - Bir geçiş hâlâ kötüyse iki durum arasına ~2 px `blur` denenebilir; büyük blur yavaştır. (Kowalski, Freiberg)
 - Bulanık ya da ölçeklenen dolu dikdörtgen bantlanma yapar; radyal gradyan kullan. (Freiberg)
+
+## Kesinti (Kowalski)
+- Yeni hareket öğenin **o anki** konumundan başlar, bir önceki hareketin bitireceği yerden değil; yoksa öğe sıçrar.
+- Kullanıcı hareketi beklemez: düğmeyi kilitlemek, tıklamayı yok saymak ya da sıraya koymak sıçramayı gizler ama uygulamayı yavaşlatır.
+- Durum tıklamada değişir, hareket bitince değil; hareket durumu gösterir, karar vermez.
+- Sınama: her hareketi yarısında kes (üzerinden çık, iki kez hızlı tıkla, açılırken başka menüye geç). Sıçrayan, baştan başlayan ya da tıklamayı yutan hareketi kaldırarak değil, nedenini düzelterek onar.
+
+## Sürükleme ve jest (Kowalski)
+- İzleme evresinde öğe parmağı birebir izler: konum doğrudan `transform`'a yazılır, yay (spring) ya da geçiş kullanılmaz; yoksa öğe parmağın arkasından gelir. Her hareket olayında React durumu güncellenmez.
+- Sürüklenen öğenin `transform`'u doğrudan yazılır; üst öğede CSS değişkeni değiştirmek bütün alt öğelerin stilini yeniden hesaplatır.
+- Sınırı aşınca öğe durmaz, mesafenin bir kesri kadar esner (yaklaşık 0,2).
+- Bırakınca hareket, parmağın hızıyla başlayan bir yayla biter; sabit süreli eğri her fırlatmayı aynı gösterir.
+- Kapatma mesafeyle (yolun ~%40–50'si) **ya da** hızla olur: kısa ama hızlı bir fiske de kapatır. Eşik geçilmezse hızlı geri döner.
+- Sekme (bounce) yalnızca sürüklemenin sonunda olur; aynı öğe düğmeyle kapanınca sekmez.
+- Basılı tutma (ör. basılı tutarak silme) sırasında `linear`: geçen zamanı gösterir. Erken bırakılırsa hızlı geri dönüş.
+- Öğe geldiği yöne kapanır: alttan gelen bildirim aşağı kaydırılarak kapanır.
+- Sürükleme eksenine `touch-action` ver (dikey sürüklemede `pan-x`), tarayıcı kaydırmayla yarışmasın. Gerçek telefonda dene; masaüstü öykünmesi dokunmayı doğru göstermez.
+
+## Koreografi (Kowalski)
+- Kap başına tek giriş: panel kayarak geliyorsa içi zaten oradadır; hem kabı hem çocuklarını sırayla sokma.
+- Sık açılan ya da klavyeyle açılan yüzeyde (açılır menü, komut paleti, sekme içeriği, liste satırı) sıralı giriş yok.
+- Eşit aralıklı sıralı giriş yok: aynı gecikme, mesafe ve süre grubu metronom gibi gösterir. Önem sırasına göre değiştir: baş öğe en çok, destek daha az kayar, süs yerinde belirir.
+- Ürün arayüzünde öğeler arası 30–80 ms, grubun toplamı ≲300 ms; uzun listede yalnızca ilk birkaç öğe. Tanıtım ve ilk açılış anlarında 100–150 ms adımlar olabilir.
+- Sıra DOM sırasını değil önemi izler; yön okuma yönünü ya da etkileşimin çıktığı noktayı izler. İleri içerik sola, geri sağa kayar.
+- Koreografi etkileşimi bekletmez: görünen her şey hemen tıklanabilir.
+- Çıkan öğe yerini hemen bırakır, kardeşleri o solarken boşluğa kayar. Çıkışlar aynı anda, daha kısa ve sade; girişle aynı yöne.
+- Bir bileşenin alt hareketleri aynı zaman ailesinde: 500 ms'de açılıp 200 ms'de boyut değiştiren çekmece iki ayrı nesne gibi görünür.
+- Süreyi değişimin büyüklüğüne göre ölçekle; küçük sıçramaya tam süre titreme gibi görünür.
+
+## Hareket performansı (Kowalski)
+- Ölçüt orta sınıf bir telefondur; hızlı bilgisayarda akıcı olması kanıt değildir. 120 Hz ekranda kare bütçesi yarıdır.
+- Kod değiştirmeden önce nedeni adlandır: yanlış özellik mi (layout, `box-shadow`, `border-radius`), meşgul ana iş parçacığı mı (gezinme, veri çekme, hidrasyon), karede bir React yeniden çizimi mi, büyüyen içerikle mi kötüleşiyor (kalıtılan CSS değişkeni)?
+- Sayfa meşgulken takılan hareketi CSS'e ya da Web Animations API'ye taşı.
+- `will-change` son adımdır, ilk değil: yalnızca kayma ya da düşen kare ölçülünce ekle. Tarayıcı `transform` ve `opacity`'yi zaten yükseltir; her katman GPU belleği yer.
+- 20 px üstü hareketli `blur()` ve büyük `backdrop-filter` pahalıdır; küçük tut.
+- Raporda koddan doğrulananı ve gerçek cihazda kayıt isteyeni ayrı yaz.
+
+## Mobil web (Kowalski)
+- Dokununca beliren gri/mavi parlamayı `-webkit-tap-highlight-color: transparent` ile kapat; ardından her dokunulabilir öğeye kendi `:active` durumunu ver.
+- `100vh` mobilde en büyük görünüm alanıdır ve taşar: uygulama kabuğu ve çekmece için `100dvh`, ilk ekran için `100svh`.
+- Çentik: `viewport-fit=cover` meta etiketi ve `env(safe-area-inset-*)` dolgusu; meta etiketi olmadan `env()` sıfırdır.
+- Kaydırma kabında `overscroll-behavior: contain`; sayfanın kendini yenilemesi içerik kaydırmasını ele geçirmesin.
+- Düğme metninde uzun basışta seçim olmasın (`user-select: none`); gövde metninde olsun.
+- Cihazı değil yeteneği sor: `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh`; kullanıcı aracısı (user agent) ya da ekran genişliğiyle tahmin yürütme. Dokunma ve fare birlikte olabilir.
+- Yakınlaştırmayı kapatma; girdi yakınlaştırmasını 16 px yazı tipiyle çöz.
 
 ## Bekleme ve geri bildirim
 - <0,1 sn anlık hisseder; 1 sn düşünce akışını korur; >10 sn yüzde, kalan süre ve iptal ister. (K, NN/g) Doherty: <400 ms verimli. (K, Laws of UX)

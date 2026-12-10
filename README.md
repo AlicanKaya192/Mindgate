@@ -61,7 +61,7 @@ The installer follows the same idea. It asks before every step, explains what ha
 
 The vault comes with a fixed folder structure (inbox, projects, ideas, problems, knowledge, research, rules, archive and more), 16 note templates, an index, an append-only log, a pending list for everything that waits for your answer, and handoff cards that tell the next session where the work stopped. The schema is in [`vault/CLAUDE.md`](vault/CLAUDE.md).
 
-Claude Code gets 14 agents, 46 skills and a global instruction file that points it to the vault. The rules file has 48 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
+Claude Code gets 14 agents, 48 skills and a global instruction file that points it to the vault. The rules file has 48 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
 
 The vault has 24 Python scripts (standard library only) with 25 test files. They write the pending list and the log under a lock, search the notes, check the vault's health, scan for secrets and hidden instructions, and keep session records. The hooks are:
 
@@ -253,6 +253,8 @@ Method skills, preloaded into agents or loaded by the main chat:
 | `external-agent` | considering another installed coding agent (off by default) |
 | `reverse-engineering` | understanding a program or file format without source code |
 | `graph` | how notes connect, or who calls what in a Python project |
+| `slides` | a presentation or slide deck is wanted, or a PPTX is to become a web presentation |
+| `diagram` | an architecture, flow, sequence, state or data-model diagram is to be drawn or redrawn |
 | `synthetic-customer-test` | testing an idea, offer or price on virtual customers |
 
 Expertise packs, loaded when the work touches the field:

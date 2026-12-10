@@ -63,6 +63,8 @@ Ajan tanımındaki `skills:` alanıyla o ajana başlarken önceden yüklenir. An
 | `tersine-muhendislik` | ana sohbet | Kaynak kodu olmadan program, paket ya da dosya biçimini anlama: önce yetki ve sınır, hedefe göre yol, önce özet, gözlem/çıkarım/bilinmeyen, bulgu defteri | 0 | — |
 | `graf` | ana sohbet, `kasif` | Not grafı (`graph.py`: en kısa yol, komşular, topluluk, köprü not) ve Python kod haritası (`code_map.py`: import grafı, döngü, çağıranlar; çıkarıldı/tahmin etiketi). Standart kütüphane, ağ yok | 0 | — |
 | `yayin` | ana sohbet | Yazılım sürümü yayını: sürüm numarası, sürüm notu, eşleşme denetimi, CI ve temiz klon, kullanıcı onayı (#46), etiket, yayın sonrası doğrulama, vault kaydı | 0 | — |
+| `sunum` | ana sohbet | Tek dosya HTML sunum: sabit 16:9 sahne, yoğunluk modu, üç stil önizlemesi, PPTX'ten çevirme, slayt slayt görüntüyle taşma denetimi; yayın, silme ve kurulum izinle (frontend-slides'tan uyarlandı, MIT) | 0 | — |
+| `diyagram` | ana sohbet | Tek dosya HTML/SVG diyagram: önce örüntü sonra tür, çizmeden önce plan, altı ok kuralı, karmaşıklık bütçesi, kanıta dayalı kod mimarisi, Mermaid/draw.io yeniden çizimi ve sadakat listesi (diagram-design'dan uyarlandı, MIT) | 0 | — |
 | `sentetik-musteri-testi` | ana sohbet | Bir fikri, teklifi ya da fiyatı kanıta dayalı sanal müşteri paneline sınatma: bağımsız sorular, karar kuralı, gerçek dünya testi (talep kanıtı değildir) | 0 | — |
 
 ## Yeni beceri ekleme

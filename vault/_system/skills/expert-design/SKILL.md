@@ -26,6 +26,7 @@ So the answer is not to ban ornaments one by one. The answer: **make decisions, 
 
 ### 2. Brief
 One paragraph: topic, user, the 1–3 most important tasks, frequency of use (how many times a day), the feel wanted. If unclear, ask first (#23). Open up the vague word: not "profile page" but "the progress page of a person enrolled in the course".
+**Surface mode** (chosen from the requested screen, not from the product, and written into the brief): *persuade* (the visitor decides: landing page, pricing), *operate* (a task gets done: app, dashboard, tool), *read* (something gets understood: documentation, article), *experience* (the visitor is inside the work: portfolio, gallery). Persuade and experience call for bold work with a point of view; in operate and read the claim is made through precision and restraint, and a familiar pattern keeps its place.
 
 ### 3. Reference
 Make no visual decision without a reference. Priority: the project's template > an example the user showed > an approved earlier screen > ask. In NN/g, the more detailed the visual reference, the more accurate the output. Read the reference's proportions, order and hierarchy; do not copy its look.
@@ -46,10 +47,10 @@ Write before coding:
 For a big visual decision, show the user 2–3 sketches that are really different from each other. The sketch is not rough: the user comments on what they see.
 
 ### 5. System
-Set up tokens before code: color roles, spacing scale, type scale, corner, shadow, motion duration. Fixed values are not written one by one. Numbers: `references/visual-craft.md`.
+Set up tokens before code: color roles, spacing scale, type scale, corner, shadow, motion duration. Fixed values are not written one by one. Numbers: `references/visual-craft.md`. Tokens live in one source and are not copied by hand: CSS variables, or, if they go to another tool, the W3C design token format (DTCG JSON: `$value`, `$type`; a semantic layer `color.primary`, `color.on-primary`, `font.heading`).
 
 ### 6. Real content
-Sample data resembles the project's real data: realistic names, numbers, long text, local-language characters. No lorem ipsum or John Doe. Try the design with three contents: empty, little, very long.
+Sample data resembles the project's real data: realistic names, numbers, long text, local-language characters. No lorem ipsum or John Doe. Try the design with three contents: empty, little, very long. If an unknown fact (opening hours, a price) has to be filled with a plausible value, mark the element with `data-assumed` and list it in the delivery report under "assumed information"; invented information is not delivered as if it were real.
 
 ### 7. Code
 - All states: empty, loading, error, success, overflow.
@@ -140,6 +141,7 @@ Follow the platform's habits: Apple HIG, Microsoft Fluent, Material 3. Next to e
 - The idea of a measuring audit and a preservation counter: the output records of the Hallmark skill in a project (the skill itself was not read, no code taken; the scripts are our own).
 - juliobsz/skills `/awwwards` (MIT; read on github.com on 18 November 2026, not installed, no code taken). Adapted: three ideas from separate territories with an anchor, the "would a generic model land here" question, the still-and-idle critique item, the fresh critic.
 - @uijonah / Parallel Studios, the PDF guide "Build 3D websites that run live" (no licence stated; read on 7 December 2026, only the method taken): `references/3d-product-site.md`.
+- Read from the raw text on 10 December 2026, not installed, no code taken: pbakaus/impeccable (Apache-2.0) surface modes; Leonxlnx/taste-skill (MIT) `data-assumed`; nextlevelbuilder/ui-ux-pro-max-skill (MIT) DTCG tokens and RTL levels; emilkowalski/skills (MIT) motion additions (`references/motion-interaction.md`).
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
 ## Lessons

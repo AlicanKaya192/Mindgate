@@ -63,6 +63,8 @@ Preloaded for an agent at its start through the `skills:` field of the agent def
 | `reverse-engineering` | main chat | Understanding a program, package or file format without source code: authority and limits first, path by target, summary first, observation/inference/unknown, findings ledger | 0 | — |
 | `graph` | main chat, scout | Note graph (`graph.py`: shortest path, neighbours, communities, bridge notes) and Python code map (`code_map.py`: import graph, cycles, callers; extracted/guessed label). Standard library, no network | 0 | — |
 | `release` | main chat | Software release: version number, release notes, match check, CI and clean clone, user approval (#46), tag, after-release checks, vault record | 0 | — |
+| `slides` | main chat | Single-file HTML presentation: fixed 16:9 stage, density mode, three style previews, converting from PPTX, slide-by-slide overflow check by image; publishing, deleting and installing only with permission (adapted from frontend-slides, MIT) | 0 | — |
+| `diagram` | main chat | Single-file HTML/SVG diagram: pattern first then type, a plan before drawing, six arrow rules, complexity budget, evidence-based code architecture, redrawing Mermaid/draw.io with a fidelity list (adapted from diagram-design, MIT) | 0 | — |
 | `synthetic-customer-test` | main chat | Testing an idea, offer or price on a panel of evidence-based virtual customers: independent questions, a decision rule, a real-world test (not evidence of demand) | 0 | — |
 
 ## Adding a new skill

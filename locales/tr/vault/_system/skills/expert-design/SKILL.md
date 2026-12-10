@@ -26,6 +26,7 @@ Bu yüzden çözüm tek tek süs yasaklamak değildir. Çözüm: **karar vermek,
 
 ### 2. Brief
 Tek paragraf: konu, kullanıcı, en önemli 1–3 görev, kullanım sıklığı (günde kaç kez), istenen his. Belirsizse önce sor (#23). Belirsiz kelimeyi aç: "profil sayfası" değil, "kursa kayıtlı kişinin kendi ilerleme sayfası".
+**Yüzey modu** (üründen değil istenen ekrandan seçilir, brief'e yazılır): *ikna* (ziyaretçi karar verir: tanıtım, fiyat), *işlet* (görev biter: uygulama, pano, araç), *okut* (bir şey anlaşılır: belge, yazı), *deneyim* (eserin içindedir: portfolyo, galeri). İkna ve deneyimde cesur, görüşü olan iş; işlet ve okutta iddia kesinlik ve ölçülülükle gösterilir, bilinen kalıp yerini korur.
 
 ### 3. Referans
 Referanssız görsel karar verme. Öncelik: projenin şablonu > kullanıcının gösterdiği örnek > onaylanmış önceki ekran > sorulur. NN/g'de görsel referans ne kadar ayrıntılıysa çıktı o kadar isabetliydi. Referansın ölçüsünü, sırasını ve hiyerarşisini oku; görünüşünü kopyalama.
@@ -46,10 +47,10 @@ Kod yazmadan yaz:
 Büyük görsel kararda kullanıcıya birbirinden gerçekten farklı 2–3 taslak göster. Taslak kaba olmaz: kullanıcı gördüğüne göre yorum yapar.
 
 ### 5. Sistem
-Token'ları koddan önce kur: renk rolleri, boşluk ölçeği, yazı ölçeği, köşe, gölge, hareket süresi. Tek tek sabit değer yazılmaz. Sayılar: `references/gorsel-zanaat.md`.
+Token'ları koddan önce kur: renk rolleri, boşluk ölçeği, yazı ölçeği, köşe, gölge, hareket süresi. Tek tek sabit değer yazılmaz. Sayılar: `references/gorsel-zanaat.md`. Token'lar tek kaynakta durur ve elle kopyalanmaz: CSS değişkenleri ya da başka araca gidecekse W3C tasarım token biçimi (DTCG JSON: `$value`, `$type`; anlam katmanı `color.primary`, `color.on-primary`, `font.heading`).
 
 ### 6. Gerçek içerik
-Örnek veri, projenin gerçek verisine benzer: gerçekçi ad, sayı, uzun metin, Türkçe karakter. Lorem ipsum ve John Doe yok. Tasarımı üç içerikle dene: boş, az, çok uzun.
+Örnek veri, projenin gerçek verisine benzer: gerçekçi ad, sayı, uzun metin, Türkçe karakter. Lorem ipsum ve John Doe yok. Tasarımı üç içerikle dene: boş, az, çok uzun. Bilinmeyen bir olguyu (çalışma saati, fiyat) akla yatkın bir değerle doldurmak gerekirse öğeyi `data-assumed` ile işaretle ve teslim raporunda "varsayılan bilgiler" diye listele; uydurma bilgi gerçekmiş gibi teslim edilmez.
 
 ### 7. Kodla
 - Bütün durumlar: boş, yükleniyor, hata, başarılı, taşma.
@@ -140,6 +141,7 @@ Platformun alışkanlığına uy: Apple HIG, Microsoft Fluent, Material 3. Her t
 - Ölçen denetim ve koruma sayacı fikri: Hallmark becerisinin bir projedeki çıktı kayıtları (kendisi okunmadı, kod alınmadı; betikler bizim yazımız).
 - juliobsz/skills `/awwwards` (MIT; 18 Kasım 2026'da github.com'dan okundu, kurulmadı, kod alınmadı). Uyarlananlar: üç ayrı alandan fikir ve dayanağı, "sıradan model buraya mı varırdı" sorusu, hareketsiz ve boşta eleştiri maddesi, taze eleştirmen.
 - @uijonah / Parallel Studios, "Build 3D websites that run live" PDF rehberi (lisans belirtilmemiş; 7 Aralık 2026'da okundu, yalnızca yöntem alındı): `references/3b-urun-sitesi.md`.
+- 10 Aralık 2026, ham metinden okundu, kurulmadı, kod alınmadı: pbakaus/impeccable (Apache-2.0) yüzey modları; Leonxlnx/taste-skill (MIT) `data-assumed`; nextlevelbuilder/ui-ux-pro-max-skill (MIT) DTCG token ve RTL düzeyleri; emilkowalski/skills (MIT) hareket ekleri (`references/hareket-etkilesim.md`).
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
 ## Dersler

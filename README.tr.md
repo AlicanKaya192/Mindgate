@@ -61,7 +61,7 @@ Kurulum programı (installer; bundan sonra "kurucu") da aynı fikirle yazıldı.
 
 Vault sabit bir klasör yapısıyla gelir (gelen kutusu, projeler, fikirler, sorunlar, bilgi, araştırmalar, kurallar, arşiv ve diğerleri). Yanında 16 not şablonu, bir dizin (index), yalnızca sona eklenen bir günlük (log), cevabınızı bekleyen her şeyin toplandığı bir bekleyenler listesi ve sonraki oturuma işin nerede kaldığını söyleyen devir kartları vardır. Şema [`locales/tr/vault/CLAUDE.md`](locales/tr/vault/CLAUDE.md) dosyasındadır.
 
-Claude Code'a 14 ajan, 46 beceri ve onu vault'a yönlendiren global bir talimat dosyası kurulur. Kural dosyasında numaralı 48 kural vardır; bunların ikisi isteğe bağlıdır; kurucu bunları size önerir. Antigravity, Gemini CLI ve Codex CLI'ya da kapılar, talimatlar, beceriler ve ajanlar kurulabilir (deneysel, bkz. Başka asistanlar).
+Claude Code'a 14 ajan, 48 beceri ve onu vault'a yönlendiren global bir talimat dosyası kurulur. Kural dosyasında numaralı 48 kural vardır; bunların ikisi isteğe bağlıdır; kurucu bunları size önerir. Antigravity, Gemini CLI ve Codex CLI'ya da kapılar, talimatlar, beceriler ve ajanlar kurulabilir (deneysel, bkz. Başka asistanlar).
 
 Vault'ta 24 Python betiği (yalnızca standart kütüphane) ve 25 test dosyası bulunur. Betikler bekleyenler listesine ve log'a kilitli yazar, notlarda arama yapar, vault'un sağlığını denetler, sır ve gizli talimat taraması yapar, oturum kayıtlarını tutar. Hook'lar şunlardır:
 
@@ -255,6 +255,8 @@ Ajanlara önceden yüklenen ya da ana sohbetin yüklediği yöntem becerileri:
 | `dis-ajan` | kurulu başka bir kodlama ajanını kullanmayı düşünürken (varsayılan kapalı) |
 | `tersine-muhendislik` | kaynak kodu olmadan bir programı ya da dosya biçimini anlamaya çalışırken |
 | `graf` | notların nasıl bağlandığı ya da bir Python projesinde neyin neyi çağırdığı sorulduğunda |
+| `sunum` | bir sunum ya da slayt destesi istendiğinde ya da bir PPTX web sunumuna çevrilecekken |
+| `diyagram` | bir mimari, akış, sıra, durum ya da veri modeli diyagramı çizilecek ya da yeniden çizilecekken |
 | `sentetik-musteri-testi` | bir fikri, teklifi ya da fiyatı sanal müşterilere sınatırken |
 
 İş o alana dokununca yüklenen uzmanlık paketleri:

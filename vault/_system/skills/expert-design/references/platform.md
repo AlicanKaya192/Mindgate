@@ -19,3 +19,10 @@ For Figma to code there is an official Figma MCP. It needs an account and design
 
 ## CSS trap
 Make sure the section class and the element class do not override each other. This happens most with spacing between sections (padding, margin).
+
+## Right-to-left (RTL) interfaces
+For Arabic, Hebrew, Persian, Urdu or an explicit `dir="rtl"` request, check whether the chosen style encodes a direction (10 December 2026, idea: nextlevelbuilder/ui-ux-pro-max-skill, MIT):
+- **Full:** mirroring needs no change of direction.
+- **Partial:** it mirrors, but icons, carousels, motion paths and charts are checked one by one.
+- **Direction-bound:** the style depends on the reading direction; say so before proposing it and offer a mirrorable option.
+Use logical CSS properties instead of physical directions (`margin-inline-start`, `inset-inline-end`); mirror icons that show a direction (arrow, back), do not mirror universal ones (play, clock).

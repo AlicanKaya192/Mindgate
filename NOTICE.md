@@ -66,6 +66,13 @@ Each skill and agent keeps its own list in an "Idea sources" section (`Fikir kay
 | cakehurstryan/QE-Skills (read from the web on 8 December 2026). Choosing charters by risk score; "n/a" for a tool that did not run | MIT | `expert-quality` |
 | petrkindlmann/qa-skills (read from the web on 8 December 2026). Its own measurement that skills brought uniformity rather than more bugs found (not verified) | MIT | `expert-quality` |
 | A public `/stil` skill text (address given with the text: `smokich.gosem.dev/stil`; the site was not opened, owner and license not verified) | not verified | `style` |
+| zarazhangrui/frontend-slides (read from the raw text of `SKILL.md` on 10 December 2026; not installed, no code or templates taken). Its method is adapted closely, so its license notice is given below | MIT | `slides` |
+| cathrynlavery/diagram-design (read from the raw text of `skills/diagram-design/SKILL.md` on 10 December 2026; not installed, no scripts, templates or code taken). Its method is adapted closely, so its license notice is given below | MIT | `diagram` |
+| tt-a1i/archify (from the scout's report): the idea of an evidence-based architecture diagram | Apache-2.0 and MIT | `diagram` |
+| pbakaus/impeccable (read from the raw text on 10 December 2026): surface modes | Apache-2.0 | `expert-design` |
+| Leonxlnx/taste-skill (read from the raw text on 10 December 2026): `data-assumed` | MIT | `expert-design` |
+| nextlevelbuilder/ui-ux-pro-max-skill (read from the raw text on 10 December 2026): DTCG tokens and right-to-left levels | MIT | `expert-design` (`references/platform.md`) |
+| emilkowalski/skills (read from the raw text on 10 December 2026): interruption, drag and gestures, choreography, motion performance and mobile web, in our own words | MIT | `expert-design` (`references/motion-interaction.md`) |
 
 Several skill files note that a source was read from a downloaded copy and that its match with the official repository was not verified.
 
@@ -95,6 +102,60 @@ The skill files mark these as our own design, with no outside source: the two-en
 
 ### unslop (used in `expert-design`)
 Parts of `expert-design` are adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted: writing a fix next to each trace and the **D** lines in `references/ai-traces.md`, the "how much to change" decision, the character and signature lines in the direction step, the last five interface-text rules, and the chart and stat card section in `references/visual-craft.md`. Changes: the text was rewritten; its code, numeric values and absolute bans were not taken, nor were its image generation and video sections.
+
+### frontend-slides (used in `slides`)
+The method of `slides` is adapted closely from this project: the fixed 16:9 stage, density modes, three style previews, the preview being a real slide, the splitting rules when improving, the overflow and overlap check by image. The text was written in our own words; no code or templates were taken, and the stage skeleton is our own.
+
+```
+MIT License
+
+Copyright (c) 2025 Zara Zhang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### diagram-design (used in `diagram`)
+The method of `diagram` is adapted closely from this project: the deletion philosophy, pattern first then type, the plan before drawing, the six connection rules, the complexity budget, the 4 px grid, accessible SVG, redrawing and the fidelity list. The text was written in our own words; no scripts, templates or code were taken.
+
+```
+MIT License
+
+Copyright (c) 2025 Cathryn Lavery
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ### youtube-agent-skill (used in `expert-youtube`)
 The workflow ideas and method texts of `expert-youtube` are adapted from this project. The code, word lists and hook patterns were written anew; the numeric hook score was dropped.

@@ -19,3 +19,10 @@ Figma'dan koda için resmî Figma MCP vardır. Hesap ister ve tasarım verisi d�
 
 ## CSS tuzağı
 Bölüm sınıfı ile öğe sınıfının birbirini ezmemesine dikkat et. Bu en çok bölümler arası boşlukta (padding, margin) olur.
+
+## Sağdan sola (RTL) arayüz
+Arapça, İbranice, Farsça, Urduca ya da açık `dir="rtl"` isteğinde seçilen stilin yönü kodlayıp kodlamadığına bak (10 Aralık 2026, fikir: nextlevelbuilder/ui-ux-pro-max-skill, MIT):
+- **Tam:** aynalamada yön değişikliği gerekmez.
+- **Kısmi:** aynalanır ama simge, karusel, hareket yolu ve grafik tek tek denetlenir.
+- **Yön kodlayan:** stil okuma yönüne bağlıdır; önermeden önce söyle ve aynalanabilir bir seçenek sun.
+Fiziksel yön yerine mantıksal CSS özellikleri kullan (`margin-inline-start`, `inset-inline-end`); yön bildiren simgeleri (ok, geri) aynala, evrensel olanları (oynat, saat) aynalama.
