@@ -8,6 +8,23 @@
 
 Changes after v1.2.2 that are not in a release yet.
 
+- **New skill: presentations** (`slides`, Turkish `sunum`): builds a single HTML presentation with no dependencies. The
+  16:9 stage has a fixed size and is scaled to the window as a whole. You pick the density (speaker-supported or
+  reading deck), and instead of abstract options you get three style previews, each a real first slide. A PPTX file can
+  be converted. Every slide is checked as an image for overflow and overlap. Publishing to a site, deleting files and
+  installing packages happen only with the user's approval. The method is adapted closely from
+  zarazhangrui/frontend-slides (MIT); the stage skeleton is our own writing.
+- **New skill: diagrams** (`diagram`, Turkish `diyagram`): draws a single HTML/SVG file. It names the meaning pattern
+  first and picks the type second, and it states a plan before drawing. Six arrow rules and a complexity budget keep
+  the drawing plain. For the architecture of a code repository, every box and arrow rests on evidence from the code;
+  what cannot be verified is listed separately. Mermaid, draw.io and similar diagrams are redrawn, with a list of what
+  was merged or left out. Nothing is sent outside without asking. Sources: cathrynlavery/diagram-design (MIT); the
+  idea of an evidence-based architecture diagram comes from tt-a1i/archify.
+- **`expert-design` additions:** the brief now names a surface mode (persuade, operate, read, experience); design
+  tokens live in a single source, in the W3C DTCG format when they go to another tool; facts that had to be invented
+  are marked with `data-assumed` and listed in the delivery report; right-to-left (RTL) levels were added. The motion
+  reference has new sections on interruption, drag and gestures, choreography, motion performance and mobile web
+  (emilkowalski/skills, MIT). `NOTICE.md` lists all the sources.
 - **`dashboard` has a new look, with fewer and smaller data sets.** The dashboard lives on claude.ai as an artifact,
   and every update uploads the data as a new file. The artifact's upload store holds at most 5,000 files or 1 GB. When
   it is full, uploads stop and the dashboard stops updating. Anyone who uses the dashboard regularly will reach the

@@ -255,6 +255,7 @@ Method skills, preloaded into agents or loaded by the main chat:
 | `graph` | how notes connect, or who calls what in a Python project |
 | `slides` | a presentation or slide deck is wanted, or a PPTX is to become a web presentation |
 | `diagram` | an architecture, flow, sequence, state or data-model diagram is to be drawn or redrawn |
+| `release` | a new version of a software project is to be released (version, notes, tag, checks) |
 | `synthetic-customer-test` | testing an idea, offer or price on virtual customers |
 
 Expertise packs, loaded when the work touches the field:

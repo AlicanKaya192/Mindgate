@@ -257,6 +257,7 @@ Ajanlara önceden yüklenen ya da ana sohbetin yüklediği yöntem becerileri:
 | `graf` | notların nasıl bağlandığı ya da bir Python projesinde neyin neyi çağırdığı sorulduğunda |
 | `sunum` | bir sunum ya da slayt destesi istendiğinde ya da bir PPTX web sunumuna çevrilecekken |
 | `diyagram` | bir mimari, akış, sıra, durum ya da veri modeli diyagramı çizilecek ya da yeniden çizilecekken |
+| `yayin` | bir yazılım projesinin yeni sürümü yayımlanacakken (sürüm, not, etiket, denetimler) |
 | `sentetik-musteri-testi` | bir fikri, teklifi ya da fiyatı sanal müşterilere sınatırken |
 
 İş o alana dokununca yüklenen uzmanlık paketleri:

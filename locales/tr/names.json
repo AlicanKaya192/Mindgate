@@ -128,7 +128,10 @@
     "expert-youtube": "uzman-youtube",
     "new-project": "yeni-proje",
     "dashboard": "pano",
-    "advisor-method": "yorum-yontemi"
+    "advisor-method": "yorum-yontemi",
+    "release": "yayin",
+    "slides": "sunum",
+    "diagram": "diyagram"
   },
   "skill_files": {
     "tdk": "tdk",
@@ -137,6 +140,7 @@
     "visual-craft": "gorsel-zanaat",
     "motion-interaction": "hareket-etkilesim",
     "3d-product-site": "3b-urun-sitesi",
+    "stage-skeleton": "sahne-iskeleti",
     "exploratory-testing": "kesif-testi",
     "web-qa": "web-qa",
     "cli-package-qa": "cli-paket-qa",

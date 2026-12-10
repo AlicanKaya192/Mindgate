@@ -8,6 +8,23 @@
 
 v1.2.2'den sonraki, henüz bir sürümde olmayan değişiklikler.
 
+- **Yeni beceri: sunum** (`sunum`, İngilizce kurulumda `slides`): bağımlılıksız tek bir HTML sunum üretir. Sabit boyutlu
+  16:9 sahne pencereye bütün olarak ölçeklenir. Yoğunluk konuşmacı destekli ya da okumalık olarak seçilir; soyut
+  seçenekler yerine her biri gerçek bir ilk slayt olan üç stil önizlemesi gösterilir. PPTX dosyası çevrilebilir. Her
+  slayt, taşma ve binme için görüntü olarak denetlenir. Bir siteye yayımlama, dosya silme ve paket kurma yalnızca
+  kullanıcı onayıyla yapılır. Yöntem zarazhangrui/frontend-slides'tan (MIT) yakından uyarlandı; sahne iskeleti bu
+  projenin kendi yazımı.
+- **Yeni beceri: diyagram** (`diyagram`, İngilizce kurulumda `diagram`): tek dosya HTML/SVG çizer. Önce anlam örüntüsünü
+  adlandırır, türü sonra seçer; çizmeden önce planı yazar. Altı ok kuralı ve bir karmaşıklık bütçesi çizimi sade tutar.
+  Kod deposunun mimarisinde her kutu ve ok koddan bir kanıta dayanır; doğrulanamayanlar ayrı listelenir. Mermaid,
+  draw.io gibi diyagramlar yeniden çizilir, neyin birleştirildiği ya da çıkarıldığı listelenir. Sorulmadan hiçbir şey
+  dışarı gönderilmez. Kaynaklar: cathrynlavery/diagram-design (MIT); kanıta dayalı mimari diyagramı fikri
+  tt-a1i/archify'dan.
+- **`uzman-tasarim` genişledi:** brife yüzey modu yazılır (ikna, işlet, okut, deneyim); tasarım token'ları tek
+  kaynakta durur, başka bir araca gidecekse W3C DTCG biçiminde; uydurmak zorunda kalınan olgular `data-assumed` ile
+  işaretlenir ve teslim raporunda listelenir; sağdan sola (RTL) düzeyleri eklendi. Hareket kaynağına kesinti, sürükleme
+  ve jest, koreografi, hareket performansı ve mobil web bölümleri girdi (emilkowalski/skills, MIT). `NOTICE.md` bütün
+  kaynakları listeler.
 - **`pano` yeni bir görünüm kazandı; veri setleri daha az ve daha küçük.** Pano claude.ai'de bir yapıt (artifact)
   olarak bulunur ve her güncelleme veriyi yeni bir dosya olarak yükler. Yapıtın yükleme deposu en çok 5.000 dosya ya
   da 1 GB tutar. Depo dolunca yükleme durur ve pano güncellenmeyi bırakır. Panoyu düzenli kullanan herkes bir gün bu
