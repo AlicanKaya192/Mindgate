@@ -1081,7 +1081,7 @@
     if (state('pending') !== 'ok') { h1.textContent = STATE_TEXT()[state('pending')] || T.missing; sub.textContent = ''; return; }
     const open = openPending();
     h1.replaceChildren();
-    if (open.length) { const [before, after] = D.waiting.split('{n}'); h1.append(before, el('b', 'mg-num', num(open.length)), after ?? ''); } else h1.textContent = D.nothingWaiting;
+    if (open.length) { const [before, after] = D.waiting.split('{n}').map((part) => fmt(part, { n: open.length })); h1.append(before, el('b', 'mg-num', num(open.length)), after ?? ''); } else h1.textContent = D.nothingWaiting;
     const oldest = open.reduce((m, b) => (!m || String(b.date) < m ? String(b.date) : m), '');
     const held = rows('pending').filter((b) => b.status === 'held').length;
     const parts = [oldest ? fmt(D.oldest, { when: relative(oldest) }) : '', held ? fmt(D.held, { n: num(held) }) : ''];
