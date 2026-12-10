@@ -8,6 +8,17 @@
 
 Changes after v1.2.2 that are not in a release yet.
 
+- **`dashboard` has a new look, with fewer and smaller data sets.** The dashboard lives on claude.ai as an artifact,
+  and every update uploads the data as a new file. The artifact's upload store holds at most 5,000 files or 1 GB. When
+  it is full, uploads stop and the dashboard stops updating. Anyone who uses the dashboard regularly will reach the
+  limit eventually. The token cost (`cost`) and discoveries (`discoveries`, trending projects and proposals) data sets
+  and the flow statistics are removed, and the log shows the last 30 days. The flow tab stays. New: a "Project status"
+  table that shows each project's unpushed commits and whether the latest version in the notes has a tag. It is read
+  from local git only, so nothing goes over the network.
+- **Fewer uploads, and a way out when the store is full.** The end-of-chat reminder now comes at most once every 3
+  hours for the same chat. Each update adds files to the store; an update that is skipped is picked up by the next
+  reminder or the nightly task. If the store fills anyway, the `dashboard` skill describes how to open a new, clean
+  dashboard and write its address with `dashboard_check.py set-url`. The old dashboard is deleted by the user.
 - **New agent: quality control** (`quality-control`, Turkish `kalite-kontrol`) with two new skills. Before something
   user-facing is delivered or released, the agent audits the project as a whole through the eyes of the person who
   will use it and gives an evidence-based report ranked by severity; it fixes nothing and has no web tools.

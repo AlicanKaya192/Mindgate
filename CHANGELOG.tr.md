@@ -8,6 +8,17 @@
 
 v1.2.2'den sonraki, henüz bir sürümde olmayan değişiklikler.
 
+- **`pano` yeni bir görünüm kazandı; veri setleri daha az ve daha küçük.** Pano claude.ai'de bir yapıt (artifact)
+  olarak bulunur ve her güncelleme veriyi yeni bir dosya olarak yükler. Yapıtın yükleme deposu en çok 5.000 dosya ya
+  da 1 GB tutar. Depo dolunca yükleme durur ve pano güncellenmeyi bırakır. Panoyu düzenli kullanan herkes bir gün bu
+  sınıra ulaşır. Token maliyeti (`cost`) ve keşifler (`discoveries`, gündemdeki projeler ve öneriler) veri setleri ve
+  akış istatistikleri kaldırıldı, kayıt günlüğü son 30 günü gösterir. Akış sekmesi kalıyor. Yeni: projeler için "Proje
+  durumu" tablosu; push edilmemiş commit'ler ve nottaki son sürümün etiketinin olup olmadığı yerel git'ten okunur, ağa
+  çıkılmaz.
+- **Daha az yükleme; depo dolarsa da bir çıkış yolu.** Sohbet sonu hatırlatması aynı sohbete artık en çok 3 saatte bir
+  gelir. Her güncelleme depoya dosya ekler; atlanan bir güncellemeyi sonraki hatırlatma ya da gece görevi yakalar. Depo
+  yine de dolarsa `pano` becerisi yeni, temiz bir pano açmayı ve adresini `dashboard_check.py set-url` ile yazmayı
+  anlatır. Eski panoyu kullanıcı kendisi siler.
 - **Yeni ajan: kalite kontrol** (`kalite-kontrol`, İngilizce kurulumda `quality-control`) ve iki yeni beceri. Kullanıcıya
   dönük bir şey teslim ya da yayından önce ajan projeyi bütün olarak, onu kullanacak kişinin gözüyle denetler ve ciddiyet
   sırasına göre kanıta dayalı rapor verir; hiçbir şeyi düzeltmez, web araçları yoktur. `uzman-kalite` denetim
