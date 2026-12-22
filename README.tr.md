@@ -3,28 +3,10 @@
 </div>
 
 <p align="center">
-  <img src="docs/media/banner.png" alt="Mindgate: komut kapısı rm -rf ~/Documents/old-notes komutuna ask. cevabını veriyor" width="820">
+  <img src="docs/media/banner.png" alt="Mindgate: komut kapısı git status'u geçirir, rm -rf ve SSH anahtarı okumadan önce sorar, curl | sh ve pkill'i reddeder" width="820">
 </p>
 
 <h1 align="center">Mindgate</h1>
-
-> [!IMPORTANT]
-> **v1.4.0 yayımlandı.** Claude Opus 5.6 için talimatlar kısaldı ve ilgili kurallar birleşti; her sohbetin okuduğu
-> bir çalışma tercihleri dosyası geldi, site kapısı yerel önizlemeyi sormadan açıyor ve yeni tasarım başvuruları
-> eklendi; kuralların neden değiştiği değişiklik günlüğünde. v1.2.1 ya da daha eskisini kullanıyorsanız güncelleyin,
-> çünkü v1.2.2 kapılardaki şu açıkları kapattı:
->
-> - **Kapıların kendi dosyaları** (her asistanın hook ve izin ayarları, kapı betikleri, ajan tanımları, git kancaları, kara liste, kurallar ve talimatlar) tek bir kabuk komutu ya da dosya yazımıyla değiştirilebiliyordu. Artık sorulur.
-> - **Kabuktan ağa çıkış** (`curl`, `Invoke-WebRequest`, soket, `ssh`, `git clone`, `gh api`, Python ya da node içindeki ağ kodu) site kapısını dolanıyordu. Artık adresiyle sorulur. İndirileni yorumlayıcıya bağlamak, araya başka borular, süreç ikamesi ya da base64 girse de reddedilir.
-> - **Gizlenmiş komut adları** (`"r""m"`, `c''url`, `command curl`, `$(echo curl)`) komut kapısını kör ediyordu. Artık açılır ya da sorulur.
-> - **Yavaş girdiler** komut kapısını hook'un süre sınırının ötesinde meşgul ediyordu: en yavaş kapı kararı 123 sn'den 1 sn'nin altına indi; 20.000 karakteri geçen komut sorulur.
-> - **Daha fazla riskli komut** sorulur ya da reddedilir: commit kancasını atlama, dosya içeriğini boşaltma, silmenin ve süreç öldürmenin başka yolları, sır gösterme, kalıcılık ve yürütme politikası değişiklikleri, paket kurulumu, yama uygulama, vault dosyasını geçici klasöre taşıma.
-> - **Web araması ve terminal aracı** artık kapılardan geçer; bozuk bir yardımcı modül ya da kapıların yanındaki bir `json.py` onları artık kapatamaz.
-> - **Beceri ve ajan dosyalarındaki hook'lar** (`SKILL.md`'nin ya da ajan tanımının ön bilgisindeki `hooks:`) her araç çağrısında `settings.json`'a uğramadan komut çalıştırıyordu. Böyle bir alan yazmak artık sorulur; `health.py` taşıyan dosyaları adıyla gösterir.
->
-> - **Yeni: güncelleme denetimi** (varsayılan kapalı): `health.py` bir sonraki sürüm çıktığında size söyler. GitHub'da *Watch → Custom → Releases* de her sürümde bildirim gönderir.
->
-> Aynı sınama girdilerinde kapının sessiz kaldığı kabuk komutu 72'de 68'den 72'de 7'ye indi. **Nasıl güncellenir:** [CHANGELOG.tr.md](CHANGELOG.tr.md#nasıl-güncellenir). Bilinen sınırlar: [SECURITY.tr.md](SECURITY.tr.md#bilinen-sınırlar).
 
 <p align="center"><i>Yapay zekâ kodlama asistanları için bir ikinci beyin ve bilgisayarınızda ne yapabileceklerine karar veren kapılar.</i></p>
 

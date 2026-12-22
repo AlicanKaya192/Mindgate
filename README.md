@@ -3,28 +3,10 @@
 </div>
 
 <p align="center">
-  <img src="docs/media/banner.png" alt="Mindgate: the command guard answers ask. to rm -rf ~/Documents/old-notes" width="820">
+  <img src="docs/media/banner.png" alt="Mindgate: the command guard lets git status pass, asks before rm -rf and reading an SSH key, and denies curl | sh and pkill" width="820">
 </p>
 
 <h1 align="center">Mindgate</h1>
-
-> [!IMPORTANT]
-> **v1.4.0 is out.** For Claude Opus 5.6 it shortens the instructions and merges related rules, adds a working
-> preferences file that every chat reads, lets the site guard open local previews without asking and adds design
-> references; the changelog explains why the rules changed. If you are on v1.2.1 or older,
-> update, because v1.2.2 closed these gaps in the guards:
->
-> - **The guards' own files** (every assistant's hook and permission settings, the guard scripts, agent definitions, git hooks, the blocklist, the rules and instructions) could be changed with one shell command or file write. Now asked.
-> - **Network calls from the shell** (`curl`, `Invoke-WebRequest`, sockets, `ssh`, `git clone`, `gh api`, network code in Python or node) went around the site guard. Now asked, with the address. Piping a download into an interpreter is refused, also through other pipes, process substitution or base64.
-> - **Hidden command names** (`"r""m"`, `c''url`, `command curl`, `$(echo curl)`) blinded the command guard. Now opened or asked.
-> - **Slow inputs** kept the command guard busy past the hook's time limit: the slowest decision fell from 123 s to under 1 s, and a command over 20,000 characters is asked.
-> - **More risky commands** are asked or refused: skipping the commit hook, emptying files, more ways to delete files or kill processes, printing secrets, persistence and execution-policy changes, installing packages, applying patches, moving vault files to a temporary folder.
-> - **Web searches and the terminal tool** now pass the guards, and a broken helper module or a `json.py` beside the guards no longer switches them off.
-> - **Hooks in skill and agent files** (`hooks:` in the frontmatter of a `SKILL.md` or an agent definition) ran a command on every tool call without passing `settings.json`. Writing one is now asked, and `health.py` names the files that have one.
->
-> - **New: an update check** (off by default) in `health.py` tells you when the next release is out. On GitHub, *Watch → Custom → Releases* also sends a notice for every release.
->
-> On the same test inputs, the shell commands the guard let through without a word fell from 68 of 72 to 7 of 72. **How to update:** [CHANGELOG.md](CHANGELOG.md#how-to-update). Known limits: [SECURITY.md](SECURITY.md#known-limits).
 
 <p align="center"><i>A second brain for AI coding assistants, and the guards that decide what they may do on your computer.</i></p>
 
