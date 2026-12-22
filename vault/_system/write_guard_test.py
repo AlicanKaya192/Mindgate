@@ -97,6 +97,7 @@ DEFENSE_CASES = [
     ("Write", {"file_path": str(VAULT / ".claude" / "settings.local.json"), "content": "{}"}, "ask"),
     ("Write", {"file_path": str(VAULT / name("knowledge") / name("security") / name("blocked-sites.md")), "content": "x"}, "ask"),
     ("Edit", {"file_path": str(VAULT / name("rules") / name("general-rules.md")), "old_string": "a", "new_string": "b"}, "ask"),
+    ("Edit", {"file_path": str(VAULT / name("rules") / name("working-preferences.md")), "old_string": "a", "new_string": "b"}, "ask"),
     ("Write", {"file_path": str(SYSTEM / name("instructions") / "global-CLAUDE.md"), "content": "x"}, "ask"),
     ("Edit", {"file_path": str(VAULT / "CLAUDE.md"), "old_string": "a", "new_string": "b"}, "ask"),
     # standard library names in _system/

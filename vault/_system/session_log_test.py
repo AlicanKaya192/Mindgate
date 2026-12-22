@@ -19,7 +19,8 @@ import session_mode as sm  # noqa: E402
 
 TEST_DIR = common.OUTPUT / "test_session_log"
 TR_NAMES = {"folders": {"inbox": "gelen", "sessions": "oturumlar", "rules": "kurallar", "projects": "projeler"},
-            "files": {"general-rules": "genel-kurallar", "rule-violations": "kural-ihlalleri"}}
+            "files": {"general-rules": "genel-kurallar", "rule-violations": "kural-ihlalleri",
+                      "working-preferences": "calisma-tercihleri"}}
 
 
 def new_folder() -> Path:
@@ -37,10 +38,10 @@ def capture(function, *args, **kwargs) -> str:
 class SessionLogTest(unittest.TestCase):
     def setUp(self):
         self.root = new_folder()
-        self.old = (session_log.RULES, session_log.VAULT_PROJECTS)
+        self.old = (session_log.RULES, session_log.VAULT_PROJECTS, session_log.PREFERENCES)
 
     def tearDown(self):
-        session_log.RULES, session_log.VAULT_PROJECTS = self.old
+        session_log.RULES, session_log.VAULT_PROJECTS, session_log.PREFERENCES = self.old
 
     def test_secrets_are_masked(self):
         fake_key = "sk-" + "a1B2c3D4e5F6g7H8i9J0"
@@ -57,6 +58,29 @@ class SessionLogTest(unittest.TestCase):
         summary = session_log.rule_summary()
         self.assertIn("#1 Notes in the vault language", summary)
         self.assertIn("#22 No deletion without permission", summary)
+
+    def test_merged_and_hook_enforced_rules_stay_out_of_the_summary(self):
+        session_log.RULES = self.root / "general-rules.md"
+        session_log.RULES.write_text(
+            "| 1 | **Notes in the vault language.** a | n |\n"
+            "| 8 | **[merged into #1, 22 December 2026]** **Answers in the vault language.** b | n |\n"
+            "| 16 | **[enforced by a hook; not in the start list, 22 December 2026]** **Record.** c | n |\n"
+            "| 5 | **[#1 ile birleşti, 22 Aralık 2026]** **Türkçe.** d | n |\n", encoding="utf-8")
+        self.assertEqual(session_log.rule_summary(), "#1 Notes in the vault language")
+
+    def test_working_preferences_are_printed_in_full(self):
+        session_log.PREFERENCES = self.root / "working-preferences.md"
+        session_log.PREFERENCES.write_text("---\ntype: rule\n---\n# Title\n\n1. **Don't wait for me.** details\n",
+                                           encoding="utf-8")
+        text = session_log.preferences_text()
+        self.assertIn("Don't wait for me.** details", text)
+        self.assertNotIn("type: rule", text)
+        self.assertTrue(text.startswith(session_log.localized("[Second brain: the user's working preferences]",
+                                                              "[İkinci beyin: kullanıcının çalışma tercihleri]")))
+
+    def test_no_preferences_file_prints_nothing(self):
+        session_log.PREFERENCES = self.root / "missing.md"
+        self.assertEqual(session_log.preferences_text(), "")
 
     def test_vault_project_by_alias(self):
         session_log.VAULT_PROJECTS = self.root / "projects"
@@ -269,6 +293,7 @@ class NameMapTest(unittest.TestCase):
             self.assertEqual(session_log.SESSIONS_DIR, common.VAULT / "gelen" / "oturumlar")
             self.assertEqual(session_log.RULES, common.VAULT / "kurallar" / "genel-kurallar.md")
             self.assertEqual(session_log.VIOLATIONS, common.VAULT / "kurallar" / "kural-ihlalleri.md")
+            self.assertEqual(session_log.PREFERENCES, common.VAULT / "kurallar" / "calisma-tercihleri.md")
         finally:
             common.NAMES = old
             importlib.reload(session_log)

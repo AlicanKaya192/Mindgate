@@ -45,6 +45,7 @@ VAULT_PROJECTS = vault_path("projects")
 TRANSCRIPTS_DIR = Path.home() / ".claude" / "projects"          # Claude Code transcripts
 LAST_SCAN = OUTPUT / "last_scan.txt"                          # outside git
 RULES = vault_path("rules", "general-rules.md")              # its summary is printed into the context at start (#26)
+PREFERENCES = vault_path("rules", "working-preferences.md")  # printed in full at start, in every chat
 VIOLATIONS = vault_path("rules", "rule-violations.md")
 VIOLATION_DAYS = 14            # a rule broken 2+ times within this many days is warned about at start (#34)
 PROCESSED_DIR = OUTPUT / "processed-sessions"                 # processed records are moved here (not deleted)
@@ -182,12 +183,26 @@ def rule_summary() -> str:
     rules = []
     for line in RULES.read_text(encoding="utf-8").splitlines():
         m = re.match(r"\|\s*(\d+)\s*\|\s*(.+?)\s*\|", line)
-        if not m:
+        if not m or m.group(2).startswith("**["):  # merged into another rule, or enforced by a hook
             continue
         bold = re.match(r"\*\*(.+?)\*\*", m.group(2))  # the bold part is the title only if the rule starts with it
         short = re.sub(r"\*\*|`|\[\[|\]\]", "", bold.group(1) if bold else m.group(2).split(". ")[0]).strip().rstrip(":.")
         rules.append((int(m.group(1)), short if len(short) <= 120 else short[:119] + "…"))
     return " · ".join(f"#{no} {r}" for no, r in sorted(rules))
+
+
+def preferences_text() -> str:
+    """Lasting preferences the user gave in any chat; subagent and project chats see them too."""
+    if not PREFERENCES.is_file():
+        return ""
+    text = PREFERENCES.read_text(encoding="utf-8").replace("\r\n", "\n")
+    body = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S).strip()
+    if not body:
+        return ""
+    return localized("[Second brain: the user's working preferences] They apply in every chat; do not wait for the user "
+                     "to say them again:\n",
+                     "[İkinci beyin: kullanıcının çalışma tercihleri] Her sohbette geçerli; kullanıcının bunları yeniden "
+                     "söylemesini bekleme:\n") + body
 
 
 def repeated_violations(days: int = VIOLATION_DAYS, today: str = "") -> list[tuple[str, int, str]]:
@@ -337,6 +352,9 @@ def remind(data: dict) -> None:
               f"the vault for the rule, ADR, problem note and earlier decision (`search.py`) and follow them. "
               "Do only what was asked, ask before unrequested work (#23); do not claim anything without checking (#24); "
               f"no unnecessary steps (#25); no deletion without permission (#22). General rules: {summary}")
+    preferences = preferences_text()
+    if preferences:
+        print(preferences)
     attention = attention_line()
     if attention:
         print(attention)

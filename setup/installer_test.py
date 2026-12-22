@@ -517,6 +517,12 @@ class InstalledContentTest(unittest.TestCase):
         self.assertTrue((self.runs["en"].vault / "research" / "research-notes.md").is_file())
         self.assertTrue((self.runs["tr"].vault / "arastirmalar" / "arastirmalar.md").is_file())
 
+    def test_working_preferences_are_installed_and_linked_from_the_index(self):
+        for language, (folder, stem) in {"en": ("rules", "working-preferences"), "tr": ("kurallar", "calisma-tercihleri")}.items():
+            run = self.runs[language]
+            self.assertTrue((run.vault / folder / f"{stem}.md").is_file(), language)
+            self.assertIn(f"[[{stem}]]", (run.vault / "index.md").read_text(encoding="utf-8"), language)
+
     def test_wiki_links_in_notes_reach_installed_files(self):
         """The same check as health.py's broken links: a fresh install starts with none."""
         code = re.compile(r"```.*?```|`[^`\n]*`", re.S)

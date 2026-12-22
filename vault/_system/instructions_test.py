@@ -1,11 +1,13 @@
 """Instruction coverage test: while the instruction files are kept short, no rule and no pointer may get lost.
 
 Checks:
-- Every rule in `general-rules.md` (the optional rules too) is in the session-start summary (SessionStart hook).
+- Every active rule in `general-rules.md` (the optional rules too) is in the session-start summary (SessionStart hook).
+- A merged rule ("**[merged into #X …]**") points to an active rule.
 - The red-line rules and the working principles appear in the global core with their numbers.
 - The skills and `<vault>/…` paths shown in the core and in the short schema really exist.
 - The sections the short schema calls "details" exist in `schema-details.md`.
-- Size limits ("keep CLAUDE.md short"): core ≤ 10,000 characters and ≤ 130 lines, short schema ≤ 12,000 characters.
+- Size limits (Claude Code guidance: a short CLAUDE.md, little emphasis): core ≤ 6,500 characters and ≤ 60 lines,
+  short schema ≤ 8,000 characters.
 """
 import importlib.util
 import re
@@ -22,9 +24,11 @@ CORE = vault_path("_system", "instructions") / "global-CLAUDE.md"
 DETAILS = vault_path("_system", "instructions", "schema-details.md")
 SCHEMA = VAULT / "CLAUDE.md"
 RULES = vault_path("rules", "general-rules.md")
-RED_LINES = {3, 13, 14, 17, 18, 19, 20, 22, 27, 32, 33, 35}
-WORKING_PRINCIPLES = {12, 15, 23, 24, 25, 26, 30, 34, 36, 37, 38}
-CORE_LIMIT, CORE_LINES, SCHEMA_LIMIT = 10_000, 130, 12_000
+RED_LINES = {3, 13, 17, 22, 32, 46}
+WORKING_PRINCIPLES = {12, 15, 23, 24, 30, 34, 36, 37, 38}
+CORE_LIMIT, CORE_LINES, SCHEMA_LIMIT = 6_500, 60, 8_000
+# A merged row and a hook-enforced row stay in the file for reference; both languages
+MERGED = re.compile(r"^\|\s*(\d+)\s*\|\s*\*\*\[(?:merged into #(\d+)|#(\d+) ile birleşti|enforced by a hook|hook zorlar)", re.M)
 SKILL = re.compile(r"`/?([a-z][a-z0-9]*-[a-z0-9-]+|(?<=`/)[a-z]+)`")   # such as `/idea`, `task-writing`
 NOT_SKILLS = {"clear", "compact", "adr-001", "self-learning", "oz-ogrenme"}  # command, naming example, log label
 # Values read by code (pending types, frontmatter `status`), written in backticks in both languages: data, not skills
@@ -41,8 +45,9 @@ def read(path: Path) -> str:
 
 
 def rule_numbers() -> set[int]:
-    """Every rule row of the file: the main table and the optional rules section."""
-    return {int(m) for m in re.findall(r"^\|\s*(\d+)\s*\|", read(RULES), re.M)}
+    """Active rules of the file, the main table and the optional rules section; merged and hook-enforced rows left out."""
+    every = {int(m) for m in re.findall(r"^\|\s*(\d+)\s*\|", read(RULES), re.M)}
+    return every - {int(m.group(1)) for m in MERGED.finditer(read(RULES))}
 
 
 def numbers_in(text: str) -> set[int]:
@@ -55,6 +60,13 @@ class InstructionCoverageTest(unittest.TestCase):
         import session_log
         missing = rule_numbers() - numbers_in(session_log.rule_summary())
         self.assertFalse(missing, f"rules missing from the session-start summary: {sorted(missing)}")
+
+    def test_a_merged_rule_points_to_an_active_rule(self):
+        active = rule_numbers()
+        for m in MERGED.finditer(read(RULES)):
+            target = m.group(2) or m.group(3)
+            if target:
+                self.assertIn(int(target), active, f"#{m.group(1)} points to #{target}, which is not active")
 
     def test_optional_rules_are_counted(self):
         text = read(RULES)

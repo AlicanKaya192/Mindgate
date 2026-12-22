@@ -233,7 +233,8 @@ def page(kind: str, title: str, description: str, body: str, today: str) -> byte
 
 def starter_files(language: str, names: dict, today: str) -> list:
     """Empty starting pages, folder entry pages, index.md and log.md in the install language."""
-    files, links = [], {"rules": [local_name("general-rules", names)], "inbox": [], "folders": []}
+    files, links = [], {"rules": [local_name("general-rules", names), local_name("working-preferences", names)],
+                        "inbox": [], "folders": []}
     for key, (kind, title, description, body) in msg.STARTER_PAGES[language].items():
         place = msg.STARTER_FOLDERS[key]
         folders = place if isinstance(place, tuple) else (place,)

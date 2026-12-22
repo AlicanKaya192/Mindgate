@@ -93,8 +93,15 @@ def decision_flow(sg, t: Counter) -> None:
     t.expect("full-width dot", decide("https://bad-site.com\uff0e"), "deny")
     t.expect("leading control character", decide("\x01https://bad-site.com"), "deny")
     t.expect("a very long domain is asked, no freeze", decide("https://" + "a" * 100_000 + ".com"), "ask")
-    for raw in ["https://numpy.org", "http://127.0.0.1:8000/", "file:///C:/x.html", "about:blank"]:
+    for raw in ["https://numpy.org", "file:///C:/x.html", "about:blank"]:
         t.expect(f"not visited without approval {raw!r}", decide(raw), "ask")
+    # Working preferences: the project's own local preview opens without a question
+    for raw in ["http://127.0.0.1:8000/", "http://localhost:5173/", "http://dashboard.localhost/", "http://[::1]:8000/"]:
+        t.expect(f"local preview without approval {raw!r}", decide(raw), "allow")
+    for raw in ["http://localhost.evil.com/", "http://127.0.0.1.evil.com/", "http://127.0.0.1@evil.com/",
+                "http://127.0.0.1:8000/setup.exe", "http://secretdata123.test/", "http://0.0.0.0:8000/",
+                "http://evil.com%2f.localhost/", "javascript:1;x='@localhost/';alert(1)", "data:1@localhost/,x"]:
+        t.expect(f"an address that looks local is not allowed {raw!r}", decide(raw) != "allow", True)
     t.expect("nothing is allowed by default", sg.ALLOWED, {})
     old_allowed, sg.ALLOWED = sg.ALLOWED, {ALLOWED_DOMAIN: "test: the user allowed it"}
     try:
@@ -268,7 +275,13 @@ def hook_end_to_end(t: Counter) -> None:
         return run([], {"tool_name": tool, "tool_input": data}).get("permissionDecision", "")
     t.expect("hook: a clean address is asked too (#32)", before("WebFetch", {"url": "https://numpy.org", "prompt": "x"}), "ask")
     t.expect("hook: a local file is asked", before("mcp__Claude_Browser__navigate", {"url": "file:///C:/x/test.html"}), "ask")
+    # A preview started by name runs the launch.json command without passing the command guard: it is asked
     t.expect("hook: a preview started by name is asked", before("mcp__Claude_Browser__preview_start", {"name": "dashboard"}), "ask")
+    type_then_open = run([], {"tool_name": "mcp__Claude_Browser__browser_batch", "tool_input": {"actions": [
+        {"name": "computer", "input": {"action": "type", "text": "x"}},
+        {"name": "navigate", "input": {"url": "http://127.0.0.1:8765/"}}]}}).get("permissionDecision", "")
+    t.expect("hook: a batch with an action without an address is not allowed", type_then_open != "allow", True)
+    t.expect("hook: a local address without approval", before("mcp__Claude_Browser__navigate", {"url": "http://127.0.0.1:8765/"}), "allow")
     t.expect("hook: JS navigation is asked", before("mcp__Claude_Browser__javascript_tool", {"action": "javascript_exec", "text": "location='https://a.com'"}), "ask")
     t.expect("hook: silent without an address", before("mcp__Claude_Browser__navigate", {"url": "back"}), "")
     t.expect("hook: a web search is asked", before("WebSearch", {"query": "python release notes"}), "ask")

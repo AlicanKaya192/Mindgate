@@ -10,9 +10,11 @@ The global ~/.claude/settings.json defines two hooks:
     3. Executable file address (.exe, .msi …) → deny.
     4. Address tricks (punycode/Unicode letters, IP, typosquat, user@, .zip/.mov) → ask, with the reason.
     5. A domain the user explicitly allowed (ALLOWED, exact match, https only) → allow.
-    6. Everything else → ask (#32: no site is visited without the user's approval). Local files, localhost,
-       previews started by name, every JavaScript run and every web search (WebSearch; the shortened query is in the
-       reason) included.
+    6. Local preview (http(s) with localhost, 127.x, *.localhost, ::1) → allow (working preferences, item 2).
+       *.test, 0.0.0.0 and a preview started by name (the launch.json command runs) are asked; in a batch call with an
+       action that has no address (typing, clicking) no allow is given.
+    7. Everything else → ask (#32: no site is visited without the user's approval). Local files (file://), every
+       JavaScript run and every web search (WebSearch; the shortened query is in the reason) included.
     If an address cannot be parsed, only that address counts as "ask"; a blocklist hit in the same batch is not lost.
 
   PostToolUse (argument: after) — AFTER the user approved and the page was read, the incoming text is scanned:
@@ -58,6 +60,9 @@ except Exception as _error:  # whatever the error, the guard keeps working on th
 BLOCKLIST = vault_path("knowledge", "security", "blocked-sites.md")
 
 LOCAL = re.compile(r"(?i)^(?:localhost|.+\.localhost|.+\.test|127(?:\.\d+){3}|::1|0\.0\.0\.0)$")
+# Local preview opened without a question. `.test` can reach real DNS and 0.0.0.0 is ambiguous: those are asked.
+# Only http(s) and a plain domain (`%2f` or `javascript:…@localhost` do not pass).
+LOCAL_ALLOWED = re.compile(r"^(?:localhost|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.localhost|127(?:\.\d{1,3}){3}|::1)$")
 KNOWN = ["github", "gitlab", "python", "pypi", "npmjs", "microsoft", "google", "anthropic", "openai",
          "arxiv", "wikipedia", "stackoverflow", "huggingface", "pytorch", "tensorflow", "numpy", "pandas",
          "docker", "youtube", "apple", "amazon", "paypal", "kaggle", "readthedocs", "mozilla", "cloudflare",
@@ -76,6 +81,7 @@ LONGEST_DOMAIN = 253  # DNS limit; a longer one is invalid anyway, and the dista
 
 HARMFUL_EXTENSION = re.compile(r"(?i)\.(?:exe|msi|bat|cmd|ps1|vbs|scr|jar|dll|hta|lnk|iso|img|appx|msix)$")
 SCHEME = re.compile(r"(?i)^([a-z][a-z0-9+.-]*):")
+CODE_SCHEMES = {"javascript", "data", "blob", "vbscript"}
 VIEW_SOURCE = re.compile(r"(?i)^view-source:")
 HTTP_SLASHES = re.compile(r"(?i)^(https?):/*")  # the browser fixes "https:/site" and "https:///site"
 HTTP_PREFIX = re.compile(r"(?i)^https?://")
@@ -150,7 +156,8 @@ def parse_address(raw: str) -> Address:
     scheme = SCHEME.match(text)
     if scheme and scheme.group(1).lower() == "file":
         return Address(raw, "local_file", url=text)
-    if scheme and scheme.group(1).lower() not in ("http", "https") and not text[len(scheme.group(0)):][:1].isdigit():
+    if scheme and (scheme.group(1).lower() in CODE_SCHEMES  # "javascript:1;…@localhost" must not read as a port
+                   or scheme.group(1).lower() not in ("http", "https") and not text[len(scheme.group(0)):][:1].isdigit()):
         return Address(raw, "custom_scheme", url=text)
     text = HTTP_SLASHES.sub(r"\1://", text)
     if not HTTP_PREFIX.match(text):
@@ -302,6 +309,9 @@ def web_check(address: Address, domains: dict[str, str]) -> tuple[str, str]:
                                  "needed, the user downloads it (#19, #27).",
                                  f"{address.host}: çalıştırılabilir dosya adresi. Claude dosya indirmez ya da çalıştırmaz; "
                                  "gerekiyorsa kullanıcı kendisi indirir (#19, #27).")
+    if LOCAL_ALLOWED.match(address.host) and HTTP_PREFIX.match(address.url):  # after the blocklist and .exe checks
+        return "allow", localized(f"local development preview: {address.host} (not asked; say in one line what was opened).",
+                                  f"yerel geliştirme önizlemesi: {address.host} (sorulmaz; ne açıldığını tek satırla söyle).")
     if LOCAL.match(address.host):
         return "ask", localized(f"local development address: {address.host}", f"yerel geliştirme adresi: {address.host}")
     problems = address_suspicions(address)
@@ -317,9 +327,9 @@ def web_check(address: Address, domains: dict[str, str]) -> tuple[str, str]:
 
 def check(address: Address, domains: dict[str, str]) -> tuple[str, str]:
     """(deny|ask|allow, reason). The network is not touched."""
-    if address.kind == "preview":
-        return "ask", localized(f"local preview server started by name: '{address.raw}'",
-                                f"isimle başlatılan yerel önizleme sunucusu: '{address.raw}'")
+    if address.kind == "preview":  # the launch.json command runs without passing the command guard
+        return "ask", localized(f"local preview server started by name: '{address.raw}' (the launch.json command will run)",
+                                f"isimle başlatılan yerel önizleme sunucusu: '{address.raw}' (launch.json komutu çalışacak)")
     if address.kind == "local_file":
         return "ask", localized(f"a local file on this computer: {clean_evidence(address.url)}",
                                 f"bilgisayardaki yerel dosya: {clean_evidence(address.url)}")
@@ -360,14 +370,18 @@ def before_decision(data: dict) -> dict | None:
 
 def actions_decision(actions: list[tuple[str, object]]) -> dict | None:
     domains = blocklist()
-    results = [decision for tool, action_input in actions for decision in action_decisions(tool, action_input, domains)]
+    per_action = [action_decisions(tool, action_input, domains) for tool, action_input in actions]
+    results = [decision for decisions in per_action for decision in decisions]
     if not results:
         return None
+    action_without_address = any(not decisions for decisions in per_action)
     tag = localized(TAG_EN, TAG_TR)
     blocks = [r for d, r in results if d == "deny"]
     if blocks:
         return {"permissionDecision": "deny", "permissionDecisionReason": f"{tag} {' | '.join(blocks)}"}
     if all(d == "allow" for d, _ in results):
+        if action_without_address:  # typing, clicking or uploading is not allowed here; the normal permission flow decides
+            return None
         return {"permissionDecision": "allow", "permissionDecisionReason": f"{tag} {' | '.join(r for _, r in results)}"}
     return {"permissionDecision": "ask", "permissionDecisionReason":
             f"{tag} {' | '.join(r for _, r in results)} " + localized(
