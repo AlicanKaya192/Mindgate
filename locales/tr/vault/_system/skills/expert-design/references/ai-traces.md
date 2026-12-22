@@ -85,6 +85,9 @@ Kurallar: `gorsel-zanaat.md` "Grafik ve sayı kartı".
 ## Hareket
 Ölçen kurallar: `denetim.md` T15, T16, T27, T38, T39.
 - [ ] **D** Canlı olmayan öğede nabız ya da soluk alan parıltı; kaydırmada süzülen öğeler. → Durağan.
+- [ ] **D** JavaScript yüklenmezse görünmez kalan içerik (açılım animasyonu öğeyi baştan gizliyor). → Gizleme betik çalışınca eklenen sınıfla. (MengTo/Skills)
+- [ ] **D** Sahte yanıp sönen imleç, yazılıyormuş gibi yapan başlık. → Düz metin.
+- [ ] **D** Kapsayıcısı tarafından kırpılan açılır pencere ya da menü. → Üst katmana taşı, kenarda yer değiştir.
 - [ ] **D** Kartta üzerine gelince büyüme; sıçrayan, taşan yaylar. → Üzerine gelince renk ya da yüzey basamağı; basışta küçük bir küçülme; tek ease-out eğrisi.
 
 ## Süreç

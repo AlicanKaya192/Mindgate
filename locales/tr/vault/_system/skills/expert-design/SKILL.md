@@ -56,7 +56,7 @@ Token'ları koddan önce kur: renk rolleri, boşluk ölçeği, yazı ölçeği, 
 - Bütün durumlar: boş, yükleniyor, hata, başarılı, taşma.
 - Simgeler tek bir sete ait; emoji ve unicode karakter simge yerine kullanılmaz.
 - Hareket: `references/hareket-etkilesim.md`. Önce sık kullanılan şeyde hareket gerekmiyor mu diye sor.
-- Canlı 3B ürün sahnesi (three.js, kaydırmayla kamera, patlatılmış görünüm): `references/3b-urun-sitesi.md`.
+- Canlı 3B ürün sahnesi (three.js, kaydırmayla kamera, patlatılmış görünüm): `references/3b-urun-sitesi.md`. Kaydırmayla sürülen 2B sahne, sabitlenen bölüm, metin açılımı, yatay kaydırma: `references/kaydirma-sahnesi.md`. Canvas, WebGL, parçacık ve shader efektinin döngüsü, bütçesi ve temizliği: `references/canli-grafik.md`. Elle yazılan SVG illüstrasyon: `references/illustrasyon.md`.
 - Alışılmış kalıbı (gezinme, form, tablo) bozma; kimlik görsel dilde yaşar, nerede ne bulunacağında değil (Jakob yasası).
 
 ### 8. Ölç ve eleştir
@@ -77,10 +77,10 @@ Tek geçişte iş bitmez. Her tur: çiz, ölç, gözle eleştir, düzelt. Yeni b
 
 Her öğeyi gerekçelendirebilmelisin. Biri rastgele bir yeri gösterse "neden böyle" sorusuna cevabın olmalı. Bitirmeden bir süsü çıkar; üzerine gelme, basma ve odak tepkisi süs sayılmaz.
 
-**Taze eleştirmen:** Ne yapmak istediğini bildiğin için ekranda niyetini görürsün. Alt ajan açabiliyorsan her turda yenisine yalnızca ekran görüntülerini ve ölçüm çıktısını ver; tasarım kaydını, kodu ve kendi görüşünü verme. Önce fikri tek cümleyle anlatmasını iste: senin fikrinle uyuşmuyorsa fikir ekrana çıkmamıştır ve düzeltilecek olan sayfadır. Her puan bir ekran görüntüsüne dayanır; kanıtsız puan yok. Puanı tartışma; yalnızca yanlış okunan bir görüntüyü göstererek itiraz et. Alt ajan açamıyorsan eleştiriyi tasarım kaydını yeniden okumadan, yalnızca görüntülerden yap.
+**Taze eleştirmen:** Ne yapmak istediğini bildiğin için ekranda niyetini görürsün. Alt ajan açabiliyorsan her turda yenisine yalnızca ekran görüntülerini ve ölçüm çıktısını ver; tasarım kaydını, kodu ve kendi görüşünü verme. Önce fikri tek cümleyle anlatmasını iste: senin fikrinle uyuşmuyorsa fikir ekrana çıkmamıştır ve düzeltilecek olan sayfadır. Her puan bir ekran görüntüsüne dayanır; kanıtsız puan yok. Puanı tartışma; yalnızca yanlış okunan bir görüntüyü göstererek itiraz et. Alt ajan açamıyorsan eleştiriyi tasarım kaydını yeniden okumadan, yalnızca görüntülerden yap. **Hedef puan:** önce taban puanı al, her ölçüt için hedef eşiği ve durma koşulunu baştan yaz, en düşük ölçütten düzelt, puanı yuvarlama.
 
 ### 9. Yapay zekâ izi denetimi
-`references/yapay-zeka-izi.md` listesini ekrana karşı tek tek geç. Kalan her madde için gerekçe yaz ya da düzelt. Ölçümde bilerek bırakılan bulgu tasarım kaydına **gerekçeli muafiyet** olarak yazılır; gerekçesiz muafiyet geçersizdir. Aynı kural birçok sayfada muafsa ev stilidir, projenin tasarım kararlarına geçer.
+`references/yapay-zeka-izi.md` listesini ekrana karşı tek tek geç. Kalan her madde için gerekçe yaz ya da düzelt. Ölçümde bilerek bırakılan bulgu tasarım kaydına **gerekçeli muafiyet** olarak yazılır; gerekçesiz muafiyet geçersizdir. Aynı kural birçok sayfada muafsa ev stilidir, projenin tasarım kararlarına geçer. Başkasının arayüzünü denetlerken bulguları kök nedene göre birleştir: en çok 5–8 bulgu, her biri P0–P3 önceliğiyle; sonda bakılan kapsamı ve bilinmeyenleri yaz (ör. JavaScript kapalı denenmedi).
 
 ## Çekirdek ölçüler
 Tam liste ve kaynaklar `references/` altında. Proje kararı bunların önüne geçer.
@@ -141,7 +141,7 @@ Platformun alışkanlığına uy: Apple HIG, Microsoft Fluent, Material 3. Her t
 - Ölçen denetim ve koruma sayacı fikri: Hallmark becerisinin bir projedeki çıktı kayıtları (kendisi okunmadı, kod alınmadı; betikler bizim yazımız).
 - juliobsz/skills `/awwwards` (MIT; 18 Kasım 2026'da github.com'dan okundu, kurulmadı, kod alınmadı). Uyarlananlar: üç ayrı alandan fikir ve dayanağı, "sıradan model buraya mı varırdı" sorusu, hareketsiz ve boşta eleştiri maddesi, taze eleştirmen.
 - @uijonah / Parallel Studios, "Build 3D websites that run live" PDF rehberi (lisans belirtilmemiş; 7 Aralık 2026'da okundu, yalnızca yöntem alındı): `references/3b-urun-sitesi.md`.
-- 10 Aralık 2026, ham metinden okundu, kurulmadı, kod alınmadı: pbakaus/impeccable (Apache-2.0) yüzey modları; Leonxlnx/taste-skill (MIT) `data-assumed`; nextlevelbuilder/ui-ux-pro-max-skill (MIT) DTCG token ve RTL düzeyleri; emilkowalski/skills (MIT) hareket ekleri (`references/hareket-etkilesim.md`).
+- 22 Aralık 2026, `gh api` ile okundu, kurulmadı, kod alınmadı: MengTo/Skills (MIT, Meng To) kaydırma sahnesi, canlı grafik ve illüstrasyon becerileri → üç başvuru dosyası; denetim önceliği ve kapsam satırı; yapay zekâ izi ekleri; hedef puan. 10 Aralık 2026, ham metinden okundu, kurulmadı, kod alınmadı: pbakaus/impeccable (Apache-2.0) yüzey modları; Leonxlnx/taste-skill (MIT) `data-assumed`; nextlevelbuilder/ui-ux-pro-max-skill (MIT) DTCG token ve RTL düzeyleri; emilkowalski/skills (MIT) hareket ekleri (`references/hareket-etkilesim.md`).
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
 ## Dersler

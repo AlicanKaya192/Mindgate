@@ -85,6 +85,9 @@ Rules: "Chart and stat card" in `visual-craft.md`.
 ## Motion
 Measured rules: `audit.md` T15, T16, T27, T38, T39.
 - [ ] **D** A pulse or a breathing glow on an element that is not live; elements that float in on scroll. → Still.
+- [ ] **D** Content that stays invisible if JavaScript does not load (a reveal animation hides the element from the start). → Hide it with a class added when the script runs. (MengTo/Skills)
+- [ ] **D** A fake blinking cursor, a heading that pretends to be typed. → Plain text.
+- [ ] **D** A popup or menu clipped by its container. → Move it to the top layer, flip it at the edge.
 - [ ] **D** Cards that grow on hover; bouncy, overshooting springs. → On hover, a color or surface step; a small shrink on press; one ease-out curve.
 
 ## Process

@@ -32,6 +32,7 @@ Push, etiket ve yayın **kullanıcının açık sözüyle**. Tek mesajda sor (#4
 - Release çalışmasının bütün adımları başarılı mı (`gh run view`).
 - GitHub sürümü taslak mı değil mi, beklenen ekler (wheel, sdist, kurulum dosyası) var mı (`gh release view`).
 - Paket deposu yeni sürümü gösteriyor mu. Paket deposunun genel uç noktası bir süre eski sürümü gösterebilir; sürüme özel uç noktayı da dene. Siteye girmeden önce #32 izni.
+- Web yayınında sayfanın 200 dönmesi yetmez: önce taslak (preview) adreste, sonra canlı adreste sayfanın yüklediği betik, stil ve görsellerin de 200 döndüğüne ve boyutlarının beklenenle aynı olduğuna bak; 404 veren varlık yayını bitmemiş sayar. (MengTo/Skills; oradaki "push ve yayın kalıcı izindir" kalıbı alınmadı, #46.)
 - Proje yayından sonra bir dosya üretiyorsa (ör. fark kaydı) indir, sha256'yı karşılaştır, commit'le.
 
 ## 6. Kayıt
@@ -51,7 +52,7 @@ Vault'ta proje ilerlemesine sürüm girdisi, proje ana sayfası ve sürüm tablo
 - [ ] Yayın sonrası adımlar kanıtla doğrulandı; vault kaydı yazıldı.
 
 ## Fikir kaynakları
-- Kendi yayınlarımızdan çıkarıldı (iki projenin ilerleme notları, ADR'leri ve sorun notları; 10 Aralık 2026). Dış kaynak yok.
+- Kendi yayınlarımızdan çıkarıldı (iki projenin ilerleme notları, ADR'leri ve sorun notları; 10 Aralık 2026). Tek dış kaynak: 5. adımdaki web varlık denetimi (MengTo/Skills, MIT, Meng To).
 
 ## Dersler
 <!-- Merkezî ajan doğrulanmış dersleri ekler: tarih — proje — ders. -->

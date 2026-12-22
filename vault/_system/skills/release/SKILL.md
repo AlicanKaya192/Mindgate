@@ -32,6 +32,7 @@ Push, tag and release **only on the user's explicit word**. Ask in one message (
 - Did every step of the release run succeed (`gh run view`)?
 - Is the GitHub release a draft or not, are the expected assets (wheel, sdist, installer) there (`gh release view`)?
 - Does the package index show the new version? Its general endpoint may show the old version for a while; also try the version-specific endpoint. Ask before visiting the site (#32).
+- For a web deployment a 200 on the page is not enough: first on the draft (preview) address, then on the live address, check that the scripts, styles and images the page loads also return 200 and have the expected size; an asset that returns 404 means the release is not finished. (MengTo/Skills; its pattern of treating push and release as standing permission was not taken, #46.)
 - If the project produces a file after the release (e.g. a file manifest), download it, compare the sha256, commit it.
 
 ## 6. Records
@@ -51,7 +52,7 @@ In the vault: a version entry in the project progress, the project main page and
 - [ ] The after-release steps were checked with evidence; the vault record is written.
 
 ## Idea sources
-- Drawn from our own releases (the progress notes, ADRs and problem notes of two projects; 10 December 2026). No outside source.
+- Drawn from our own releases (the progress notes, ADRs and problem notes of two projects; 10 December 2026). One outside source: the web asset check in step 5 (MengTo/Skills, MIT, Meng To).
 
 ## Lessons
 <!-- The central agent adds verified lessons: date — project — lesson. -->

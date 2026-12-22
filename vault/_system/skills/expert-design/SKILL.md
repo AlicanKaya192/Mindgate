@@ -56,7 +56,7 @@ Sample data resembles the project's real data: realistic names, numbers, long te
 - All states: empty, loading, error, success, overflow.
 - Icons belong to a single set; emoji and Unicode characters are not used in place of icons.
 - Motion: `references/motion-interaction.md`. First ask whether the frequently used thing needs motion at all.
-- A live 3D product scene (three.js, scroll-driven camera, exploded view): `references/3d-product-site.md`.
+- A live 3D product scene (three.js, scroll-driven camera, exploded view): `references/3d-product-site.md`. A scroll-driven 2D scene, pinned section, text reveal, horizontal scroll: `references/scroll-scene.md`. The loop, budget and cleanup of a canvas, WebGL, particle or shader effect: `references/live-graphics.md`. Hand-written SVG illustration: `references/illustration.md`.
 - Do not break familiar patterns (navigation, form, table); identity lives in the visual language, not in where things are found (Jakob's law).
 
 ### 8. Measure and critique
@@ -77,10 +77,10 @@ The job is not done in one pass. Each round: draw, measure, critique by eye, fix
 
 You must be able to justify every element. If someone points at a random spot you should have an answer to "why is it like this". Remove one ornament before finishing; hover, press and focus feedback are not ornaments.
 
-**Fresh critic:** Because you know what you meant, you see your intent on screen. If you can start a subagent, give a new one on every round only the screenshots and the measurement output; not the design record, the code or your own opinion. First ask it to state the idea in one sentence: if that does not match yours, the idea has not reached the screen, and the page is what needs fixing. Every score rests on a screenshot; no evidence, no score. Do not argue a score; dispute only by pointing to a screenshot it misread. If you cannot start a subagent, critique from the screenshots alone, before rereading the design record.
+**Fresh critic:** Because you know what you meant, you see your intent on screen. If you can start a subagent, give a new one on every round only the screenshots and the measurement output; not the design record, the code or your own opinion. First ask it to state the idea in one sentence: if that does not match yours, the idea has not reached the screen, and the page is what needs fixing. Every score rests on a screenshot; no evidence, no score. Do not argue a score; dispute only by pointing to a screenshot it misread. If you cannot start a subagent, critique from the screenshots alone, before rereading the design record. **Target score:** take a baseline score first, write the target threshold for each criterion and the stopping condition up front, fix the lowest criterion first, do not round scores.
 
 ### 9. AI-trace audit
-Go through the list in `references/ai-traces.md` against the screen, item by item. For each remaining item write a reason or fix it. A finding knowingly left in the measurement is written to the design record as a **justified exemption**; an exemption without a reason is invalid. If the same rule is exempt on many pages, it is a house style and moves to the project's design decisions.
+Go through the list in `references/ai-traces.md` against the screen, item by item. For each remaining item write a reason or fix it. A finding knowingly left in the measurement is written to the design record as a **justified exemption**; an exemption without a reason is invalid. If the same rule is exempt on many pages, it is a house style and moves to the project's design decisions. When you audit someone else's interface, merge findings by root cause: at most 5–8 findings, each with a P0–P3 priority; end with the scope you looked at and what is unknown (e.g. not tried with JavaScript off).
 
 ## Core measures
 The full list and sources are under `references/`. A project decision overrides these.
@@ -141,7 +141,7 @@ Follow the platform's habits: Apple HIG, Microsoft Fluent, Material 3. Next to e
 - The idea of a measuring audit and a preservation counter: the output records of the Hallmark skill in a project (the skill itself was not read, no code taken; the scripts are our own).
 - juliobsz/skills `/awwwards` (MIT; read on github.com on 18 November 2026, not installed, no code taken). Adapted: three ideas from separate territories with an anchor, the "would a generic model land here" question, the still-and-idle critique item, the fresh critic.
 - @uijonah / Parallel Studios, the PDF guide "Build 3D websites that run live" (no licence stated; read on 7 December 2026, only the method taken): `references/3d-product-site.md`.
-- Read from the raw text on 10 December 2026, not installed, no code taken: pbakaus/impeccable (Apache-2.0) surface modes; Leonxlnx/taste-skill (MIT) `data-assumed`; nextlevelbuilder/ui-ux-pro-max-skill (MIT) DTCG tokens and RTL levels; emilkowalski/skills (MIT) motion additions (`references/motion-interaction.md`).
+- Read with `gh api` on 22 December 2026, not installed, no code taken: MengTo/Skills (MIT, Meng To) scroll scene, live graphics and illustration skills → three reference files; audit priority and scope line; AI-trace additions; target score. Read from the raw text on 10 December 2026, not installed, no code taken: pbakaus/impeccable (Apache-2.0) surface modes; Leonxlnx/taste-skill (MIT) `data-assumed`; nextlevelbuilder/ui-ux-pro-max-skill (MIT) DTCG tokens and RTL levels; emilkowalski/skills (MIT) motion additions (`references/motion-interaction.md`).
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
 ## Lessons

@@ -73,6 +73,7 @@ Each skill and agent keeps its own list in an "Idea sources" section (`Fikir kay
 | Leonxlnx/taste-skill (read from the raw text on 10 December 2026): `data-assumed` | MIT | `expert-design` |
 | nextlevelbuilder/ui-ux-pro-max-skill (read from the raw text on 10 December 2026): DTCG tokens and right-to-left levels | MIT | `expert-design` (`references/platform.md`) |
 | emilkowalski/skills (read from the raw text on 10 December 2026): interruption, drag and gestures, choreography, motion performance and mobile web, in our own words | MIT | `expert-design` (`references/motion-interaction.md`) |
+| MengTo/Skills (Meng To; read with `gh api` on 22 December 2026; not installed, no code taken): scroll scene, live graphics and SVG illustration methods, audit priority and scope, AI-trace additions, target score, web asset check, in our own words | MIT | `expert-design` (`references/scroll-scene.md`, `references/live-graphics.md`, `references/illustration.md`, `references/ai-traces.md`, `references/visual-craft.md`), `release` |
 
 Several skill files note that a source was read from a downloaded copy and that its match with the official repository was not verified.
 

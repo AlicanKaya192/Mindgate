@@ -19,6 +19,11 @@
   `::1` adresine izin verilir. `*.test`, `0.0.0.0` ve isimle başlatılan önizleme (`launch.json` komutu çalışır) yine
   sorulur; toplu çağrıda adressiz bir eylem varsa izin verilmez; `javascript:`, `data:`, `blob:` ve `vbscript:` her
   zaman web dışı adres sayılır.
+- **Tasarım becerisine ekler.** `uzman-tasarim` üç başvuru dosyası kazandı: kaydırmayla sürülen sahne, canvas ve WebGL
+  yaşam döngüsü, elle yazılan SVG illüstrasyon; ayrıca eleştiri döngüsünde hedef puan, başkasının arayüzünü
+  denetlerken kök neden ve öncelik kuralı, üç yapay zekâ izi maddesi ve köşe dili notu. `yayin` artık web yayınında
+  sayfanın varlıklarının da yüklendiğine bakıyor. Fikirler MengTo/Skills'ten (MIT), kendi cümlelerimizle; kod
+  alınmadı.
 
 ## v1.3.0 — Kalite kontrol, sunum ve diyagram, yenilenen pano
 

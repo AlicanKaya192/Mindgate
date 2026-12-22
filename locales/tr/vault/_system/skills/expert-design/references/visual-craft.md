@@ -58,6 +58,7 @@ Kural değil, güvenli başlangıçtır: gerekçen varsa çiğne (Hobday). **(K)
 - Tek gölge yerine katmanlı gölge: `0 1px 1px`, `0 2px 2px`, `0 4px 4px`, `0 8px 8px`, `0 16px 16px`, alfa 0,075. Vercel en az iki katman der. Çok öğede ve animasyonda performansa dikkat. (Comeau)
 - Gölge rengi zeminin tonunu alır, gri olmaz. (Comeau, Vercel)
 - Basit üstüne karmaşık ya da karmaşık üstüne basit; karmaşık üstüne karmaşık yok. (Hobday)
+- Teknik ya da editoryal yüzeyde köşe dili: pahlı köşe `clip-path` ile tek ölçekten (ör. 8, 14, 24 px); kılavuz çizgilerin kesiştiği yerde 4–8 px kare işaret; kartın köşelerinde L biçimi köşe parantezi. Tek dil seçilir, sayfada karıştırılmaz. (MengTo/Skills)
 
 **Çelişki:** Hobday bulanıklık = 2 × uzaklık der (`0 4px 8px`). Comeau'nun katmanlı örneğinde bulanıklık = uzaklık; onun oranı dikey = 2 × yataydır. Tek gölgede Hobday'i, katmanlıda Comeau'yu kullan; projede birini seç.
 

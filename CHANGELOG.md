@@ -20,6 +20,10 @@
   `::1` is allowed. `*.test`, `0.0.0.0` and a preview started by name (its `launch.json` command runs) are still
   asked; a batch call with an action that has no address gets no allow; `javascript:`, `data:`, `blob:` and
   `vbscript:` are always treated as non-web addresses.
+- **Design skill additions.** `expert-design` gains three reference files: scroll-driven scenes, the canvas and WebGL
+  lifecycle, and hand-written SVG illustration; plus a target score in the critique loop, root-cause and priority
+  rules for auditing someone else's interface, three AI-trace items and a corner language note. `release` now checks
+  that the assets of a web deployment also load. Ideas from MengTo/Skills (MIT), in our own words; no code taken.
 
 ## v1.3.0 — Quality control, slides and diagrams, a redesigned dashboard
 

@@ -58,6 +58,7 @@ A safe starting point, not a rule: break it if you have a reason (Hobday). **(S)
 - Layered shadow instead of a single one: `0 1px 1px`, `0 2px 2px`, `0 4px 4px`, `0 8px 8px`, `0 16px 16px`, alpha 0.075. Vercel says at least two layers. Watch performance with many elements and in animation. (Comeau)
 - Shadow color takes the hue of the background, not grey. (Comeau, Vercel)
 - Simple on complex or complex on simple; no complex on complex. (Hobday)
+- Corner language on a technical or editorial surface: chamfered corners with `clip-path` from a single scale (e.g. 8, 14, 24 px); a 4–8 px square marker where guide lines cross; L-shaped corner brackets on a card. Pick one language and do not mix it on a page. (MengTo/Skills)
 
 **Conflict:** Hobday says blur = 2 × distance (`0 4px 8px`). In Comeau's layered example blur = distance; his ratio is vertical = 2 × horizontal. Use Hobday for a single shadow and Comeau for layered; pick one in the project.
 
