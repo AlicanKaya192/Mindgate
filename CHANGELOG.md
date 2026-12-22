@@ -4,7 +4,16 @@
 
 # Changelog
 
-## Unreleased
+## v1.4.0 — Shorter instructions, working preferences, local preview without asking
+
+Mindgate v1.4.0 shortens the global instructions and the vault schema and merges related rules by topic. A new
+working preferences file holds the lasting requests the user gives in any chat, and the start hook prints it into
+every chat, including subagents and project chats. The site guard lets local preview addresses through without
+asking, and `expert-design` gets new references for scroll-driven scenes, live graphics and SVG illustration. The
+changes follow the release of Claude Opus 5.6 and Sonnet 5.6 and draw on Anthropic's prompting guide for Opus 5.6 and
+the Claude Code documentation; the last two items explain why. An independent counter-review found 6 issues and a red
+team found 3, and all of them are closed. Updating is recommended; this release changes the rule and preference
+template files, so if you have local changes to them in your installed vault, back them up first.
 
 - **Shorter instructions and fewer rule titles.** The global instructions went from 87 to 56 lines and the vault
   schema from 115 to 78 lines, in both languages, in plain words without capitals for emphasis; the details stay in
@@ -24,6 +33,21 @@
   lifecycle, and hand-written SVG illustration; plus a target score in the critique loop, root-cause and priority
   rules for auditing someone else's interface, three AI-trace items and a corner language note. `release` now checks
   that the assets of a web deployment also load. Ideas from MengTo/Skills (MIT), in our own words; no code taken.
+- **Why the instructions and rules changed:** Claude Opus 5.6 and Sonnet 5.6 came out on 21 December 2026, and
+  Anthropic's guide "Prompting Claude Opus 5.6" says that in agentic work the model can be more cautious than it
+  needs to be: it may stop over a small side effect, or treat another agent's warning as a rule and leave the task
+  half done (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6). The
+  guide is written for API applications; Claude Code builds its own prompt. Mindgate's rules, however, load in every
+  session through `CLAUDE.md` and the hooks and tell the model to ask for approval; it followed them to the letter
+  and kept the user waiting. The Claude Code docs (https://code.claude.com/docs/en/memory,
+  https://code.claude.com/docs/en/best-practices) recommend keeping each `CLAUDE.md` file under 200 lines. They say
+  that a long file lowers adherence, that one of two conflicting instructions may be picked arbitrarily, and that
+  piling up emphasis pushes the model to over-apply a rule; they leave rules with no exceptions to hooks. So the
+  global instructions went from 87 to 56 lines, the vault schema from 115 to 78 and the list of active rules shown at
+  startup from 48 to 27, and capitals for emphasis were dropped.
+- **Why there is a working preferences file:** a lasting request given in the main chat ("don't wait for me") did not
+  reach subagents or project chats, because Claude's own memory is kept per folder. The file is printed into every
+  chat, so the request is given once.
 
 ## v1.3.0 — Quality control, slides and diagrams, a redesigned dashboard
 

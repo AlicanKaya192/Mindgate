@@ -9,9 +9,9 @@
 <h1 align="center">Mindgate</h1>
 
 > [!IMPORTANT]
-> **v1.3.0 is out.** It adds a quality-control agent, new skills (`slides`, `diagram`, `release`) and a redesigned
-> dashboard, and fixes two things: a chat that answered "no" to recording can no longer turn recording on by itself, and
-> the installer finds the optional rules in a Windows checkout with CRLF line endings. If you are on v1.2.1 or older,
+> **v1.4.0 is out.** For Claude Opus 5.6 it shortens the instructions and merges related rules, adds a working
+> preferences file that every chat reads, lets the site guard open local previews without asking and adds design
+> references; the changelog explains why the rules changed. If you are on v1.2.1 or older,
 > update, because v1.2.2 closed these gaps in the guards:
 >
 > - **The guards' own files** (every assistant's hook and permission settings, the guard scripts, agent definitions, git hooks, the blocklist, the rules and instructions) could be changed with one shell command or file write. Now asked.

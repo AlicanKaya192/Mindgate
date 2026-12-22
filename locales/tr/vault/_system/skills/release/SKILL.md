@@ -16,7 +16,7 @@ Projeye özgü ayrıntı (sürüm dosyası, etiket biçimi, hat, taslak mı doğ
 ## 2. Denetim (yayından önce, kanıtla)
 - Testler ve lint yerelde; ama **CI yerelden geniştir** (başka Python sürümleri, başka işletim sistemi, biçimlendirici README'yi de tarar): CI'ın son çalışması yeşil olmadan etikete geçme.
 - **Temiz klon:** `.gitignore` ya da LFS yüzünden depoda olmayan bir dosya yerelde gizlenir. Temiz bir klonda doğrulama betiğini ve paket duman testini çalıştır (LFS varsa `GIT_LFS_SKIP_SMUDGE=1`).
-- **denetci yayın modu:** kalıntı, yapay zekâ izi (`git log --format=%B <son-etiket>..HEAD` içinde `Co-Authored-By`, "Generated with"), sır, test. Web uygulaması ya da API ise `uzman-guvenlik` yayın öncesi listesi. Paket ise `uzman-kalite` `references/cli-package-qa.md`. Burada tekrar etme, onları çalıştır.
+- **denetci yayın modu:** kalıntı, yapay zekâ izi (`git log --format=%B <son-etiket>..HEAD` içinde `Co-Authored-By`, "Generated with"), sır, test. Web uygulaması ya da API ise `uzman-guvenlik` yayın öncesi listesi. Paket ise `uzman-kalite` `references/cli-paket-qa.md`. Burada tekrar etme, onları çalıştır.
 - Bulgu varsa düzelt, commit'le, denetimi yinele.
 
 ## 3. Onay (#46)

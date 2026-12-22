@@ -12,7 +12,8 @@ hâline göre değerlendirilir.
 | Sürüm | Destek |
 |---|:-:|
 | `main` | ✅ |
-| `v1.3.0` (en son) | ✅ |
+| `v1.4.0` (en son) | ✅ |
+| `v1.3.0` | ✅ |
 | `v1.2.2` (güvenlik güncellemesi) | ✅ |
 | `v1.2.1` (güvenlik güncellemesi) | ✅ (beceri ya da ajan tanımındaki `hooks:` alanı sorulmaz: v1.2.2'ye güncelleyin) |
 | `v1.2.0` (güvenlik güncellemesi) | ✅ (Python 3.10'da komut kapısı yüklenmez: v1.2.1'e güncelleyin) |

@@ -9,9 +9,9 @@
 <h1 align="center">Mindgate</h1>
 
 > [!IMPORTANT]
-> **v1.3.0 yayımlandı.** Kalite kontrol ajanı, yeni beceriler (`sunum`, `diyagram`, `yayin`) ve yenilenen pano gelir;
-> iki şey düzelir: kayda "hayır" diyen bir sohbet artık kendi kendine kaydı açamaz, kurucu da Windows'ta CRLF satır
-> sonlarıyla klonlanmış depoda isteğe bağlı kuralları bulur. v1.2.1 ya da daha eskisini kullanıyorsanız güncelleyin,
+> **v1.4.0 yayımlandı.** Claude Opus 5.6 için talimatlar kısaldı ve ilgili kurallar birleşti; her sohbetin okuduğu
+> bir çalışma tercihleri dosyası geldi, site kapısı yerel önizlemeyi sormadan açıyor ve yeni tasarım başvuruları
+> eklendi; kuralların neden değiştiği değişiklik günlüğünde. v1.2.1 ya da daha eskisini kullanıyorsanız güncelleyin,
 > çünkü v1.2.2 kapılardaki şu açıkları kapattı:
 >
 > - **Kapıların kendi dosyaları** (her asistanın hook ve izin ayarları, kapı betikleri, ajan tanımları, git kancaları, kara liste, kurallar ve talimatlar) tek bir kabuk komutu ya da dosya yazımıyla değiştirilebiliyordu. Artık sorulur.

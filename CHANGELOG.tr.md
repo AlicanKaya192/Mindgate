@@ -4,7 +4,16 @@
 
 # Değişiklik günlüğü
 
-## Yayımlanmamış
+## v1.4.0 — Kısa talimatlar, çalışma tercihleri, izinsiz yerel önizleme
+
+Mindgate v1.4.0 global talimatları ve vault şemasını kısaltıyor, ilgili kuralları konuya göre birleştiriyor.
+Kullanıcının herhangi bir sohbette söylediği kalıcı istekler artık bir çalışma tercihleri dosyasında duruyor; açılış
+hook'u bu dosyayı alt sohbetler ve proje sohbetleri dahil her sohbete basıyor. Site kapısı yerel önizleme adreslerini
+sormadan geçiriyor; `uzman-tasarim` kaydırmayla ilerleyen sahne, canlı grafik ve SVG illüstrasyon için yeni başvuru
+dosyaları kazandı. Değişikliklerin çıkış noktası Claude Opus 5.6 ile Sonnet 5.6'nın yayımlanması; dayanakları
+Anthropic'in Opus 5.6 istem rehberi ve Claude Code belgeleri (gerekçe son iki maddede). Bağımsız bir karşı görüş
+incelemesi 6, kırmızı takım 3 sorun buldu; hepsi giderildi. Güncellemeniz önerilir; bu sürüm kural ve tercih şablon
+dosyalarını değiştirdiği için kurulu vault'unuzda bu dosyalarda yerel değişiklik varsa önce yedek alın.
 
 - **Daha kısa talimatlar, daha az kural başlığı.** Global talimatlar 87 satırdan 56'ya, vault şeması 115 satırdan 78'e
   indi; iki dilde de büyük harfli vurgu olmadan, sade dille. Ayrıntı `sema-ayrinti.md`'de kalıyor. İlgili kurallar
@@ -24,6 +33,21 @@
   denetlerken kök neden ve öncelik kuralı, üç yapay zekâ izi maddesi ve köşe dili notu. `yayin` artık web yayınında
   sayfanın varlıklarının da yüklendiğine bakıyor. Fikirler MengTo/Skills'ten (MIT), kendi cümlelerimizle; kod
   alınmadı.
+- **Talimatlar ve kurallar neden değişti:** Claude Opus 5.6 ve Sonnet 5.6, 21 Aralık 2026'da çıktı. Anthropic'in
+  "Prompting Claude Opus 5.6" rehberine göre model ajan işlerinde gerektiğinden temkinli olabiliyor: küçük bir yan
+  etki için durabiliyor ya da başka bir ajanın uyarısını kural sayıp işi yarım bırakabiliyor
+  (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6). Rehber API
+  uygulamaları için yazılmış; Claude Code ise kendi istemini kendisi kuruyor. Ama Mindgate'in kuralları her oturumda
+  `CLAUDE.md` ve hook'larla yükleniyor ve onay istenmesini söylüyor; model de bunlara harfiyen uyup kullanıcıyı
+  bekletiyordu. Claude Code belgeleri (https://code.claude.com/docs/en/memory,
+  https://code.claude.com/docs/en/best-practices) her `CLAUDE.md` dosyasının 200 satırın altında tutulmasını
+  öneriyor; uzun dosyanın uyumu düşürdüğünü, çelişen iki talimattan birinin gelişigüzel seçilebildiğini, vurgu
+  yığmanın modeli kuralı fazla uygulamaya ittiğini söylüyor ve istisnasız kuralları hook'a bırakıyor. Bu yüzden
+  global talimatlar 87 satırdan 56'ya, vault şeması 115 satırdan 78'e, açılışta gösterilen etkin kural listesi 48'den
+  27'ye indi ve büyük harfli vurgular kalktı.
+- **Çalışma tercihleri dosyası neden var:** Ana sohbette söylenen kalıcı bir istek ("beni bekleme") alt sohbete ve
+  proje sohbetine geçmiyordu, çünkü Claude'un kendi hafızası klasöre göre ayrı tutuluyor. Dosya her sohbete basıldığı
+  için istek bir kez söylenir.
 
 ## v1.3.0 — Kalite kontrol, sunum ve diyagram, yenilenen pano
 
