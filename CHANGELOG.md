@@ -4,6 +4,23 @@
 
 # Changelog
 
+## Unreleased
+
+- **Shorter instructions and fewer rule titles.** The global instructions went from 87 to 56 lines and the vault
+  schema from 115 to 78 lines, in both languages, in plain words without capitals for emphasis; the details stay in
+  `schema-details.md`. Related rules are merged by topic (for example #19 and #20 into #22, #27, #33, #35 and #42 into
+  #32, #14 and #49 into #46), so the session-start list has 27 active rules instead of 48. A merged row is not
+  deleted: it is marked `[merged into #X]` and keeps its text. #16 and #29 are enforced by hooks and left out of the
+  list. The red lines stay in the core.
+- **Working preferences** (`rules/working-preferences.md`, Turkish `kurallar/calisma-tercihleri.md`): lasting
+  preferences the user gives in any chat are written here, and the start hook prints the file in full into every chat,
+  subagent and project chats included. It starts with three general items: don't wait for me, local preview without
+  asking, short approval questions. The write guard asks before every write to it.
+- **Site guard: local preview without asking.** `http://` or `https://` with `localhost`, `127.x`, `*.localhost` or
+  `::1` is allowed. `*.test`, `0.0.0.0` and a preview started by name (its `launch.json` command runs) are still
+  asked; a batch call with an action that has no address gets no allow; `javascript:`, `data:`, `blob:` and
+  `vbscript:` are always treated as non-web addresses.
+
 ## v1.3.0 — Quality control, slides and diagrams, a redesigned dashboard
 
 Mindgate v1.3.0 adds a quality-control agent and new skills, among them `slides`, `diagram` and `release`. The dashboard

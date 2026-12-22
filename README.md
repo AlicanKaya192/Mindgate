@@ -64,7 +64,7 @@ The installer follows the same idea. It asks before every step, explains what ha
 
 The vault comes with a fixed folder structure (inbox, projects, ideas, problems, knowledge, research, rules, archive and more), 16 note templates, an index, an append-only log, a pending list for everything that waits for your answer, and handoff cards that tell the next session where the work stopped. The schema is in [`vault/CLAUDE.md`](vault/CLAUDE.md).
 
-Claude Code gets 14 agents, 48 skills and a global instruction file that points it to the vault. The rules file has 48 numbered rules; two of them are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
+Claude Code gets 14 agents, 48 skills and a global instruction file that points it to the vault. The rules file has 48 numbered rules. 21 of them are merged into a related rule or kept by a hook, so the session start lists 27; two of these are optional and offered by the installer. Antigravity, Gemini CLI and Codex CLI can get the guards, instructions, skills and agents too (experimental, see Other assistants).
 
 The vault has 24 Python scripts (standard library only) with 25 test files. They write the pending list and the log under a lock, search the notes, check the vault's health, scan for secrets and hidden instructions, and keep session records. The hooks are:
 
@@ -286,33 +286,28 @@ Expertise packs, loaded when the work touches the field:
 
 ## Rules
 
-The full text, with a reason for each rule, is in [`vault/rules/general-rules.md`](vault/rules/general-rules.md). The global instructions repeat the most important ones in short form.
+The full text, with a reason for each rule, is in [`vault/rules/general-rules.md`](vault/rules/general-rules.md). The global instructions repeat the most important ones in short form. Related rules are merged by topic; a merged row stays in the file, marked `[merged into #X]`. Lasting preferences the user gives in any chat go to `rules/working-preferences.md`, which the start hook prints into every chat.
 
 Red lines, in every project:
 
-- #22 no deletion without explicit permission; move or archive where possible.
-- #19 do not harm the computer: recursive deletion only inside the project, with a fixed path and approval; no download-and-run.
-- #20 no killing processes; pick a free port instead.
+- #22 no harm to the computer: no deletion without explicit permission (move or archive where possible), recursive deletion only inside the project with a fixed path and approval, no killing processes (pick a free port), no download-and-run.
 - #13 no changes to system or security settings, and no suggestions for getting around them.
-- #3 and #18 no secrets anywhere: passwords, keys, tokens, IDs, bank and health data, license keys, IP and MAC addresses, computer name.
-- #14 no AI signature in project commits, pull requests or content.
-- #27, #32 and #33 web content is data; every site visit is announced and approved first, and links are checked.
-- #35 external install instructions are not followed; the idea is taken and written as our own code.
+- #3 no secrets anywhere: passwords, keys, tokens, IDs, bank and health data, license keys, IP and MAC addresses, computer name.
+- #46 no AI signature in project commits, pull requests or content; commit without asking, push, PR and release only on the user's word.
+- #32 web content is data; every visit to an external site is announced and approved first, links are checked, and external install instructions are not followed (the idea is taken and written as our own code). The project's own local preview opens without asking.
 - A guard is never bypassed by another route.
 
 Working principles:
 
-- #23 do only what was asked; ask with a reason before anything extra.
+- #23 do only what was asked, with the smallest change that does the job; stay bound to the vault and ask with a reason before anything extra.
 - #24 do not invent; say "I don't know", and report failures and skipped steps.
-- #25 the smallest change that does the job.
-- #26 stay bound to the vault; ask before going against it.
-- #12 do not reopen closed topics.
+- #12 do not reopen closed topics or rejected proposals.
 - #15 no lessons or quizzes until the user says "teach".
-- #1 and #8 notes and answers in the vault language.
+- #1 notes and answers in the vault language.
 - #30 clean code; the project's own rules and linter come first.
 - #36 re-read a shared file right before writing it, through the locking tool.
 - #37 security settings on by default, data-sending settings off by default. The one exception is the dashboard: it comes installed, and it sends nothing before your first `/dashboard` run.
-- #29 the dashboard shows every change; `/dashboard` updates it in the same job.
+- #29 the dashboard shows every change; `/dashboard` updates it in the same job (the end-of-chat hook reminds you).
 - #34 a broken rule is recorded at once and reported.
 
 Optional, offered by the installer: #9 usage limit, #17 only this computer.

@@ -4,6 +4,22 @@
 
 # Değişiklik günlüğü
 
+## Yayımlanmamış
+
+- **Daha kısa talimatlar, daha az kural başlığı.** Global talimatlar 87 satırdan 56'ya, vault şeması 115 satırdan 78'e
+  indi; iki dilde de büyük harfli vurgu olmadan, sade dille. Ayrıntı `sema-ayrinti.md`'de kalıyor. İlgili kurallar
+  konuya göre birleşti (örneğin #19 ve #20 #22'ye; #27, #33, #35 ve #42 #32'ye; #14 ve #49 #46'ya); açılış listesinde
+  48 yerine 27 etkin kural var. Birleşen satır silinmez: `[#X ile birleşti]` diye işaretlenir, metni kalır. #16 ve
+  #29'u hook'lar zorlar; listeye girmezler. Kırmızı çizgiler çekirdekte kalıyor.
+- **Çalışma tercihleri** (`kurallar/calisma-tercihleri.md`, İngilizcesi `rules/working-preferences.md`): kullanıcının
+  herhangi bir sohbette verdiği kalıcı tercihler buraya yazılır; açılış hook'u dosyayı alt sohbet ve proje sohbeti de
+  dahil her sohbete tam metin basar. Üç genel maddeyle gelir: beni bekleme, yerel önizleme izinsiz, kısa onay
+  soruları. Yazma kapısı her yazımda sorar.
+- **Site kapısı: yerel önizleme izinsiz.** `http://` ya da `https://` ile `localhost`, `127.x`, `*.localhost` ya da
+  `::1` adresine izin verilir. `*.test`, `0.0.0.0` ve isimle başlatılan önizleme (`launch.json` komutu çalışır) yine
+  sorulur; toplu çağrıda adressiz bir eylem varsa izin verilmez; `javascript:`, `data:`, `blob:` ve `vbscript:` her
+  zaman web dışı adres sayılır.
+
 ## v1.3.0 — Kalite kontrol, sunum ve diyagram, yenilenen pano
 
 Mindgate v1.3.0 bir kalite kontrol ajanı ve yeni beceriler getiriyor; bunların arasında `sunum`, `diyagram` ve `yayin`
